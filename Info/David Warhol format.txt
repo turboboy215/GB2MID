@@ -1,15 +1,15 @@
-Song pointer table
+Song table
 ===================
 The song pointer table can be found by looking for the following code:
 
-ld a, b
-and a, 3F
-add a
-ld e, a
-ld d, 00
-ld hl, SongTable
-add hl, de
-ldi a, [hl]
+	ld a, b
+	and $3F
+	add a, a
+	ld e, a
+	ld d, $00
+	ld hl, SoundTable
+	add hl, de
+	ld a, [hli]
 
 Which equals the following in hex:
 
@@ -22,18 +22,40 @@ Song headers
 Songs in this engine are stored in an unusual way. Note values are not called directly in the song, but are instead read from a table of fixed values.
 The first byte of the song determines the number of unique note frequencies used in the song by all channels total. This is used to determine the length of both of the two tables that follow:
 Table 1: These values "map" the values at the corresponding byte locations to determine which note values are used by each channel, from a range of 00 to 0F. Although the Game Boy only has 4 sound channels, there are 16 "virtual" channels, with 4 being able to be played simultaneously. These "virtual" channels are mapped to the Game Boy's actual sound channels, possibly in the instruments.
-Table 2: The frequency numbers themselves.
+Table 2: The frequency numbers themselves. These are mapped to a frequency table and subtracted by 3.
 
 Sequences
 ===================
-Immediately following the two tables is the sequence data. Note data is not stored per channel, but rather "rows" or "frames" somewhat similar to a tracker format. The numbers for commands vary depending on the number value used for the number of note values, with the lowest using the total number of instruments:
+Immediately following the two tables is the sequence data. Note data is not stored per channel, but rather "rows" or "frames" as a 1-channel interleaved format. The numbers for commands vary depending on the number value used for the number of note values, with the lowest using the total number of instruments:
  xx (less than the total notes number) = Play note; see table 1 for channel mapping
  +0-+15 = Rest (+1 to advance to advance to the next channel)
  +16-+31 xx = Switch instrument (+1 to advance to advance to the next channel)
  +32+ = End "frame" and specify its time/speed
- FE xx = End of song with loop, then song number (starting with value 80) - This can make it so "one" song can be an intro and then play a separate song as the loop
- FF = End of song without loop
+ FE xx = Jump to song ID (& $3F)
+ FF = End of song
 
-Other versions
+Instruments
 ===================
-NES and Game Gear versions of the sound engine exist as well, with the sequence format seemingly being identical between the three versions. The NES version was used in games like Maniac Mansion and Rad Gravity. The Game Gear version appears to be a modified version of SEGA's own supplied driver with the sequence implementation completely changed to match that of the Game Boy driver. David Warhol also programmed an SNES driver, but it appears to be completely different than other versions, possibly using a more MIDI-like format.
+Instruments are 12 bytes each, structured as follows:
+1. Flags = Bit 7 = trigger, bit 0 = (re)load the period from the note
+2. Add to period low byte
+3-4. Vibrato
+5-6. NR51 and/or
+7. Duration
+8. Next value for count
+9. Count - number of times
+10. NRx0 value
+11. NRx1 value
+12. NRx2 value
+
+Sound effects
+===================
+Sound effects are structured with the following commands:
+00 xx yy zz aa aa = Channel 1 note (X = NR10, Y = NR11, Z = NR12, A = Frequency)
+01 xx yy zz zz = Channel 2 note (X = NR21, Y = NR22, Z = Frequency)
+02 = Channel 3 note (no effect)
+03 xx yy zz zz = Channel 4 note (X = NR41, Y = NR42, Z = Frequency)
+04 = End of SFX
+05-FD = Wait amount of frames (-4)
+FE xx xx = Jump to position
+FF xx yy = Random command (X = Transpose, Y = Extra wait)
