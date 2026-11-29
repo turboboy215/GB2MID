@@ -1,4 +1,4 @@
-/*Realtime Associates (David Warhol)*/
+/*David Warhol (Realtime Associates)*/
 #include <stdio.h>
 #include <string.h>
 #include <direct.h>
@@ -21,10 +21,15 @@ int chanMask;
 long bankAmt;
 int foundTable;
 long firstPtr;
-int RTAcurInst[16];
+int RTAcurInsts[16];
 char* argv3;
 int multiBanks;
 int curBank;
+int curInsts[16];
+int curVol;
+int drvVers;
+int progBank;
+int progBanks[16];
 
 char folderName[100];
 
@@ -45,77 +50,44 @@ void Write8B(unsigned char* buffer, unsigned int value);
 void WriteBE32(unsigned char* buffer, unsigned long value);
 void WriteBE24(unsigned char* buffer, unsigned long value);
 void WriteBE16(unsigned char* buffer, unsigned int value);
-unsigned int WriteNoteEventGen(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst);
+unsigned int WriteNoteEventPBGen(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst, int progBank);
 int WriteDeltaTime(unsigned char* buffer, unsigned int pos, unsigned int value);
 void RTAsong2mid(int songNum, long ptr);
 
 void RTAProc(int bank)
 {
-	bank1 = bank;
+	drvVers = RTA_VER_STD;
 	foundTable = 0;
-	firstPtr = 0;
-	sysMode = 1;
 
-	if (bank1 != 1)
+	if (bank < 0x02)
 	{
-		if (sysMode == 1)
-		{
-			bankAmt = bankSize;
-		}
-		else if (sysMode == 2)
-		{
-			bankAmt = bankSize * 2;
-		}
+		bank = 0x02;
+	}
 
-	}
-	else
-	{
-		bankAmt = 0;
-	}
-	fseek(rom, ((bank1 - 1) * bankSize), SEEK_SET);
-	romData = (unsigned char*)malloc(bankSize);
+	bankAmt = bankSize;
+	fseek(rom, 0, SEEK_SET);
+	romData = (unsigned char*)malloc(bankSize * 2);
 	fread(romData, 1, bankSize, rom);
+	fseek(rom, ((bank - 1) * bankSize), SEEK_SET);
+	fread(romData + bankSize, 1, bankSize, rom);
 
 	/*Try to search the bank for song table loader*/
-	if (sysMode == 1)
+	for (i = bankSize; i < (bankSize * 2); i++)
 	{
-		for (i = 0; i < bankSize; i++)
+		if ((!memcmp(&romData[i], RTAMagicBytes, 8)) && foundTable != 1)
 		{
-			if ((!memcmp(&romData[i], RTAMagicBytes, 8)) && foundTable != 1)
-			{
-				tablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to song table at address 0x%04x!\n", tablePtrLoc);
-				tableOffset = ReadLE16(&romData[tablePtrLoc - bankAmt]);
-				printf("Song table starts at 0x%04x...\n", tableOffset);
-				foundTable = 1;
-			}
+			tablePtrLoc = i + 8;
+			printf("Found pointer to song table at address 0x%04X!\n", tablePtrLoc);
+			tableOffset = ReadLE16(&romData[tablePtrLoc]);
+			printf("Song table starts at 0x%04X...\n", tableOffset);
+			foundTable = 1;
 		}
 	}
-	else if (sysMode == 2)
-	{
-		for (i = 0; i < bankSize; i++)
-		{
-			if ((!memcmp(&romData[i], RTAMagicBytesGG, 6)) && foundTable != 1)
-			{
-				tablePtrLoc = bankAmt + i + 6;
-				printf("Found pointer to song table at address 0x%04x!\n", tablePtrLoc);
-				tableOffset = ReadLE16(&romData[tablePtrLoc - bankAmt]);
-				printf("Song table starts at 0x%04x...\n", tableOffset);
-				foundTable = 1;
-			}
-		}
-	}
-
-
 	if (foundTable == 1)
 	{
-		i = tableOffset - bankAmt;
-		if (sysMode == 2)
-		{
-			i += 2;
-		}
+		i = tableOffset;
 		songPtr = ReadLE16(&romData[i]);
-		if (romData[songPtr - bankAmt] <= 3)
+		if (romData[songPtr] <= 3)
 		{
 			i += 2;
 			songPtr = ReadLE16(&romData[i]);
@@ -123,37 +95,32 @@ void RTAProc(int bank)
 			/*For Mysterium*/
 			if (songPtr == 0x7935)
 			{
-				i = 0x09D7;
+				i = 0x49D7;
 				songPtr = ReadLE16(&romData[i]);
 			}
 			/*For Skate or Die*/
 			if (songPtr == 0x4A1F)
 			{
-				i = 0x09D1;
+				i = 0x49D1;
 				songPtr = ReadLE16(&romData[i]);
 			}
 			/*For Barbie (bank 2)*/
-			if (songPtr == 0x56E8 && bank1 == 7)
+			if (songPtr == 0x56E8 && bank == 7)
 			{
-				i = 0x9F6;
+				i = 0x49F6;
 				songPtr = ReadLE16(&romData[i]);
 			}
 		}
 		songNum = 1;
-		while (romData[songPtr - bankAmt] > 3 && ReadLE16(&romData[i]) > bankAmt)
+		while (romData[songPtr] > 3 && ReadLE16(&romData[i]) > bankSize)
 		{
 			songPtr = ReadLE16(&romData[i]);
-			if (romData[songPtr - bankAmt] > 3)
+			if (romData[songPtr] > 3)
 			{
 				printf("Song %i: 0x%04X\n", songNum, songPtr);
 				if (songPtr != 0)
 				{
 					RTAsong2mid(songNum, songPtr);
-					for (j = 0; j < 16; j++)
-					{
-						free(RTAmidData[j]);
-					}
-					free(ctrlMidData);
 				}
 				i += 2;
 
@@ -166,14 +133,17 @@ void RTAProc(int bank)
 			}
 
 		}
+
 		free(romData);
 	}
 	else
 	{
-		printf("ERROR: Magic bytes not found!\n");
 		free(romData);
-		exit(-1);
+		fclose(rom);
+		printf("ERROR: Magic bytes not found!\n");
+		exit(1);
 	}
+
 }
 
 void RTAsong2mid(int songNum, long ptr)
@@ -202,12 +172,8 @@ void RTAsong2mid(int songNum, long ptr)
 	int ctrlTrackSize = 0;
 	int onOff[16];
 	int activeChan[16];
-
-	if (multiBanks != 0)
-	{
-		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
-		_mkdir(folderName);
-	}
+	int curVols[16];
+	int progBanks[16];
 
 	midLength = 0x10000;
 	for (j = 0; j < 16; j++)
@@ -216,6 +182,14 @@ void RTAsong2mid(int songNum, long ptr)
 	}
 
 	ctrlMidData = (unsigned char*)malloc(midLength);
+
+	if (multiBanks != 0)
+	{
+		snprintf(folderName, sizeof(folderName), "Bank %i", (curBank + 1));
+		_mkdir(folderName);
+	}
+
+	midLength = 0x10000;
 
 	for (j = 0; j < midLength; j++)
 	{
@@ -291,8 +265,18 @@ void RTAsong2mid(int songNum, long ptr)
 		WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5902);
 		ctrlMidPos += 4;
 
+		switch (drvVers)
+		{
+		case RTA_VER_STD:
+			/*Fall-through*/
+		default:
+			EventMap[0xFE] = RTA_EVENT_JUMP;
+			EventMap[0xFF] = RTA_EVENT_STOP;
+			break;
+		}
+
 		/*Get the note frequency values set*/
-		seqPos = ptr - bankAmt;
+		seqPos = ptr;
 		noteTotal = romData[seqPos];
 		seqPos++;
 
@@ -313,7 +297,7 @@ void RTAsong2mid(int songNum, long ptr)
 
 		for (k = 0; k < 16; k++)
 		{
-			RTAcurInst[k] = 0;
+			curInsts[k] = 0;
 		}
 
 		for (curTrack = 0; curTrack < trackCnt; curTrack++)
@@ -327,6 +311,8 @@ void RTAsong2mid(int songNum, long ptr)
 			curDelay[curTrack] = 0;
 			seqEnd = 0;
 			midTrackBase = midPos[curTrack];
+			curVols[curTrack] = 120;
+			progBanks[curTrack] = 0;
 
 			/*Calculate MIDI channel size*/
 			trackSize[curTrack] = midPos[curTrack] - midTrackBase;
@@ -345,7 +331,9 @@ void RTAsong2mid(int songNum, long ptr)
 				curTrack = noteBank[command[0]][1];
 				if (onOff[curTrack] == 1)
 				{
-					tempPos = WriteNoteEventGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, RTAcurInst[curTrack]);
+					curVol = curVols[curTrack];
+					progBank = progBanks[curTrack];
+					tempPos = WriteNoteEventPBGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, curInsts[curTrack], progBanks[curTrack]);
 					firstNote[curTrack] = 0;
 					midPos[curTrack] = tempPos;
 					curDelay[curTrack] = 0;
@@ -353,7 +341,7 @@ void RTAsong2mid(int songNum, long ptr)
 				}
 				else
 				{
-					curNote[curTrack] = noteBank[command[0]][0] + 21;
+					curNote[curTrack] = noteBank[command[0]][0] + 33;
 					onOff[curTrack] = 1;
 					curNoteLen[curTrack] = 0;
 					seqPos++;
@@ -367,7 +355,9 @@ void RTAsong2mid(int songNum, long ptr)
 				curTrack = command[0] - noteTotal;
 				if (onOff[curTrack] == 1)
 				{
-					tempPos = WriteNoteEventGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, RTAcurInst[curTrack]);
+					curVol = curVols[curTrack];
+					progBank = progBanks[curTrack];
+					tempPos = WriteNoteEventPBGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, curInsts[curTrack], progBanks[curBank]);
 					firstNote[curTrack] = 0;
 					midPos[curTrack] = tempPos;
 					curDelay[curTrack] = 0;
@@ -381,9 +371,9 @@ void RTAsong2mid(int songNum, long ptr)
 			{
 
 				curTrack = command[0] - noteTotal - 16;
-				if (RTAcurInst[curTrack] != command[1])
+				if (curInsts[curTrack] != command[1])
 				{
-					RTAcurInst[curTrack] = command[1];
+					curInsts[curTrack] = command[1];
 					firstNote[curTrack] = 1;
 
 				}
@@ -411,13 +401,15 @@ void RTAsong2mid(int songNum, long ptr)
 				}
 				seqPos++;
 			}
-			else if (command[0] == 0xFE)
+			else if (EventMap[command[0]] == RTA_EVENT_JUMP)
 			{
-				for (curTrack = 0; curTrack < trackCnt; curTrack++)
+				for (curTrack == 0; curTrack < trackCnt; curTrack++)
 				{
 					if (onOff[curTrack] == 1)
 					{
-						tempPos = WriteNoteEventGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, RTAcurInst[curTrack]);
+						curVol = curVols[curTrack];
+						progBank = progBanks[curTrack];
+						tempPos = WriteNoteEventPBGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, curInsts[curTrack], progBanks[curBank]);
 						firstNote[curTrack] = 0;
 						midPos[curTrack] = tempPos;
 						curDelay[curTrack] = 0;
@@ -426,13 +418,15 @@ void RTAsong2mid(int songNum, long ptr)
 				}
 				seqEnd = 1;
 			}
-			else if (command[0] == 0xFF)
+			else if (EventMap[command[0]] == RTA_EVENT_STOP)
 			{
-				for (curTrack = 0; curTrack < trackCnt; curTrack++)
+				for (curTrack == 0; curTrack < trackCnt; curTrack++)
 				{
 					if (onOff[curTrack] == 1)
 					{
-						tempPos = WriteNoteEventGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, RTAcurInst[curTrack]);
+						curVol = curVols[curTrack];
+						progBank = progBanks[curTrack];
+						tempPos = WriteNoteEventPBGen(RTAmidData[curTrack], midPos[curTrack], curNote[curTrack], curNoteLen[curTrack], curDelay[curTrack], firstNote[curTrack], curTrack, curInsts[curTrack], progBanks[curBank]);
 						firstNote[curTrack] = 0;
 						midPos[curTrack] = tempPos;
 						curDelay[curTrack] = 0;
@@ -446,7 +440,7 @@ void RTAsong2mid(int songNum, long ptr)
 		/*End of track*/
 		for (curTrack = 0; curTrack < trackCnt; curTrack++)
 		{
-			/*WriteDeltaTime(RTAmidData[curTrack], midPos[curTrack], 0);
+			/*WriteDeltaTime(midData[curTrack], midPos[curTrack], 0);
 			midPos[curTrack]++;*/
 			WriteBE32(&RTAmidData[curTrack][midPos[curTrack]], 0xFF2F00);
 			midPos[curTrack] += 4;
@@ -478,7 +472,10 @@ void RTAsong2mid(int songNum, long ptr)
 		for (curTrack = 0; curTrack < trackCnt; curTrack++)
 		{
 			fwrite(RTAmidData[curTrack], midPos[curTrack], 1, mid);
+			free(RTAmidData[curTrack]);
 		}
+		free(ctrlMidData);
 		fclose(mid);
 	}
+
 }

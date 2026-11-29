@@ -7,6 +7,7 @@
 #include "SHARED.H"
 #include "AAPCM.H"
 #include "ACT.H"
+#include "AGENDA.H"
 #include "AICOM.H"
 #include "AJG.H"
 #include "ALLEYWAY.H"
@@ -46,6 +47,8 @@
 #include "EASTRDGE.H"
 #include "EASTRPCM.H"
 #include "EDMAGNIN.H"
+#include "EPOCH1.H"
+#include "EPOCH2.H"
 #include "EHY.H"
 #include "EQUIL.H"
 #include "FACTOR5.H"
@@ -133,6 +136,7 @@
 #include "WARIOL2.H"
 #include "WICKED.H"
 #include "WINKYSFT.H"
+#include "WIZARD.H"
 #include "XANTERA.H"
 #include "ZEBCO.H"
 #define bankSize 16384
@@ -311,6 +315,162 @@ unsigned int WriteNoteEventGen(unsigned char* buffer, unsigned int pos, unsigned
 
 }
 
+unsigned int WriteNoteEventPB(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst, int progBank)
+{
+	int deltaValue;
+	int midiBank;
+	int midiProg;
+	int bankChanged;
+	unsigned char bankStatus;
+	midiBank = inst / 128;
+	midiProg = inst % 128;
+	bankChanged = (midiBank != progBank);
+	deltaValue = WriteDeltaTime(buffer, pos, delay);
+	pos += deltaValue;
+
+	if (firstNote == 1 || bankChanged == 1)
+	{
+		if (bankChanged == 1)
+		{
+			if (curChan != 3)
+			{
+				bankStatus = 0xB0 | curChan;
+			}
+			else
+			{
+				bankStatus = 0xB9;
+			}
+
+			/*Bank Select MSB (CC0)*/
+			Write8B(&buffer[pos], bankStatus);
+			Write8B(&buffer[pos + 1], 0x00);
+			Write8B(&buffer[pos + 2], midiBank);
+			pos += 3;
+			/*Delta 0*/
+			Write8B(&buffer[pos], 0);
+			pos++;
+
+			/*Bank Select LSB (CC32)*/
+			Write8B(&buffer[pos], bankStatus);
+			Write8B(&buffer[pos + 1], 0x20);
+			Write8B(&buffer[pos + 2], 0x00);
+			pos += 3;
+			/*Delta 0*/
+			Write8B(&buffer[pos], 0);
+			pos++;
+
+			progBank = midiBank;
+		}
+		if (curChan != 3)
+		{
+			Write8B(&buffer[pos], 0xC0 | curChan);
+		}
+		else
+		{
+			Write8B(&buffer[pos], 0xC9);
+		}
+
+
+		Write8B(&buffer[pos + 1], midiProg);
+		Write8B(&buffer[pos + 2], 0);
+
+		if (curChan != 3)
+		{
+			Write8B(&buffer[pos + 3], 0x90 | curChan);
+		}
+		else
+		{
+			Write8B(&buffer[pos + 3], 0x99);
+		}
+
+
+		pos += 4;
+	}
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], curVol);
+	pos++;
+
+	deltaValue = WriteDeltaTime(buffer, pos, length);
+	pos += deltaValue;
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], 0);
+	pos++;
+
+	return pos;
+
+}
+
+unsigned int WriteNoteEventPBGen(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst, int progBank)
+{
+	int deltaValue;
+	int midiBank;
+	int midiProg;
+	int bankChanged;
+	unsigned char bankStatus;
+	midiBank = inst / 128;
+	midiProg = inst % 128;
+	bankChanged = (midiBank != progBank);
+	deltaValue = WriteDeltaTime(buffer, pos, delay);
+	pos += deltaValue;
+
+	if (firstNote == 1 || bankChanged == 1)
+	{
+		if (bankChanged == 1)
+		{
+			bankStatus = 0xB0 | curChan;
+
+			/*Bank Select MSB (CC0)*/
+			Write8B(&buffer[pos], bankStatus);
+			Write8B(&buffer[pos + 1], 0x00);
+			Write8B(&buffer[pos + 2], midiBank);
+			pos += 3;
+			/*Delta 0*/
+			Write8B(&buffer[pos], 0);
+			pos++;
+
+			/*Bank Select LSB (CC32)*/
+			Write8B(&buffer[pos], bankStatus);
+			Write8B(&buffer[pos + 1], 0x20);
+			Write8B(&buffer[pos + 2], 0x00);
+			pos += 3;
+			/*Delta 0*/
+			Write8B(&buffer[pos], 0);
+			pos++;
+
+			progBank = midiBank;
+		}
+		Write8B(&buffer[pos], 0xC0 | curChan);
+
+
+		Write8B(&buffer[pos + 1], midiProg);
+		Write8B(&buffer[pos + 2], 0);
+
+		Write8B(&buffer[pos + 3], 0x90 | curChan);
+
+		pos += 4;
+	}
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], curVol);
+	pos++;
+
+	deltaValue = WriteDeltaTime(buffer, pos, length);
+	pos += deltaValue;
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], 0);
+	pos++;
+
+	return pos;
+
+}
+
 unsigned int WriteNoteEvent45(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst)
 {
 	int deltaValue;
@@ -428,6 +588,71 @@ unsigned int WriteNoteEventOnPB(unsigned char* buffer, unsigned int pos, unsigne
 			Write8B(&buffer[pos + 3], 0x99);
 		}
 
+
+		pos += 4;
+	}
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], curVol);
+	pos++;
+
+	return pos;
+
+}
+
+unsigned int WriteNoteEventOnPBGen(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst, int progBank)
+{
+	int deltaValue;
+	int midiBank;
+	int midiProg;
+	int bankChanged;
+	unsigned char bankStatus;
+	midiBank = inst / 128;
+	midiProg = inst % 128;
+	bankChanged = (midiBank != progBank);
+	deltaValue = WriteDeltaTime(buffer, pos, delay);
+	pos += deltaValue;
+
+	if (firstNote == 1 || bankChanged == 1)
+	{
+		if (bankChanged == 1)
+		{
+			if (curChan != 3)
+			{
+				bankStatus = 0xB0 | curChan;
+			}
+			else
+			{
+				bankStatus = 0xB9;
+			}
+
+			/*Bank Select MSB (CC0)*/
+			Write8B(&buffer[pos], bankStatus);
+			Write8B(&buffer[pos + 1], 0x00);
+			Write8B(&buffer[pos + 2], midiBank);
+			pos += 3;
+			/*Delta 0*/
+			Write8B(&buffer[pos], 0);
+			pos++;
+
+			/*Bank Select LSB (CC32)*/
+			Write8B(&buffer[pos], bankStatus);
+			Write8B(&buffer[pos + 1], 0x20);
+			Write8B(&buffer[pos + 2], 0x00);
+			pos += 3;
+			/*Delta 0*/
+			Write8B(&buffer[pos], 0);
+			pos++;
+
+			progBank = midiBank;
+		}
+		Write8B(&buffer[pos], 0xC0 | curChan);
+
+		Write8B(&buffer[pos + 1], midiProg);
+		Write8B(&buffer[pos + 2], 0);
+
+		Write8B(&buffer[pos + 3], 0x90 | curChan);
 
 		pos += 4;
 	}
@@ -668,6 +893,9 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 		case ACT_Japan:
 			ACTProc(banks[curBank]);
 			break;
+		case Agenda:
+			AgendaProc(banks[curBank], parameters);
+			break;
 		case Aicom:
 			AicomProc(banks[curBank], parameters);
 			break;
@@ -769,6 +997,12 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 			break;
 		case Ei_How_Yang:
 			EHYProc(banks[curBank], parameters);
+			break;
+		case Epoch_1:
+			Epoch1Proc(banks[curBank], parameters);
+			break;
+		case Epoch_2:
+			Epoch2Proc(banks[curBank]);
 			break;
 		case Equilibrium:
 			EquilProc(parameters);
@@ -1054,6 +1288,9 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 			break;
 		case Winkysoft:
 			WinkyProc(banks[curBank]);
+			break;
+		case Wizard:
+			WizardProc(banks[curBank]);
 			break;
 		case Xantera:
 			XanteraProc(banks[curBank], parameters);

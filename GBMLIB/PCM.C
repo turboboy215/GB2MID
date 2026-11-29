@@ -728,6 +728,111 @@ void PCMsam2wav(int sampNum, long ptr, int bank, int len, int freq, int fmt)
 			}
 		}
 
+		else if (fmt == PCM_FMT_CM3 || fmt == PCM_FMT_CM3RAW)
+		{
+			/*The Chessmaster (all DMG versions and the GBC version) NR50 PCM.
+			  3-bit samples, MSB first, 8 samples per 3 bytes, NR50 = v | v << 4.
+			  PCM_FMT_CM3 (every version except (UE) V1.0/V1.1): a group whose
+			  first byte is $00 is a silence run instead: 00 nn = 8 * nn samples
+			  of level 4 (NR50 $44), nn = 0 means 256.
+			  PCM_FMT_CM3RAW ((UE) V1.0/V1.1): no escape, every group is data.
+			  len = the byte count from the sample table (DE).  The player counts
+			  it down with its own borrow rule: the high byte is decremented when
+			  the low byte reaches 0 (not when it wraps), and playback ends when
+			  the high byte wraps to $FF.  This copies that rule exactly.*/
+			  int cmLo = len & 0xFF;
+			  int cmHi = (len >> 8) & 0xFF;
+			  int nb;
+			  int run;
+			  int v;
+			  long bits;
+
+			  while (1)
+			  {
+				  c = gb_read_byte(b, cpu);
+				  if (fmt == PCM_FMT_CM3 && c == 0x00)
+				  {
+					  run = gb_read_byte(b, cpu + 1);
+					  if (run == 0)
+					  {
+						  run = 256;
+					  }
+					  s = (4 << 5) | (4 << 2) | (4 >> 1);
+					  for (k = 0; k < run * 8; k++)
+					  {
+						  fputc(s, wav);
+						  fileSize++;
+					  }
+					  cpu += 2;
+					  nb = 2;
+				  }
+				  else
+				  {
+					  bits = ((long)c << 16) | ((long)gb_read_byte(b, cpu + 1) << 8) | (long)gb_read_byte(b, cpu + 2);
+					  for (k = 0; k < 8; k++)
+					  {
+						  v = (bits >> (21 - (3 * k))) & 0x07;
+						  s = (v << 5) | (v << 2) | (v >> 1);
+						  fputc(s, wav);
+						  fileSize++;
+					  }
+					  cpu += 3;
+					  nb = 3;
+				  }
+
+				  /*Count down the bytes just used (3 for data, 2 for a silence run)*/
+				  for (k = 0; k < nb; k++)
+				  {
+					  cmLo = (cmLo - 1) & 0xFF;
+					  if (cmLo == 0)
+					  {
+						  cmLo = (cmLo - (nb - 1 - k)) & 0xFF;
+						  cmHi = (cmHi - 1) & 0xFF;
+						  break;
+					  }
+				  }
+				  if (cmHi == 0xFF)
+				  {
+					  break;
+				  }
+			  }
+			  }
+
+		else if (fmt == PCM_FMT_QBERT)
+		{
+			/*Q*bert II NR50 PCM (timer IRQ, ROM0 $3D86 (UE) / $3DC7 (J)).
+			  4-bit nibbles, high first:
+				bits 0-2  level (NR50 = v | v << 4)
+				bit 3     hold the level for one more period
+			  A $00 byte ends the sample.  7085 Hz (TMA $DB, TAC $05).
+			  len = byte limit, including the $00.*/
+			int nib;
+			int v;
+
+			while (totalLen < len)
+			{
+				c = gb_read_byte(b, cpu);
+				if (c == 0x00)
+				{
+					break;
+				}
+				for (k = 0; k < 2; k++)
+				{
+					nib = (k == 0) ? (c >> 4) : (c & 0x0F);
+					v = nib & 0x07;
+					s = (v << 5) | (v << 2) | (v >> 1);
+					fputc(s, wav);
+					fileSize++;
+					if (nib & 0x08)
+					{
+						fputc(s, wav);
+						fileSize++;
+					}
+				}
+				cpu++;
+				totalLen++;
+			}
+		}
 
 
 		/*Fill in the header data*/

@@ -17,6 +17,9 @@
 #define PCM_FMT_NR50		10
 #define PCM_FMT_1BIT_LE		11
 #define PCM_FMT_KONRLE		12
+#define PCM_FMT_CM3			13
+#define PCM_FMT_CM3RAW		14
+#define PCM_FMT_QBERT		15
 
 /*Function prototype*/
 void PCMProc(int bank, char parameters[4][100]);
