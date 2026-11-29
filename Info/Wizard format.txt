@@ -1,0 +1,30 @@
+Song table
+=======================================
+The song table is comprised of 16-bit pointers for each song or sound effect.
+
+Song header
+=======================================
+The header of each song is structured with an 8-bit mask specifying which channels are used by the current song or sound effect (bits 0-3 music channel 1-4, 4-7 SFX channel 1-4), followed by 16-bit pointers for each channels specified in the mask byte.
+
+Song commands
+=======================================
+Each channel of a song or sound effect uses the following commands:
+00-7C xx = Play note (X = Length)
+7D xx yy = Play "raw" note (not properly functional) (X = Note, Y = Length)
+7E xx = Hold note (X = Length)
+7F xx = Rest (X = Length)
+80 = End of channel
+81 xx = Set volume (X = Value)
+82 xx = Start of repeat section (X = Number of times) (Up to 4 nesting levels)
+83 = End of repeat section
+84 xx = Set waveform (X = Waveform number)
+85 xx xx = Jump to position (X = Pointer)
+86 xx xx = Go to macro (X = Pointer) (1 level only)
+87 = Return from macro
+88 xx = Set volume envelope (X = Value)
+89 xx = Set pitch envelope (X = Value)
+8A = Set panning - L
+8B = Set panning - R
+8C = Set panning - L/R
+8D-8F = (No effect)
+90-93 = Set duty

@@ -1,0 +1,25 @@
+Song table
+=======================================
+The song table is comprised of 16-bit pointers for each song.
+
+Song header
+=======================================
+The header for each song is structured as follows (note that the below pointers are relative to the start of the song):
+1-2. Channel 1 pointer
+3-4. Channel 2 pointer
+5-6. Channel 3 pointer
+7-8. Channel 4 pointer
+9-10. End of song pointer - not read
+
+Song commands
+=======================================
+Songs are structured using the following commands:
+
+00-DF xx yy = Play note (X = Volume, Y = Length)
+E0 xx = Rest (X = Length)
+F0 xx = Set instrument (X = Value)
+F1 xx = Set panning (X = Value - 0 = L/R, 1 = L, 2 = R)
+F2 xx (yy zz) (aa...) = Set pitch modulation (X = Value - 0 = Off, don't use any other values, Y = Delay, Z = Count (specifies number of A values), A = Value)
+FF 00 = Song loop point
+FF 01 = Go to song loop point
+FF FF = End of channel (no loop)

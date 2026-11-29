@@ -1,0 +1,36 @@
+Song table
+=======================================
+The song table is comprised of 16-bit pointers for each song.
+
+Song header
+=======================================
+The header for each song is structured as follows:
+1. Tempo
+2-3. Channel 1 pointer
+4-5. Channel 2 pointer
+6-7. Channel 3 pointer
+8-9. Channel 4 pointer
+
+A value of 0000 for any of the above pointers means it is unused.
+
+Commands
+=======================================
+The following commands are used for each channel of a song:
+
+00-DF = Play note:
+	High nibble:
+	 - 0-C = Length from table
+	 - D xx xx = Set length (absolute) from next 2 bytes, little-endian
+	Low nibble:
+	 - 0-5/7 = Note = previous + n
+	 - 6 (yy yy) xx = Absolute note (X = Note, Y = Length, if using D value)
+         - 8 = Rest
+         - 9 = Hold note
+         - A-F = Previous - (16 - n)
+E0 xx = Start of repeat section (X = Number of times) 
+E1 = End of repeat section (restart if not done)
+E2 xx = Go to alternate ending from repeat on count (X = Count): When the driver reaches an $E2, it scans forward from that byte for the first $E2 p whose p equals the current pass, and continues after it. If that pass is the last one, the loop frame is popped, because the last ending has no $E1.
+F0 xx = Set instrument (X = Value)
+FE = Restart song
+FF = End of track
+Other value = Set NR51 value

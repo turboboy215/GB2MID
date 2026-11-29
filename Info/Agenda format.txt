@@ -1,0 +1,33 @@
+Song table
+=======================================
+The song table is comprised of a series of 4 16-bit pointers, one for each channel of a song.
+
+Song commands
+=======================================
+Songs are comprised of the following commands:
+00-7F (xx) = Play note (X = Length, if 80-9F (from note length table)) (00 = Rest in Doraemon 2/Dragon Slayer Gaiden, 7F in Pokonyan)
+80-9F = Length (if after note or command A5)
+A0 = End of channel
+A1 = Set song loop mode on
+A2 = Set song loop mode off
+A3 = Start of repeat section
+A4 = Tie this note with next if same pitch
+A5 xx = Set default note length (X = Note - 80)
+A6 xx = Set volume (X = Value - Ch1/2/4: 0-15, Ch3 = 0-1 - 0%, 2-5 - 25%, 6-9 - 50%, 10-15 - 100%)
+A7 xx = Set panning (X = Value - 1 - right, 2 - left, 0-3 - left/right)
+A8 xx xx = Set envelope list (X = Pointer)
+A9 xx = End of repeat section (1 level only) (X = Number of times)
+AA xx = Set duty (X = Value)
+AB xx xx = Set sweep list (Ch1) or drum kit (Ch4) (X = Pointer)
+AC xx yy yy = Go to macro (1 level only) (X = Number of times, Y = Pointer)
+AD xx xx = Set sweep list (Ch1) or drum kit (Ch4) (X = Pointer) (same as AB)
+AE -- yy yy = Set waveform (- = (Unused), Y = Pointer)
+AF xx = Set tempo (X = Value)
+B0 xx = Set tuning (X = Amount, signed)
+B1 xx = Set transpose (X = Amount, signed)
+B2 xx = Set note duration (X = Length (0 = off))
+B3 xx xx = Jump to position (X = Pointer)
+B4 xx = Game-specific marker (X = Value)
+B5 = Return from macro (if not done with times, then restart macro)
+B6 xx = Set NR50 (X = Value)
+B7 xx yy zz aa = Vibrato/slide (X = bits 6-7 - mode, bits 0-5 - step, Y = Delay, Z = Rate, A = Half)
