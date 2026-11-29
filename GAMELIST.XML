@@ -110,6 +110,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>4x4 World Trophy (E) (M5) [C][!]</name>
+		<gamecode>AQ3P</gamecode>
+		<rev>0</rev>
+		<checksum>AA3E</checksum>
+        <crc32>f62ad75e</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>3D</banks>
+		<parameters>CFG/4x4 World Trophy (E) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>007 - The World is Not Enough (U) [C][!]</name>
 		<gamecode>BO7E</gamecode>
 		<rev>0</rev>
@@ -1097,7 +1108,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4000</parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Adventures of Rocky and Bullwinkle, The (Beta1)</name>
@@ -1284,7 +1295,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Akumajou Special - Boku Dracula-kun (J) [!]</name>
@@ -1295,7 +1306,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Aladdin (E) (M6) [C][!]</name>
@@ -1617,6 +1628,17 @@
 		<parameters>6C1D\1</parameters>
 	</rom>
 	<rom>
+		<name>Amazing Robot (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>5ED1</checksum>
+        <crc32>7fb6ec5c</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
 		<name>Amazing Spider-Man 2, The (UE) [!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -1735,6 +1757,17 @@
         <format>Atlus</format>
 		<part></part>
 		<banks>80</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Animal Breeder 4 (J) [C][!]</name>
+		<gamecode>A4AJ</gamecode>
+		<rev>0</rev>
+		<checksum>C005</checksum>
+        <crc32>83d838c3</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>6</banks>
 		<parameters></parameters>
 	</rom>
 	<rom>
@@ -2065,7 +2098,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters>4000</parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Asterix (UE) (M5) [!]</name>
@@ -2076,7 +2109,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters>4000</parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Asteroids & Missile Command (U) [S][!]</name>
@@ -2307,7 +2340,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Azure Dreams (U) [C][!]</name>
@@ -2318,7 +2351,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>B.C. Kid (E) [!]</name>
@@ -2351,7 +2384,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>14</banks>
-		<parameters>4086</parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Baby T-Rex (E) [!]</name>
@@ -2440,6 +2473,17 @@
 		<part></part>
 		<banks>10</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Bakuretsu Senshi Warrior (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>F9D3</checksum>
+        <crc32>ecf1b801</crc32>
+        <format>Epoch_1</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters>0</parameters>
 	</rom>
 	<rom>
 		<name>Bakusou Dekotora Densetsu GB Special - Otoko Dokyou no Tenka Touitsu (J) [C][!]</name>
@@ -2750,6 +2794,17 @@
 		<parameters>4AEB\3</parameters>
 	</rom>
 	<rom>
+		<name>Bataille Navale (E) (M4) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>AE17</checksum>
+        <crc32>bab8b727</crc32>
+        <format>AJ_Gonzalez</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters>B</parameters>
+	</rom>
+	<rom>
 		<name>Batman - Return of the Joker (J)</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -2780,7 +2835,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Batman (JU) [!]</name>
@@ -2849,17 +2904,6 @@
 		<parameters>3</parameters>
 	</rom>
 	<rom>
-		<name>Bataille Navale (E) (M4) [!]</name>
-		<gamecode></gamecode>
-		<rev>0</rev>
-		<checksum>AE17</checksum>
-        <crc32>bab8b727</crc32>
-        <format>AJ_Gonzalez</format>
-		<part></part>
-		<banks>5</banks>
-		<parameters>4062</parameters>
-	</rom>
-	<rom>
 		<name>Battle Arena Toshinden (E) [S]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -2904,6 +2948,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Battle Fishers (J) [C][!]</name>
+		<gamecode>BBAJ</gamecode>
+		<rev>0</rev>
+		<checksum>E4AE</checksum>
+        <crc32>c99cf3c5</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>7C</banks>
+		<parameters>14</parameters>
+	</rom>
+	<rom>
 		<name>Battle of Kingdom (J)</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -2937,6 +2992,28 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Battle Tanx (E) (M3) [C][!]</name>
+		<gamecode>AVNP</gamecode>
+		<rev>0</rev>
+		<checksum>A1E2</checksum>
+        <crc32>2fcecb70</crc32>
+        <format>Lucky_Chicken</format>
+		<part></part>
+		<banks>8</banks>
+		<parameters>4744</parameters>
+	</rom>
+	<rom>
+		<name>Battle Tanx (U) [C][!]</name>
+		<gamecode>AVNE</gamecode>
+		<rev>0</rev>
+		<checksum>E642</checksum>
+        <crc32>4431f8e7</crc32>
+        <format>Lucky_Chicken</format>
+		<part></part>
+		<banks>8</banks>
+		<parameters>4744</parameters>
+	</rom>
+	<rom>
 		<name>Battle Unit Zeoth (J)</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -2957,17 +3034,6 @@
 		<part></part>
 		<banks>3</banks>
 		<parameters>CFG/Battle Unit Zeoth (U) [!].cfg</parameters>
-	</rom>
-	<rom>
-		<name>Battle Fishers (J) [C][!]</name>
-		<gamecode>BBAJ</gamecode>
-		<rev>0</rev>
-		<checksum>E4AE</checksum>
-        <crc32>c99cf3c5</crc32>
-        <format>Konami</format>
-		<part></part>
-		<banks>7C</banks>
-		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>BattleCity (J) [!]</name>
@@ -3572,7 +3638,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Blades of Steel (U) [!]</name>
@@ -3583,7 +3649,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Blaster Master - Enemy Below (U) [C][!]</name>
@@ -3946,7 +4012,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters>60F2</parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Bomber Boy (J) [!]</name>
@@ -4661,7 +4727,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Bugs Bunny & Lola Bunny -  Operation Carrots (E) (M6) [C][!]</name>
@@ -4672,7 +4738,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Bugs Bunny (U) [!]</name>
@@ -5321,7 +5387,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Castlevania Adventure, The (E) [!]</name>
@@ -5332,7 +5398,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Castlevania Adventure, The (U) [!]</name>
@@ -5343,7 +5409,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Castlevania EMO Demo (Unl) [C]</name>
@@ -5354,7 +5420,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Castlevania II - Belmont's Revenge (U) [!]</name>
@@ -5365,7 +5431,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Caterpillar Construction Zone (U) [C][!]</name>
@@ -5442,7 +5508,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Centipede (E) [M][!]</name>
@@ -5588,17 +5654,6 @@
 		<parameters>1</parameters>
 	</rom>
 	<rom>
-		<name>Chicken Run (U) (M5) [C][!]</name>
-		<gamecode>BCKE</gamecode>
-		<rev>0</rev>
-		<checksum>1968</checksum>
-        <crc32>f8bd2a01</crc32>
-        <format>AudioArts</format>
-		<part></part>
-		<banks>7</banks>
-		<parameters></parameters>
-	</rom>
-	<rom>
 		<name>Chee-Chai Alien (J) [C][!]</name>
 		<gamecode>VCAJ</gamecode>
 		<rev>0</rev>
@@ -5608,6 +5663,83 @@
 		<part></part>
 		<banks>3F,40</banks>
 		<parameters>1</parameters>
+	</rom>
+	<rom>
+		<name>Chessmaster, The (E) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>338E</checksum>
+        <crc32>02852e24</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>2</banks>
+		<parameters>CFG/Chessmaster, The (E) [!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Chessmaster, The (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>F013</checksum>
+        <crc32>82150e4a</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>2</banks>
+		<parameters>CFG/Chessmaster, The (J).cfg</parameters>
+	</rom>
+	<rom>
+		<name>Chessmaster, The (U)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>4ED2</checksum>
+        <crc32>c7ffc203</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>2</banks>
+		<parameters>CFG/Chessmaster, The (U).cfg</parameters>
+	</rom>
+	<rom>
+		<name>Chessmaster, The (U) [C][!]</name>
+		<gamecode>AC9E</gamecode>
+		<rev>0</rev>
+		<checksum>006A</checksum>
+        <crc32>1c13dbb0</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters>CFG/Chessmaster, The (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Chessmaster, The (UE) (V1.0) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>3F25</checksum>
+        <crc32>0c1d2b68</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>1</banks>
+		<parameters>CFG/Chessmaster, The (UE) (V1.0) [!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Chessmaster, The (UE) (V1.1) [!]</name>
+		<gamecode></gamecode>
+		<rev>1</rev>
+		<checksum>D2A0</checksum>
+        <crc32>59ed370c</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>1</banks>
+		<parameters>CFG/Chessmaster, The (UE) (V1.1) [!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Chicken Run (U) (M5) [C][!]</name>
+		<gamecode>BCKE</gamecode>
+		<rev>0</rev>
+		<checksum>1968</checksum>
+        <crc32>f8bd2a01</crc32>
+        <format>AudioArts</format>
+		<part></part>
+		<banks>7</banks>
+		<parameters></parameters>
 	</rom>
 	<rom>
 		<name>Chibi Maruko-chan - Go Chounai Minna de Game dayo! (J) [C]</name>
@@ -5926,7 +6058,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Contra Spirits (J) [S][!]</name>
@@ -5948,7 +6080,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters>4000</parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Cool Bricks (E) (M5) [C][!]</name>
@@ -6201,7 +6333,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Cross Hunter - Monster Hunter Version (J) [C][!]</name>
@@ -6344,7 +6476,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Cyborg Kuro-chan 2 - White Woods no Gyakushuu (J) [C][!]</name>
@@ -6356,6 +6488,17 @@
 		<part></part>
 		<banks>3F,40</banks>
 		<parameters>2</parameters>
+	</rom>
+	<rom>
+		<name>Cyraid (U) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>5E09</checksum>
+        <crc32>9d00da55</crc32>
+        <format>Epoch_1</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters>0</parameters>
 	</rom>
 	<rom>
 		<name>Daa! Daa! Daa! - Totsuzen Card de Battle de Uranai (J) [C][!]</name>
@@ -7678,6 +7821,50 @@
 		<parameters>CFG/Donkey Kong Land III (U) (V1.1) [S][!].cfg</parameters>
 	</rom>
 	<rom>
+		<name>Doraemon - Aruke Aruke Labyrinth (J) [C][!]</name>
+		<gamecode>ADAJ</gamecode>
+		<rev>0</rev>
+		<checksum>9BBE</checksum>
+        <crc32>f6d79a79</crc32>
+        <format>Epoch_2</format>
+		<part></part>
+		<banks>7,8,9,A,2D,2E,2E,3F,40</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>841E</checksum>
+        <crc32>a42524a3</crc32>
+        <format>Epoch_1</format>
+		<part></part>
+		<banks>8</banks>
+		<parameters>1</parameters>
+	</rom>
+	<rom>
+		<name>Doraemon 2 (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>D2D2</checksum>
+        <crc32>843bd5bc</crc32>
+        <format>Agenda</format>
+		<part></part>
+		<banks>2</banks>
+		<parameters>1</parameters>
+	</rom>
+	<rom>
+		<name>Doraemon DX 10 (J) [S]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>F24F</checksum>
+        <crc32>b368e717</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
 		<name>Doraemon Memories - Nobita no Omoide Daibouken (J) [C][!]</name>
 		<gamecode>BDMJ</gamecode>
 		<rev>0</rev>
@@ -7687,6 +7874,138 @@
 		<part></part>
 		<banks>40</banks>
 		<parameters>4A6F\26\2</parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Quiz Boy (J) (V1.0) [C][!]</name>
+		<gamecode>BQBJ</gamecode>
+		<rev>0</rev>
+		<checksum>AD08</checksum>
+        <crc32>3bbf9ea8</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Quiz Boy (J) (V1.1) [C][!]</name>
+		<gamecode>BQBJ</gamecode>
+		<rev>1</rev>
+		<checksum>D1AD</checksum>
+        <crc32>915356e3</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Quiz Boy 2 (J) [C][!]</name>
+		<gamecode>BQ7J</gamecode>
+		<rev>0</rev>
+		<checksum>D767</checksum>
+        <crc32>9e80199a</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy - Gakushuu Kanji Game (J) [C][!]</name>
+		<gamecode>BGKJ</gamecode>
+		<rev>0</rev>
+		<checksum>D9F2</checksum>
+        <crc32>67413f65</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy - Kanji Yomikaki Master (J) [C][!]</name>
+		<gamecode>BKYJ</gamecode>
+		<rev>0</rev>
+		<checksum>CC68</checksum>
+        <crc32>70156da7</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>B</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy - Kuku Game (J) [C][!]</name>
+		<gamecode>BQQJ</gamecode>
+		<rev>0</rev>
+		<checksum>891A</checksum>
+        <crc32>a8a353d8</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy 1 - Shou 1 Kokugo Kanji (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>A986</checksum>
+        <crc32>652b3ca4</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy 2 - Shou 1 Sansuu Keisan (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>C227</checksum>
+        <crc32>5333d083</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy 3 - Ku Ku Master (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>E06C</checksum>
+        <crc32>0356a509</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy 4 - Shou 2 Kokugo Kanji (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>5F13</checksum>
+        <crc32>45e3e8f2</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy 5 - Shou 2 Sansuu Keisan (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>3292</checksum>
+        <crc32>6b39f607</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Doraemon no Study Boy 6 - Gakushuu Kanji Master 1006 (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>42BF</checksum>
+        <crc32>5a16c88d</crc32>
+        <format>Wizard</format>
+		<part></part>
+		<banks>5</banks>
+		<parameters></parameters>
 	</rom>
 	<rom>
 		<name>Double Dragon (J) [!]</name>
@@ -7722,6 +8041,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Double Dragon 3 (U) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>0C12</checksum>
+        <crc32>fc970aef</crc32>
+        <format>Source_2</format>
+		<part></part>
+		<banks>8</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
 		<name>Double Dribble - 5 on 5 (U) [!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -7730,7 +8060,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Doubutsu no Ura (J) (Unreleased) [C][!]</name>
@@ -7895,7 +8225,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Dracula Densetsu II (J)</name>
@@ -7906,7 +8236,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Dragon Ball Z - Gokuu Gekitouden (J) [S]</name>
@@ -8182,6 +8512,28 @@
 		<part></part>
 		<banks>41</banks>
 		<parameters>CFG/Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Ruka no Tabadachi (J) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Dragon Slayer Gaiden (J) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>8190</checksum>
+        <crc32>10dcbdc3</crc32>
+        <format>Agenda</format>
+		<part></part>
+		<banks>2</banks>
+		<parameters>1</parameters>
+	</rom>
+	<rom>
+		<name>Dragon Slayer I (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>6766</checksum>
+        <crc32>308a2465</crc32>
+        <format>Epoch_1</format>
+		<part></part>
+		<banks>2</banks>
+		<parameters>0</parameters>
 	</rom>
 	<rom>
 		<name>Dragon Tales - Dragon Adventures (U) [C][!]</name>
@@ -8874,7 +9226,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>71</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>EMO Dao (Unl) [C]</name>
@@ -9193,7 +9545,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters>A</parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>F-1 World Grand Prix (J) (Unreleased) [C][!]</name>
@@ -9457,7 +9809,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>71</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Ferrari - Grand Prix Challenge (J)</name>
@@ -9678,6 +10030,28 @@
 		<part></part>
 		<banks>4</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Final Robot (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>16BF</checksum>
+        <crc32>c4d6f8bf</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>7</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
+		<name>Fire Dragon (Unl)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>16BF</checksum>
+        <crc32>275947f5</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Fire Fighter (U)</name>
@@ -10568,7 +10942,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E,F,10</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Ganbare Goemon 2 (J) [S]</name>
@@ -10579,7 +10953,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Ganbaruga (J)</name>
@@ -11129,7 +11503,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>E</parameters>
 	</rom>
 	<rom>
 		<name>God Medicine - Hukkoku Han (J) [S]</name>
@@ -11140,7 +11514,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>E</parameters>
 	</rom>
 	<rom>
 		<name>Godzilla - The Series - Monster Wars (E) (M3) [C][!]</name>
@@ -11404,7 +11778,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E,F,10</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Gran Duel - Shinki Dungeon no Hihou (J) [C][!]</name>
@@ -11558,7 +11932,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3E</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Grinch, The (J) [C]</name>
@@ -11569,7 +11943,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3E</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Grinch, The (U) [C][!]</name>
@@ -11580,7 +11954,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3E</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Gu Huo Lang II 2003 (Unl) [C][f1]</name>
@@ -11811,7 +12185,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Hana Yori Dango - Another Love Story (J) [C][!]</name>
@@ -11856,6 +12230,17 @@
 		<part></part>
 		<banks>F</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Harley-Davidson - Race Across America (U) [C][!]</name>
+		<gamecode>BHDE</gamecode>
+		<rev>0</rev>
+		<checksum>0B8C</checksum>
+        <crc32>644bac84</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>39</banks>
+		<parameters>CFG/Harley-Davidson - Race Across America (U) [C][!].cfg</parameters>
 	</rom>
 	<rom>
 		<name>Harry Boy and the Chamber of Secrets (Unl) [C][f1]</name>
@@ -11910,7 +12295,7 @@
 		<format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Harry Potter and The Chamber of Secrets (UE) (M10) [C][!]</name>
@@ -11965,7 +12350,7 @@
 		<format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Harry Potter IV 2003 (Unl) [C][f1]</name>
@@ -12617,6 +13002,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Hot Wheels - Stunt Track Driver (U) [C][!]</name>
+		<gamecode>AHEE</gamecode>
+		<rev>0</rev>
+		<checksum>9E9A</checksum>
+        <crc32>72a5e820</crc32>
+        <format>Lucky_Chicken</format>
+		<part></part>
+		<banks>3C</banks>
+		<parameters>63C9</parameters>
+	</rom>
+	<rom>
 		<name>Hoyle Card Games (U) [C][!]</name>
 		<gamecode>BCGE</gamecode>
 		<rev>0</rev>
@@ -12713,7 +13109,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters>4062</parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Hugo 2.5 (G) [C][!]</name>
@@ -12724,7 +13120,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>9</banks>
-		<parameters>4062</parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Humans, The (E) (M5)</name>
@@ -12834,7 +13230,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Hyper Lode Runner (J) (V1.0) [!]</name>
@@ -12867,7 +13263,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Hyper Olympic Winter 2000 (J) [C][!]</name>
@@ -13043,7 +13439,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>International Superstar Soccer (U) [S]</name>
@@ -13054,7 +13450,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>International Superstar Soccer '99 (E) [C][!]</name>
@@ -13063,20 +13459,9 @@
 		<checksum>5FB6</checksum>
         <crc32>1b76d115</crc32>
         <format>Konami</format>
-		<part>1/2=SFX</part>
-		<banks>1F</banks>
-		<parameters></parameters>
-	</rom>
-	<rom>
-		<name>International Superstar Soccer '99 (E) [C][!]</name>
-		<gamecode></gamecode>
-		<rev>0</rev>
-		<checksum>5FB6</checksum>
-        <crc32>1b76d115</crc32>
-        <format>Konami</format>
-		<part>2/2=Music</part>
-		<banks>20</banks>
-		<parameters>5\3</parameters>
+		<part></part>
+		<banks>1F,20</banks>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>International Superstar Soccer '99 (U) [C][!]</name>
@@ -13085,20 +13470,9 @@
 		<checksum>9D7D</checksum>
         <crc32>9d0290a7</crc32>
         <format>Konami</format>
-		<part>1/2=SFX</part>
-		<banks>1F</banks>
-		<parameters></parameters>
-	</rom>
-	<rom>
-		<name>International Superstar Soccer '99 (U) [C][!]</name>
-		<gamecode>AWZE</gamecode>
-		<rev>0</rev>
-		<checksum>9D7D</checksum>
-        <crc32>9d0290a7</crc32>
-        <format>Konami</format>
-		<part>2/2=Music</part>
-		<banks>20</banks>
-		<parameters>5\3</parameters>
+		<part></part>
+		<banks>1F,20</banks>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>International Superstar Soccer 2000 (E) [C][!]</name>
@@ -13142,7 +13516,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>International Track & Field (U) [C][!]</name>
@@ -13153,7 +13527,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Iron League (J)</name>
@@ -13186,7 +13560,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Itchy & Scratchy - Miniature Golf Madness (J) (Unreleased) [!]</name>
@@ -14311,6 +14685,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Kesamaru (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>791D</checksum>
+        <crc32>12caa1ca</crc32>
+        <format>Epoch_1</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters>1</parameters>
+	</rom>
+	<rom>
 		<name>Kettou Beast Wars - Beast Senshi Saikyou Ketteisen (J) [C][!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -14363,7 +14748,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Kid Icarus - Of Myths and Monsters (UE) [!]</name>
@@ -14517,7 +14902,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>1E,1F,20</banks>
-		<parameters></parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Kinniku Banzuke GB2 - Mezase! Muscle Champion (J) [C][!]</name>
@@ -14880,7 +15265,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 1 (J) [S]</name>
@@ -14902,7 +15287,7 @@
         <format>Konami</format>
 		<part>1/4=Gradius</part>
 		<banks>18</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 1 (J) [S]</name>
@@ -14913,7 +15298,7 @@
         <format>Konami</format>
 		<part>2/4=Akumajou Dracula</part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 1 (J) [S]</name>
@@ -14924,7 +15309,7 @@
         <format>Konami</format>
 		<part>3/4=Konami Racing</part>
 		<banks>20</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 1 (J) [S]</name>
@@ -14935,7 +15320,7 @@
         <format>Konami</format>
 		<part>4/4=Contra</part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 2 (J) [S]</name>
@@ -14957,7 +15342,7 @@
         <format>Konami</format>
 		<part>2/4=TwinBee</part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 2 (J) [S]</name>
@@ -14968,7 +15353,7 @@
         <format>Konami</format>
 		<part>3/4=Ganbare Goemon</part>
 		<banks>1E,1F,20</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 2 (J) [S]</name>
@@ -14979,7 +15364,7 @@
         <format>Konami</format>
 		<part>4/4=Bikers</part>
 		<banks>9</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 3 (J) [S]</name>
@@ -15001,7 +15386,7 @@
         <format>Konami</format>
 		<part>2/3=Gradius II</part>
 		<banks>E,F,10</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 3 (J) [S]</name>
@@ -15012,7 +15397,7 @@
         <format>Konami</format>
 		<part>3/3=Akumajou Dracula II</part>
 		<banks>18</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 4 (J) [S]</name>
@@ -15034,7 +15419,7 @@
         <format>Konami</format>
 		<part>2/4=Parodius</part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 4 (J) [S]</name>
@@ -15045,7 +15430,7 @@
         <format>Konami</format>
 		<part>3/4=Block Game</part>
 		<banks>13</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Konami Collection 4 (J) [S]</name>
@@ -15056,7 +15441,7 @@
         <format>Konami</format>
 		<part>4/4=Konami Sports</part>
 		<banks>1A</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.1 (E) [C][!]</name>
@@ -15078,7 +15463,7 @@
         <format>Konami</format>
 		<part>2/5=Gradius</part>
 		<banks>18</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.1 (E) [C][!]</name>
@@ -15089,7 +15474,7 @@
         <format>Konami</format>
 		<part>3/5=Castlevania</part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.1 (E) [C][!]</name>
@@ -15100,7 +15485,7 @@
         <format>Konami</format>
 		<part>4/5=Konami Racing</part>
 		<banks>20</banks>
-		<parameters>A</parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.1 (E) [C][!]</name>
@@ -15111,7 +15496,7 @@
         <format>Konami</format>
 		<part>5/5=Probotector</part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.2 (E) [C][!]</name>
@@ -15133,7 +15518,7 @@
         <format>Konami</format>
 		<part>2/4=Parodius</part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.2 (E) [C][!]</name>
@@ -15144,7 +15529,7 @@
         <format>Konami</format>
 		<part>3/4=Block Game</part>
 		<banks>13</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.2 (E) [C][!]</name>
@@ -15155,7 +15540,7 @@
         <format>Konami</format>
 		<part>4/4=Track & Field</part>
 		<banks>1A</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.3 (E) [C][!]</name>
@@ -15177,7 +15562,7 @@
         <format>Konami</format>
 		<part>2/4=Pop'n TwinBee</part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.3 (E) [C][!]</name>
@@ -15188,7 +15573,7 @@
         <format>Konami</format>
 		<part>3/4=Mystical Ninja Starring Goemon</part>
 		<banks>1E,1F,20</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.3 (E) [C][!]</name>
@@ -15199,7 +15584,7 @@
         <format>Konami</format>
 		<part>4/4=Bikers</part>
 		<banks>9</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.4 (E) [C][!]</name>
@@ -15221,7 +15606,7 @@
         <format>Konami</format>
 		<part>2/3=Gradius II</part>
 		<banks>E,F,10</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Konami GB Collection Vol.4 (E) [C][!]</name>
@@ -15232,7 +15617,7 @@
         <format>Konami</format>
 		<part>3/3=Castlevania II: Belmont's Revenge</part>
 		<banks>18</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami Golf (E)</name>
@@ -15243,7 +15628,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami Golf (J)</name>
@@ -15254,7 +15639,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami Ice Hockey (J)</name>
@@ -15265,7 +15650,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Konami Sports (J)</name>
@@ -15276,7 +15661,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Konami Winter Games (E) [C][!]</name>
@@ -16038,6 +16423,17 @@
 		<parameters>CFG/LEGO Stunt Rally (U) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
+		<name>Lei Nu Ji Shen (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>0710</checksum>
+        <crc32>0e88967c</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
 		<name>Lemmings & Oh No! More Lemmings (E) (Unreleased) [C][!]</name>
 		<gamecode>ALEP</gamecode>
 		<rev>0</rev>
@@ -16123,7 +16519,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4065</parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Les Aventures De TinTin - Le Temple du Soleil (E) (M3) [M]</name>
@@ -16134,7 +16530,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4065</parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Les Razmoket - 100% Angelica (F) [C][!]</name>
@@ -16486,7 +16882,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>32</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Looney Tunes Collector - Martian Alert! (E) (M6) [C][!]</name>
@@ -16497,7 +16893,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>31</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Looney Tunes Collector - Martian Quest! (J) [C][!]</name>
@@ -16508,7 +16904,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>30</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Looney Tunes Collector - Martian Revenge! (E) (M6) [C][!]</name>
@@ -16519,7 +16915,29 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>2C</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
+	</rom>
+	<rom>
+		<name>Looney Tunes Racing (E) (M6) [C][!]</name>
+		<gamecode>BLQP</gamecode>
+		<rev>0</rev>
+		<checksum>4B5E</checksum>
+        <crc32>7efdca8a</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>2D</banks>
+		<parameters>CFG/Looney Tunes Racing (E) (M6) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Looney Tunes Racing (U) (M6) [C][!]</name>
+		<gamecode>BLQE</gamecode>
+		<rev>0</rev>
+		<checksum>3064</checksum>
+        <crc32>66792cde</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>2D</banks>
+		<parameters>CFG/Looney Tunes Racing (U) (M6) [C][!].cfg</parameters>
 	</rom>
 	<rom>
 		<name>Loopz (U)</name>
@@ -16885,6 +17303,28 @@
 		<parameters>S</parameters>
 	</rom>
 	<rom>
+		<name>Magic Lamp (J) (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>B029</checksum>
+        <crc32>399c231f</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>7</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
+		<name>Magic Lamp (U) (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>B029</checksum>
+        <crc32>12faac24</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>7</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
 		<name>Magic Maze (Sachen) [!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -16894,6 +17334,17 @@
 		<part></part>
 		<banks>2</banks>
 		<parameters>CFG/Magic Maze (Sachen) [!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Magic Monkey (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>5ED1</checksum>
+        <crc32>8d24ccf3</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Magical Chase GB (J) [C][!]</name>
@@ -17520,7 +17971,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>2C</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Mary-Kate & Ashley - Crush Course (U) [C][!]</name>
@@ -17622,6 +18073,17 @@
 		<parameters>M</parameters>
 	</rom>
 	<rom>
+		<name>Matchbox - Emergency Patrol (U) [C][!]</name>
+		<gamecode>BEPE</gamecode>
+		<rev>0</rev>
+		<checksum>7FBC</checksum>
+        <crc32>a3f23d7e</crc32>
+        <format>Lucky_Chicken</format>
+		<part></part>
+		<banks>70</banks>
+		<parameters>794E</parameters>
+	</rom>
+	<rom>
 		<name>Maus, Die - Verrueckte Olympiade (G) [C][!]</name>
 		<gamecode>BVOD</gamecode>
 		<rev>0</rev>
@@ -17641,7 +18103,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4062</parameters>
+		<parameters>C</parameters>
 	</rom>
 	<rom>
 		<name>Maus, Die (E) (M4) [M]</name>
@@ -17652,7 +18114,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4062</parameters>
+		<parameters>C</parameters>
 	</rom>
 	<rom>
 		<name>Max Steel (U) (Unreleased) [C][!]</name>
@@ -18302,6 +18764,17 @@
 		<part></part>
 		<banks>3</banks>
 		<parameters>CFG/Metal Gear Solid (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Metal Masters (U)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>DF69</checksum>
+        <crc32>bf6866dc</crc32>
+        <format>AJ_Gonzalez</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Metal Slug (Unl) [C]</name>
@@ -19665,7 +20138,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Motocross Maniacs (J)</name>
@@ -19676,7 +20149,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Motocross Maniacs (U) (V1.0) [!]</name>
@@ -19687,7 +20160,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Motocross Maniacs (U) (V1.1) [!]</name>
@@ -19698,7 +20171,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Motocross Maniacs 2 (U) [C][!]</name>
@@ -20006,7 +20479,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Mummy, The (U) [C][!]</name>
@@ -20017,7 +20490,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D</banks>
-		<parameters>9</parameters>
+		<parameters>14</parameters>
 	</rom>
 	<rom>
 		<name>Muppets, The (E) (M7) [C][!]</name>
@@ -20138,7 +20611,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Mystical Ninja (U) [S][!]</name>
@@ -20149,7 +20622,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Nakajima Satoru - F-1 Hero '91 (J)</name>
@@ -20754,7 +21227,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Nemesis (J)</name>
@@ -20765,7 +21238,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Nemesis (U) [!]</name>
@@ -20776,7 +21249,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Nemesis (U) (V1.1) (Unreleased) [!]</name>
@@ -20787,7 +21260,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Nemesis II - The Return of the Hero (E) [!]</name>
@@ -20798,7 +21271,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E,F,10</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Nemesis II (J)</name>
@@ -20809,7 +21282,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E,F,10</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Nettou Garou 2 (J) [S]</name>
@@ -20988,6 +21461,17 @@
 		<parameters>CFG/New Batman Adventures, The - Chaos in Gotham (U) [C][!].cfg</parameters>
 	</rom>
 	<rom>
+		<name>New Chessmaster, The (J) (M2) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>0C55</checksum>
+        <crc32>5e1c3e8d</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters>CFG/New Chessmaster, The (J) (M2) [!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>New SD Gundam (J) [S]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -21051,7 +21535,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>NFL Quarterback Club (J) [!]</name>
@@ -21513,7 +21997,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters>4018</parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Obelix (E) (M2) (Fre-Ger) [S]</name>
@@ -21524,7 +22008,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters>4018</parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Obelix (E) (M4) [C][!]</name>
@@ -21535,7 +22019,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters>405C</parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Oddworld Adventures (UE) [!]</name>
@@ -21580,6 +22064,17 @@
 		<part></part>
 		<banks>1</banks>
 		<parameters>3DBD\49\2</parameters>
+	</rom>
+	<rom>
+		<name>Ohasuta Yamachan & Raymond (J) [C][!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>5C51</checksum>
+        <crc32>840ef32f</crc32>
+        <format>Epoch_2</format>
+		<part></part>
+		<banks>A,B,C,D</banks>
+		<parameters></parameters>
 	</rom>
 	<rom>
 		<name>Oira Jajamaru! Sekai Daibouken (J) [!]</name>
@@ -21722,7 +22217,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Original Moorhuhn Jagd, Die (G) [C][!]</name>
@@ -21788,7 +22283,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Otogi Banasi Tai (J) [S]</name>
@@ -21821,7 +22316,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters>4062</parameters>
+		<parameters>C</parameters>
 	</rom>
 	<rom>
 		<name>Ottifanten - Kommando Stoertebeker (G) [C][!]</name>
@@ -21865,7 +22360,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>E</parameters>
 	</rom>
 	<rom>
 		<name>Out of Gas (U) [!]</name>
@@ -22308,6 +22803,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Parasoru Hembei (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>7CE4</checksum>
+        <crc32>ae97ec53</crc32>
+        <format>Epoch_1</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters>1</parameters>
+	</rom>
+	<rom>
 		<name>Parodius (UE) [!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -22316,10 +22822,10 @@
 		<format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
-		<name>Parodius da! (J)</name>
+		<name>Parodius Da! (J)</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
 		<checksum>1234</checksum>
@@ -22327,7 +22833,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Parts Collection - Medarot Kuma (J) [S]</name>
@@ -22448,7 +22954,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>	
 	<rom>
 		<name>Pinball - 66hiki no Wani Daikoushin! (J)</name>
@@ -22833,7 +23339,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>1E</banks>
-		<parameters></parameters>
+		<parameters>13</parameters>
 	</rom>
 	<rom>
 		<name>Pocket Golf (U) (Unreleased) [C][!]</name>
@@ -24002,6 +24508,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Pokonyan! - Yume no Daibouken (J) [S]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>888F</checksum>
+        <crc32>61c34232</crc32>
+        <format>Agenda</format>
+		<part></part>
+		<banks>8</banks>
+		<parameters>2</parameters>
+	</rom>
+	<rom>
 		<name>Polaris SnoCross (U) [C][!]</name>
 		<gamecode>VPSE</gamecode>
 		<rev>0</rev>
@@ -24087,7 +24604,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Pop Up (U) [!]</name>
@@ -24098,7 +24615,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters>4000</parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Pop'n Music GB - Animated Melody (J) [C][!]</name>
@@ -24200,28 +24717,6 @@
 		<parameters>S</parameters>
 	</rom>
 	<rom>
-		<name>Power Pro GB (J) (V1.0) [S]</name>
-		<gamecode></gamecode>
-		<rev>0</rev>
-		<checksum>AE63</checksum>
-        <crc32>2e123f5b</crc32>
-        <format>Konami</format>
-		<part></part>
-		<banks>10</banks>
-		<parameters></parameters>
-	</rom>
-	<rom>
-		<name>Power Pro GB (J) (V1.1) [S][!]</name>
-		<gamecode></gamecode>
-		<rev>1</rev>
-		<checksum>AE63</checksum>
-        <crc32>71bea855</crc32>
-        <format>Konami</format>
-		<part></part>
-		<banks>10</banks>
-		<parameters></parameters>
-	</rom>
-	<rom>
 		<name>Pocket Pro Kun Pocket (J) (V1.0) [C][!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -24286,6 +24781,28 @@
 		<part></part>
 		<banks>8</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Power Pro GB (J) (V1.0) [S]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>AE63</checksum>
+        <crc32>2e123f5b</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>F,10</banks>
+		<parameters>12</parameters>
+	</rom>
+	<rom>
+		<name>Power Pro GB (J) (V1.1) [S][!]</name>
+		<gamecode></gamecode>
+		<rev>1</rev>
+		<checksum>AE63</checksum>
+        <crc32>71bea855</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>F,10</banks>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Power Racer (Beta)</name>
@@ -24769,7 +25286,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Probotector 2 (Beta) [S]</name>
@@ -25146,6 +25663,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Pyramids of Ra (U)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>46EE</checksum>
+        <crc32>abef175b</crc32>
+        <format>Source_1</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
 		<name>Q Billion (J)</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -25185,7 +25713,29 @@
 		<checksum>6ACB</checksum>
         <crc32>e9ba4bad</crc32>
         <format>David_Warhol</format>
-		<part></part>
+		<part>1/2=Music</part>
+		<banks>4</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Q-bert II (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>6ACB</checksum>
+        <crc32>e9ba4bad</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>2</banks>
+		<parameters>CFG/Q-bert II (J) - Samples.cfg</parameters>
+	</rom>
+	<rom>
+		<name>Q-bert II (UE) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>B9D8</checksum>
+        <crc32>b0109545</crc32>
+        <format>David_Warhol</format>
+		<part>1/2=Music</part>
 		<banks>4</banks>
 		<parameters></parameters>
 	</rom>
@@ -25195,10 +25745,10 @@
 		<rev>0</rev>
 		<checksum>B9D8</checksum>
         <crc32>b0109545</crc32>
-        <format>David_Warhol</format>
-		<part></part>
-		<banks>4</banks>
-		<parameters></parameters>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>2</banks>
+		<parameters>CFG/Q-bert II (UE) [!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Qi Tian Da Sheng - Sun Wu Kong (Unl) [C]</name>
@@ -25209,7 +25759,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>	
 	<rom>
 		<name>Qix (JU) [!]</name>
@@ -25286,7 +25836,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Quarth (U) [!]</name>
@@ -25297,7 +25847,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Quest - Magic Century (U) [C][!]</name>
@@ -25473,7 +26023,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>40</banks>
-		<parameters>4093</parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Raging Fighter (UE) [!]</name>
@@ -25484,7 +26034,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>E</parameters>
 	</rom>
 	<rom>
 		<name>Railway (Sachen 4-in-1 Vol. 5) (Unl) [!]</name>
@@ -25507,6 +26057,17 @@
 		<part></part>
 		<banks>3F</banks>
 		<parameters>4\4000</parameters>
+	</rom>
+	<rom>
+		<name>Rainbow Prince (Unl)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>D100</checksum>
+        <crc32>10f447f0</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>8</banks>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Raku x Raku - Cut Shuu (J) [C][!]</name>
@@ -26485,7 +27046,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Rockman World (J) [!]</name>
@@ -26694,7 +27255,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>20</banks>
-		<parameters>406A</parameters>
+		<parameters>10</parameters>
 	</rom>
 	<rom>
 		<name>Ronaldo V.Soccer (U) (M4) [C][!]</name>
@@ -26705,7 +27266,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>20</banks>
-		<parameters>406A</parameters>
+		<parameters>10</parameters>
 	</rom>
 	<rom>
 		<name>Rolan's Curse (U) [!]</name>
@@ -28080,7 +28641,18 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>5</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
+	</rom>
+	<rom>
+		<name>School Fighter (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>0000</checksum>
+        <crc32>9f64fb1c</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Scooby-Doo! - Classic Creep Capers (U) [C][!]</name>
@@ -28146,7 +28718,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>5</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Sea-Doo Hydrocross (U) (Unreleased) [C][!]</name>
@@ -29180,7 +29752,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Skate or Die - Bad 'N Rad (U) [!]</name>
@@ -29191,7 +29763,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Skate or Die - Tour de Thrash (U)</name>
@@ -29268,7 +29840,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Smurfs Nightmare, The (E) (M4) [C][!]</name>
@@ -29279,7 +29851,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Smurfs Nightmare, The (U) [C][!]</name>
@@ -29290,7 +29862,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Smurfs, The (UE) (V1.0) (M4) [!]</name>
@@ -29301,7 +29873,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters>4018</parameters>
+		<parameters>7</parameters>
 	</rom>
 	<rom>
 		<name>Smurfs, The (UE) (V1.1) (M3) [S][!]</name>
@@ -29312,7 +29884,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters>4018</parameters>
+		<parameters>7</parameters>
 	</rom>
 	<rom>
 		<name>Sneaky Snakes (UE) [!]</name>
@@ -29357,6 +29929,39 @@
 		<part></part>
 		<banks>7</banks>
 		<parameters>2\5F00</parameters>
+	</rom>
+	<rom>
+		<name>Snoopy Tennis (E) (M6) [C][!]</name>
+		<gamecode>BS9P</gamecode>
+		<rev>0</rev>
+		<checksum>6E70</checksum>
+        <crc32>8c2d9b43</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>A</banks>
+		<parameters>CFG/Snoopy Tennis (E) (M6) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Snoopy Tennis (J) [C][!]</name>
+		<gamecode>BS9J</gamecode>
+		<rev>0</rev>
+		<checksum>0208</checksum>
+        <crc32>d088eefd</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>A</banks>
+		<parameters>CFG/Snoopy Tennis (J) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Snoopy Tennis (U) (M3) [C][!]</name>
+		<gamecode>BS9E</gamecode>
+		<rev>0</rev>
+		<checksum>5D0C</checksum>
+        <crc32>d882eccc</crc32>
+        <format>PCM</format>
+		<part></part>
+		<banks>A</banks>
+		<parameters>CFG/Snoopy Tennis (U) (M3) [C][!].cfg</parameters>
 	</rom>
 	<rom>
 		<name>Snow Bros. Jr. (E) [!]</name>
@@ -30082,7 +30687,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters>A</parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Spirou - La Panique Mecanique (E) (M7) [C][!]</name>
@@ -30104,7 +30709,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4062</parameters>
+		<parameters>A</parameters>
 	</rom>
 	<rom>
 		<name>Spirou (E) (M4) [S][!]</name>
@@ -30115,7 +30720,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4062</parameters>
+		<parameters>A</parameters>
 	</rom>
 	<rom>
 		<name>Splitz (J)</name>
@@ -30613,6 +31218,17 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Stone Age (Unl) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>0000</checksum>
+        <crc32>e7d9d377</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
 		<name>Stranded Kids (E) (M3) [C][!]</name>
 		<gamecode>AVKP</gamecode>
 		<rev>0</rev>
@@ -30621,7 +31237,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>1E,1F</banks>
-		<parameters></parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Street Fighter Alpha - Warriors' Dreams (E) [C][!]</name>
@@ -31589,7 +32205,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>1E,1F</banks>
-		<parameters></parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Survival Kids (U) [C][!]</name>
@@ -31600,7 +32216,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>1E,1F</banks>
-		<parameters></parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Survival Kids 2 - Dasshutsu!! Futago Shima! (J) [C][!]</name>
@@ -31735,6 +32351,39 @@
 		<parameters>1</parameters>
 	</rom>
 	<rom>
+		<name>Sylvanian Families - Otogi no Kuni no Pendant (J) [C][!]</name>
+		<gamecode>ALVJ</gamecode>
+		<rev>0</rev>
+		<checksum>EEFE</checksum>
+        <crc32>c6fe4497</crc32>
+        <format>Epoch_2</format>
+		<part></part>
+		<banks>71,72,73,74,75,76,77,78,79</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Sylvanian Families 2 - Irozuku Mori no Fantasy (J) [C][!]</name>
+		<gamecode>BLVJ</gamecode>
+		<rev>0</rev>
+		<checksum>D19D</checksum>
+        <crc32>f82d391f</crc32>
+        <format>Epoch_2</format>
+		<part></part>
+		<banks>71,72,73,74,75,76,77,78,79</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Sylvanian Families 2 - Irozuku Mori no Fantasy (J) (V1.1) (Unreleased) [C][!]</name>
+		<gamecode>BLVJ</gamecode>
+		<rev>1</rev>
+		<checksum>AC62</checksum>
+        <crc32>ad6f3bdf</crc32>
+        <format>Epoch_2</format>
+		<part></part>
+		<banks>71,72,73,74,75,76,77,78,79</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
 		<name>Sylvanian Families 3 - Hoshi Furu Yoru no Sunadokei (J) [C]</name>
 		<gamecode>BL3J</gamecode>
 		<rev>0</rev>
@@ -31765,7 +32414,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4062</parameters>
+		<parameters>F</parameters>
 	</rom>
 	<rom>
 		<name>Sylvester and Tweety (U) (M3) [C][!]</name>
@@ -31776,7 +32425,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4062</parameters>
+		<parameters>F</parameters>
 	</rom>
 	<rom>
 		<name>T2 - The Arcade Game (J)</name>
@@ -32236,9 +32885,20 @@
 		<checksum>49A9</checksum>
         <crc32>cf24506c</crc32>
         <format>Konami</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>7</parameters>
+	</rom>
+	<rom>
+		<name>Teenage Mutant Hero Turtles - Back from the Sewers (E) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>49A9</checksum>
+        <crc32>cf24506c</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>F</banks>
+		<parameters>CFG/Teenage Mutant Hero Turtles - Back from the Sewers (E) [!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Hero Turtles - Fall of the Foot Clan (E) [!]</name>
@@ -32249,7 +32909,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Hero Turtles III - Radical Rescue (E) (V1.0) [!]</name>
@@ -32260,7 +32920,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Hero Turtles III - Radical Rescue (E) (V1.1) [!]</name>
@@ -32271,7 +32931,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles - Back From the Sewers (U) [!]</name>
@@ -32280,9 +32940,20 @@
 		<checksum>3C89</checksum>
         <crc32>44f51c73</crc32>
         <format>Konami</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>7</parameters>
+	</rom>
+	<rom>
+		<name>Teenage Mutant Ninja Turtles - Back From the Sewers (U) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>3C89</checksum>
+        <crc32>44f51c73</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>F</banks>
+		<parameters>CFG/Teenage Mutant Ninja Turtles - Back From the Sewers (U) [!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles - Fall of the Foot Clan (U) [!]</name>
@@ -32293,7 +32964,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles (J) [!]</name>
@@ -32304,7 +32975,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles 2 (J)</name>
@@ -32313,9 +32984,20 @@
 		<checksum>1E0A</checksum>
         <crc32>84e6fb25</crc32>
         <format>Konami</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>7</parameters>
+	</rom>
+	<rom>
+		<name>Teenage Mutant Ninja Turtles 2 (J)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>1E0A</checksum>
+        <crc32>84e6fb25</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>F</banks>
+		<parameters>CFG/Teenage Mutant Ninja Turtles 2 (J) - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles 3 - Turtles Kiki Ippatsu (J)</name>
@@ -32326,7 +33008,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles III - Radical Rescue (U) [!]</name>
@@ -32337,7 +33019,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Teenage Mutant Ninja Turtles III - Radical Rescue (U) (V1.1) (Unreleased) [!]</name>
@@ -32348,7 +33030,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Tekichuu Rush (J)</name>
@@ -32472,6 +33154,50 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Test Drive 6 (Beta) (M5) [C][!]</name>
+		<gamecode>AW6P</gamecode>
+		<rev>0</rev>
+		<checksum>C61A</checksum>
+        <crc32>2f179045</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>CFG/Test Drive 6 (Beta) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Test Drive 6 (E) (M5) [C][!]</name>
+		<gamecode>AW6P</gamecode>
+		<rev>0</rev>
+		<checksum>514C</checksum>
+        <crc32>13691ceb</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>CFG/Test Drive 6 (E) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Test Drive 6 (U) [C][!]</name>
+		<gamecode>AW6E</gamecode>
+		<rev>0</rev>
+		<checksum>A05C</checksum>
+        <crc32>5ce00547</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>CFG/Test Drive 6 (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Test Drive 6 (U) (V1.1) (Unreleased) [C][!]</name>
+		<gamecode>AW6E</gamecode>
+		<rev>1</rev>
+		<checksum>679F</checksum>
+        <crc32>5333c5db</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>CFG/Test Drive 6 (U) (V1.1) (Unreleased) [C][!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>Test Drive 2001 (U) [C][!]</name>
 		<gamecode>BTEE</gamecode>
 		<rev>0</rev>
@@ -32494,6 +33220,17 @@
 		<parameters>S</parameters>
 	</rom>
 	<rom>
+		<name>Test Drive Cycles (U) [C][!]</name>
+		<gamecode>BTDE</gamecode>
+		<rev>0</rev>
+		<checksum>F477</checksum>
+        <crc32>e32bb06f</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>33</banks>
+		<parameters>CFG/Test Drive Cycles (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>Test Drive Le Mans (U) (M3) [C][!]</name>
 		<gamecode>B24E</gamecode>
 		<rev>0</rev>
@@ -32503,6 +33240,17 @@
 		<part></part>
 		<banks>2,3C</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Test Drive Off-Road 3 (U) [C][!]</name>
+		<gamecode>VQ3E</gamecode>
+		<rev>0</rev>
+		<checksum>5221</checksum>
+        <crc32>0fdd5b9e</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>3D</banks>
+		<parameters>CFG/Test Drive Off-Road 3 (U) [C][!].cfg</parameters>
 	</rom>
 	<rom>
 		<name>Tetris (W) (V1.0) [!]</name>
@@ -32725,6 +33473,28 @@
 		<parameters></parameters>
 	</rom>
 	<rom>
+		<name>Tiger A Dragon (Unl)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>0000</checksum>
+        <crc32>933513a6</crc32>
+        <format>Konami</format>
+		<part></part>
+		<banks>3</banks>
+		<parameters>4</parameters>
+	</rom>
+	<rom>
+		<name>Tiger Woods PGA Tour 2000 (U) [C][!]</name>
+		<gamecode>AYGE</gamecode>
+		<rev>0</rev>
+		<checksum>603D</checksum>
+        <crc32>a6dfb1d9</crc32>
+        <format>Xantera</format>
+		<part></part>
+		<banks>A</banks>
+		<parameters>CFG/Tiger Woods PGA Tour 2000 (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>Tintin in Tibet (E) (M4) (Eng-Fre-Ger-Dut) [S]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -32733,7 +33503,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4060</parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Tintin in Tibet (E) (M4) (Eng-Spa-Ita-Swe) [S][!]</name>
@@ -32744,7 +33514,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4060</parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Tintin in Tibet (E) (M7) [C][!].gbc</name>
@@ -32755,7 +33525,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4060</parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures - Babs' Big Break (E) [!]</name>
@@ -32766,7 +33536,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>A</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures - Babs' Big Break (J)</name>
@@ -32777,7 +33547,7 @@
 		<format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>A</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures - Buster Saves the Day (E) (M5) [C][!]</name>
@@ -32810,7 +33580,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>10</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures - Wacky Sports (U) [!]</name>
@@ -32821,7 +33591,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>10</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures 2 - Montana's Movie Madness (U) [!]</name>
@@ -32832,7 +33602,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>C</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures 2 (J)</name>
@@ -32843,7 +33613,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>C</parameters>
 	</rom>
 	<rom>
 		<name>Tiny Toon Adventures 3 (J)</name>
@@ -32854,7 +33624,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>10</parameters>
 	</rom>
 	<rom>
 		<name>Tip Off (UE) [!]</name>
@@ -33602,7 +34372,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Trap & Turn (Sachen) [!]</name>
@@ -33855,7 +34625,7 @@
 		<format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4065</parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Turok - Battle of the Bionosaurs (UE) (M4) [!]</name>
@@ -33866,7 +34636,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4065</parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>Turok - Rage Wars (UE) (M4) [C][!]</name>
@@ -33877,7 +34647,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>40</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Turok 2 - Seeds of Evil (J) [C][!]</name>
@@ -33888,7 +34658,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4065</parameters>
+		<parameters>E</parameters>
 	</rom>
 	<rom>
 		<name>Turok 2 - Seeds of Evil (U) (M4) [C][!]</name>
@@ -33899,7 +34669,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>10</banks>
-		<parameters>4065</parameters>
+		<parameters>E</parameters>
 	</rom>
 	<rom>
 		<name>Turok 3 - Shadow of Oblivion (UE) (M4) [C][!]</name>
@@ -33910,7 +34680,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>40</banks>
-		<parameters>4087</parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>Turrican (UE) [!]</name>
@@ -34031,7 +34801,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Tyco RC - Racin' Ratz (U) [C][!]</name>
@@ -34108,7 +34878,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>20</banks>
-		<parameters>406A</parameters>
+		<parameters>10</parameters>
 	</rom>
 	<rom>
 		<name>Ultima - Runes of Virtue (J) [!]</name>
@@ -34196,7 +34966,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Ultraman Ball (J) [S][!]</name>
@@ -34460,7 +35230,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>11</banks>
-		<parameters>408C</parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>V-Rally - Championship Edition (J) [C][!]</name>
@@ -34471,7 +35241,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>11</banks>
-		<parameters>408C</parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>V-Rally - Championship Edition (U) (M3) [C][!]</name>
@@ -34482,7 +35252,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>11</banks>
-		<parameters>408C</parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>V-Rally - Championship Edition (U) (M3) [M][!]</name>
@@ -34493,7 +35263,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>408C</parameters>
+		<parameters>D</parameters>
 	</rom>
 	<rom>
 		<name>VS Lemmings (J) [C][!]</name>
@@ -35109,7 +35879,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D,E,F,10</banks>
-		<parameters>9</parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Woody Woodpecker Racing (U) [C][!]</name>
@@ -35120,7 +35890,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D,E,F,10</banks>
-		<parameters>9</parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Woody Woodpecker no Go! Go! Racing (J) [C][!]</name>
@@ -35131,7 +35901,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>D,E,F,10</banks>
-		<parameters>9</parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Wordhai (U) (Unreleased) [!]</name>
@@ -35222,6 +35992,17 @@
 		<parameters>CFG/Work Master 2 DEMO V1.99 (Unl) [C].cfg</parameters>
 	</rom>
 	<rom>
+		<name>Workboy (U) (Unreleased) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>17DC</checksum>
+        <crc32>e81ec588</crc32>
+        <format>Source_2</format>
+		<part></part>
+		<banks>4</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
 		<name>World Beach Volley - 1992 GB Cup (E) [!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -35252,7 +36033,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters>A</parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>World Cup '98 (E) [S][!]</name>
@@ -35362,7 +36143,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F,10</banks>
-		<parameters></parameters>
+		<parameters>11</parameters>
 	</rom>
 	<rom>
 		<name>World Soccer GB 2000 (J) [C][!]</name>
@@ -35382,9 +36163,20 @@
 		<checksum>A923</checksum>
         <crc32>dd18db5f</crc32>
         <format>Konami</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>1F</banks>
-		<parameters></parameters>
+		<parameters>14</parameters>
+	</rom>
+	<rom>
+		<name>World Soccer GB2 (J) [C][!]</name>
+		<gamecode>AWZJ</gamecode>
+		<rev>0</rev>
+		<checksum>A923</checksum>
+        <crc32>dd18db5f</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>18</banks>
+		<parameters>CFG/World Soccer GB2 (J) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Worm Visitor (Sachen 4-in-1 Vol. 5) (Unl) [!]</name>
@@ -35626,7 +36418,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>9</parameters>
 	</rom>
 	<rom>
 		<name>Xiao Tai Ji - Shen Hua Li Xian (Unl) [C][f1]</name>
@@ -36000,7 +36792,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Yongzhe Dou Elong 1 & 2 (Unl) [C]</name>
@@ -36220,7 +37012,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>1E,1F</banks>
-		<parameters>9</parameters>
+		<parameters>12</parameters>
 	</rom>
 	<rom>
 		<name>Yuu Yuu Hakusho - Ankoku Bujutsu Kai (J)</name>
@@ -36407,7 +37199,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters>8</parameters>
+		<parameters>F</parameters>
 	</rom>
 	<rom>
 		<name>Zen - Intergalactic Ninja (U)</name>
@@ -36418,7 +37210,7 @@
         <format>Konami</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters>8</parameters>
+		<parameters>F</parameters>
 	</rom>
 	<rom>
 		<name>Zen-Nihon Shounen Soccer Taikai - Mezase Nihon Ichi! (J) [C][!]</name>

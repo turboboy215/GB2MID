@@ -130,3 +130,7 @@
 #define Lucky_Chicken			0x81
 #define Source_1				0x82
 #define Source_2				0x83
+#define Epoch_1					0x84
+#define Agenda					0x85
+#define Wizard					0x86
+#define Epoch_2					0x87

@@ -639,6 +639,10 @@ int main(int args, char* argv[])
             {
                 driver = ACT_Japan;
             }
+            else if (!strcmp(formatString, "Agenda"))
+            {
+                driver = Agenda;
+            }
             else if (!strcmp(formatString, "Aicom"))
             {
                 driver = Aicom;
@@ -774,6 +778,14 @@ int main(int args, char* argv[])
             else if (!strcmp(formatString, "Ei_How_Yang"))
             {
                 driver = Ei_How_Yang;
+            }
+            else if (!strcmp(formatString, "Epoch_1"))
+            {
+                driver = Epoch_1;
+            }
+            else if (!strcmp(formatString, "Epoch_2"))
+            {
+                driver = Epoch_2;
             }
             else if (!strcmp(formatString, "Equilibrium"))
             {
@@ -1154,6 +1166,10 @@ int main(int args, char* argv[])
             else if (!strcmp(formatString, "Winkysoft"))
             {
                 driver = Winkysoft;
+            }
+            else if (!strcmp(formatString, "Wizard"))
+            {
+                driver = Wizard;
             }
             else if (!strcmp(formatString, "Xantera"))
             {
