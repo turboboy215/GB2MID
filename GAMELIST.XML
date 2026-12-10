@@ -990,6 +990,17 @@
 		<parameters>CFG/1942 (U) [C][!].cfg</parameters>
 	</rom>
 	<rom>
+		<name>Absolute X (E) (Unreleased) [C][!]</name>
+		<gamecode>BUXP</gamecode>
+		<rev>0</rev>
+		<checksum>37C2</checksum>
+        <crc32>5046c427</crc32>
+        <format>Lemon_Player</format>
+		<part></part>
+		<banks>14</banks>
+		<parameters>CFG/Absolute X (E) (Unreleased) [C][!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>Ace Striker (J)</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -1020,7 +1031,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Addams Family, The - Pugsley's Scavenger Hunt (U) [a1]</name>
@@ -1031,7 +1042,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Addams Family, The (E) (M3) [!]</name>
@@ -1527,6 +1538,72 @@
 		<part></part>
 		<banks>7</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>All Star Tennis 2000 (E) [C][!]</name>
+		<gamecode>AZTP</gamecode>
+		<rev>0</rev>
+		<checksum>897D</checksum>
+        <crc32>952b94e5</crc32>
+        <format>Gerard_Gourley</format>
+		<part>1/2=Music</part>
+		<banks>14</banks>
+		<parameters>CFG/All Star Tennis 2000 (E) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>All Star Tennis 2000 (E) [C][!]</name>
+		<gamecode>AZTP</gamecode>
+		<rev>0</rev>
+		<checksum>897D</checksum>
+        <crc32>952b94e5</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>12</banks>
+		<parameters>CFG/All Star Tennis 2000 (E) [C][!] - Samples.cfg</parameters>
+	</rom>
+	<rom>
+		<name>All Star Tennis 2000 (E) (AZTX) (Unreleased) [C][!]</name>
+		<gamecode>AZTX</gamecode>
+		<rev>0</rev>
+		<checksum>3F00</checksum>
+        <crc32>deff8dfb</crc32>
+        <format>Gerard_Gourley</format>
+		<part>1/2=Music</part>
+		<banks>14</banks>
+		<parameters>CFG/All Star Tennis 2000 (E) (AZTX) (Unreleased) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>All Star Tennis 2000 (E) (AZTX) (Unreleased) [C][!]</name>
+		<gamecode>AZTX</gamecode>
+		<rev>0</rev>
+		<checksum>3F00</checksum>
+        <crc32>deff8dfb</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>12</banks>
+		<parameters>CFG/All Star Tennis 2000 (E) (AZTX) (Unreleased) [C][!] - Samples.cfg</parameters>
+	</rom>
+	<rom>
+		<name>All Star Tennis 2000 (U) (Unreleased) [C][!]</name>
+		<gamecode>AZTE</gamecode>
+		<rev>0</rev>
+		<checksum>897D</checksum>
+        <crc32>9890bcb4</crc32>
+        <format>Gerard_Gourley</format>
+		<part>1/2=Music</part>
+		<banks>14</banks>
+		<parameters>CFG/All Star Tennis 2000 (U) (Unreleased) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>All Star Tennis 2000 (U) (Unreleased) [C][!]</name>
+		<gamecode>AZTE</gamecode>
+		<rev>0</rev>
+		<checksum>897D</checksum>
+        <crc32>9890bcb4</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>12</banks>
+		<parameters>CFG/All Star Tennis 2000 (U) (Unreleased) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Alleyway (W) [!]</name>
@@ -2374,6 +2451,50 @@
 		<part></part>
 		<banks>8</banks>
 		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Babe and Friends (E) (M5) [C][!]</name>
+		<gamecode>AVAP</gamecode>
+		<rev>0</rev>
+		<checksum>ABE9</checksum>
+        <crc32>b3681854</crc32>
+        <format>Gerard_Gourley</format>
+		<part>1/2=Music</part>
+		<banks>3F</banks>
+		<parameters>CFG/Babe and Friends (E) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Babe and Friends (E) (M5) [C][!]</name>
+		<gamecode>AVAP</gamecode>
+		<rev>0</rev>
+		<checksum>ABE9</checksum>
+        <crc32>b3681854</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>1E</banks>
+		<parameters>CFG/Babe and Friends (E) (M5) [C][!] - Samples.cfg</parameters>
+	</rom>
+	<rom>
+		<name>Babe and Friends (U) [C][!]</name>
+		<gamecode>AVAE</gamecode>
+		<rev>0</rev>
+		<checksum>399C</checksum>
+        <crc32>e25407f1</crc32>
+        <format>Gerard_Gourley</format>
+		<part>1/2=Music</part>
+		<banks>3F</banks>
+		<parameters>CFG/Babe and Friends (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Babe and Friends (U) [C][!]</name>
+		<gamecode>AVAE</gamecode>
+		<rev>0</rev>
+		<checksum>399C</checksum>
+        <crc32>e25407f1</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>1E</banks>
+		<parameters>CFG/Babe and Friends (U) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Baby Felix - Halloween (E) (M6) [C][!]</name>
@@ -3275,7 +3396,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>6</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Beauty and the Beast - A Board Game Adventure (U) [C][!]</name>
@@ -3286,7 +3407,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>6</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Beavis and Butt-head (U) [!]</name>
@@ -4947,7 +5068,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Bynasty Warriors Advance 5 (Unl) [C][f1]</name>
@@ -6281,6 +6402,28 @@
 		<parameters>CFG/Crazy Burger (Sachen) [!].cfg</parameters>
 	</rom>
 	<rom>
+		<name>Crazy Climber (Prototype 1) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>E7EA</checksum>
+        <crc32>748fa8b4</crc32>
+        <format>Lemon_Player</format>
+		<part></part>
+		<banks>6</banks>
+		<parameters>CFG/Crazy Climber (Prototype 1) [C].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Crazy Climber (Prototype 2) [C]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>1F45</checksum>
+        <crc32>45389344</crc32>
+        <format>Lemon_Player</format>
+		<part></part>
+		<banks>6</banks>
+		<parameters>CFG/Crazy Climber (Prototype 2) [C].cfg</parameters>
+	</rom>
+	<rom>
 		<name>Crazy Richman 2 (J) [C][!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
@@ -6806,7 +6949,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>5</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Darkwing Duck (E)</name>
@@ -7147,7 +7290,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Desert Strike - Return to the Gulf (U) (Malibu) [S][!]</name>
@@ -7158,7 +7301,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>F</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Dexter's Laboratory - Robot Rampage (U) [C][!]</name>
@@ -7706,9 +7849,20 @@
 		<checksum>71E7</checksum>
         <crc32>cb065eba</crc32>
         <format>RARE</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>1</banks>
 		<parameters>CFG/Donkey Kong 2001 (J) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Donkey Kong 2001 (J) [C][!]</name>
+		<gamecode>BDDJ</gamecode>
+		<rev>0</rev>
+		<checksum>71E7</checksum>
+        <crc32>cb065eba</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>54</banks>
+		<parameters>CFG/Donkey Kong 2001 (J) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Donkey Kong Country (UE) (M5) [C][!]</name>
@@ -7717,9 +7871,20 @@
 		<checksum>D439</checksum>
         <crc32>b1743477</crc32>
         <format>RARE</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>1</banks>
 		<parameters>CFG/Donkey Kong Country (UE) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Donkey Kong Country (UE) (M5) [C][!]</name>
+		<gamecode>BDDE</gamecode>
+		<rev>0</rev>
+		<checksum>D439</checksum>
+        <crc32>b1743477</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>54</banks>
+		<parameters>CFG/Donkey Kong Country (UE) (M5) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Donkey Kong Country Demo (UE) (M5) [C][!]</name>
@@ -7728,9 +7893,20 @@
 		<checksum>D43F</checksum>
         <crc32>945c3653</crc32>
         <format>RARE</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>1</banks>
 		<parameters>CFG/Donkey Kong Country Demo (UE) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Donkey Kong Country Demo (UE) (M5) [C][!]</name>
+		<gamecode>BDDE</gamecode>
+		<rev>0</rev>
+		<checksum>D43F</checksum>
+        <crc32>945c3653</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>54</banks>
+		<parameters>CFG/Donkey Kong Country Demo (UE) (M5) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>Donkey Kong GB - Dinky Kong & Dixie Kong (J) [C][!]</name>
@@ -9260,6 +9436,28 @@
 		<part></part>
 		<banks>20</banks>
 		<parameters>CFG/Emperor's New Groove, The (U) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Equestriad 2001 (E) (Unreleased) [C][!]</name>
+		<gamecode>BEGP</gamecode>
+		<rev>0</rev>
+		<checksum>76DA</checksum>
+        <crc32>626f978f</crc32>
+        <format>Lemon_Player</format>
+		<part>1/2=Music</part>
+		<banks>10</banks>
+		<parameters>CFG/Equestriad 2001 (E) (Unreleased) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Equestriad 2001 (E) (Unreleased) [C][!]</name>
+		<gamecode>BEGP</gamecode>
+		<rev>0</rev>
+		<checksum>76DA</checksum>
+        <crc32>626f978f</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>3E</banks>
+		<parameters>CFG/Equestriad 2001 (E) (Unreleased) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>ESPN International Track & Field (U) [C][!]</name>
@@ -12977,7 +13175,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Hook (J)</name>
@@ -12988,7 +13186,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Hook (U)</name>
@@ -12999,7 +13197,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Hot Wheels - Stunt Track Driver (U) [C][!]</name>
@@ -13043,7 +13241,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Hudson Hawk (J)</name>
@@ -13054,7 +13252,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Hudson Hawk (U) [!]</name>
@@ -13065,7 +13263,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Hugo - Black Diamond Fever (E) (M11) [C][!]</name>
@@ -14308,7 +14506,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>E</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Jurassic Park (U) [!]</name>
@@ -14319,7 +14517,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>E</banks>
-		<parameters></parameters>
+		<parameters>5</parameters>
 	</rom>
 	<rom>
 		<name>Jurassic Park 2 - The Chaos Continues (UE) (M4) [!]</name>
@@ -14330,7 +14528,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters></parameters>
+		<parameters>6</parameters>
 	</rom>
 	<rom>
 		<name>Juukou Senki Bullet Battlers (J) [C][!]</name>
@@ -16464,7 +16662,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Lemmings (E) (V1.1) [!]</name>
@@ -16475,7 +16673,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Lemmings (J)</name>
@@ -16486,7 +16684,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Lemmings (U) [!]</name>
@@ -16497,7 +16695,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Lemmings 2 - The Tribes (U) [!]</name>
@@ -16695,7 +16893,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2,3</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Little Mermaid II, The - Pinball Frenzy (J) (Unreleased) [C][!]</name>
@@ -16706,7 +16904,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2,3</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Little Mermaid II, The - Pinball Frenzy (U) (M5) [C][!]</name>
@@ -16717,7 +16915,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2,3</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>Little Mermaid, The (E) [!]</name>
@@ -19096,6 +19294,28 @@
 		<parameters>CFG/Mickey's Speedway USA (U) (M4) [C][!].cfg</parameters>
 	</rom>
 	<rom>
+		<name>Micro Machines (E) [!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>F9C6</checksum>
+        <crc32>2088f85f</crc32>
+        <format>Codemasters</format>
+		<part></part>
+		<banks>F</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
+		<name>Micro Machines 2 (U)</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>A60D</checksum>
+        <crc32>24666c4d</crc32>
+        <format>Codemasters</format>
+		<part></part>
+		<banks>D</banks>
+		<parameters></parameters>
+	</rom>
+	<rom>
 		<name>Micro Machines 1 and 2 - Twin Turbo (U) [C][!]</name>
 		<gamecode>AT8E</gamecode>
 		<rev>0</rev>
@@ -20204,7 +20424,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters></parameters>
+		<parameters>7</parameters>
 	</rom>
 	<rom>
 		<name>Mr Nutz (U)</name>
@@ -20215,7 +20435,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters></parameters>
+		<parameters>7</parameters>
 	</rom>
 	<rom>
 		<name>Mr Nutz (U) (M3) [C][!]</name>
@@ -20226,7 +20446,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters></parameters>
+		<parameters>7</parameters>
 	</rom>
 	<rom>
 		<name>Mr. Do! (E) [!]</name>
@@ -20237,7 +20457,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Mr. Do! (U)</name>
@@ -20248,7 +20468,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Mr. Driller (E) [C][!]</name>
@@ -20974,7 +21194,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>NBA 3 on 3 featuring Kobe Bryant (U) [C][!]</name>
@@ -20985,7 +21205,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>6</banks>
-		<parameters></parameters>
+		<parameters>8</parameters>
 	</rom>
 	<rom>
 		<name>NBA All Star Challenge (U) [!]</name>
@@ -22723,7 +22943,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Paperboy (U) [C][!]</name>
@@ -22800,7 +23020,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>7</banks>
-		<parameters></parameters>
+		<parameters>3</parameters>
 	</rom>
 	<rom>
 		<name>Parasoru Hembei (J)</name>
@@ -22886,9 +23106,20 @@
 		<checksum>AD0F</checksum>
         <crc32>0601bef6</crc32>
         <format>RARE</format>
-		<part></part>
+		<part>1/2=Music</part>
 		<banks>D1</banks>
 		<parameters>CFG/Perfect Dark (U) (M5) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Perfect Dark (U) (M5) [C][!]</name>
+		<gamecode>VPDE</gamecode>
+		<rev>0</rev>
+		<checksum>AD0F</checksum>
+        <crc32>0601bef6</crc32>
+        <format>PCM</format>
+		<part>2/2=Samples</part>
+		<banks>E</banks>
+		<parameters>CFG/Perfect Dark (U) (M5) [C][!] - Samples.cfg</parameters>
 	</rom>
 	<rom>
 		<name>PGA European Tour (U) [S][!]</name>
@@ -23570,7 +23801,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Pocket Monsters GO!GO!GO! (Unl) [C][!]</name>
@@ -23581,7 +23812,7 @@
         <format>AJ_Gonzalez</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters>4062</parameters>
+		<parameters>B</parameters>
 	</rom>
 	<rom>
 		<name>Pocket Monsters Gold (K) [C][!]</name>
@@ -23793,13 +24024,35 @@
 		<parameters>4CAD\3</parameters>
 	</rom>
 	<rom>
+		<name>Pocket Smash Out (Unl) [C][!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>6C37</checksum>
+        <crc32>cbd14276</crc32>
+        <format>Lemon_Player</format>
+		<part></part>
+		<banks>6</banks>
+		<parameters>CFG/Pocket Smash Out (Unl) [C][!].cfg</parameters>
+	</rom>
+	<rom>
+		<name>Pocket Smash Out & Race Time (Unl) [C][!]</name>
+		<gamecode></gamecode>
+		<rev>0</rev>
+		<checksum>D1C2</checksum>
+        <crc32>0ad5b775</crc32>
+        <format>Lemon_Player</format>
+		<part>1/2=Pocket Smash Out</part>
+		<banks>16</banks>
+		<parameters>CFG/Pocket Smash Out & Race Time (Unl) [C][!].cfg</parameters>
+	</rom>
+	<rom>
 		<name>Pocket Smash Out & Race Time (Unl) [C][!]</name>
 		<gamecode></gamecode>
 		<rev>0</rev>
 		<checksum>D1C2</checksum>
         <crc32>0ad5b775</crc32>
         <format>Carillon_Player</format>
-		<part>1/1=Race Time</part>
+		<part>2/2=Race Time</part>
 		<banks>10</banks>
 		<parameters></parameters>
 	</rom>
@@ -26793,7 +27046,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>5</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Robocop 2 (J)</name>
@@ -26804,7 +27057,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>Robocop 2 (U)</name>
@@ -26815,7 +27068,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>3</banks>
-		<parameters></parameters>
+		<parameters>2</parameters>
 	</rom>
 	<rom>
 		<name>RoboCop Vs. The Terminator (E) [!]</name>
@@ -26848,7 +27101,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>4</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Robopon - Star Version (U) (Unreleased) [C][!]</name>
@@ -31743,7 +31996,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Super Hunchback (J) [!]</name>
@@ -31754,7 +32007,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Super Hunchback (U)</name>
@@ -31765,7 +32018,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>2</banks>
-		<parameters></parameters>
+		<parameters>1</parameters>
 	</rom>
 	<rom>
 		<name>Super James Pond (E) [!]</name>
@@ -31776,7 +32029,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Super James Pond (U) (Unreleased) [!]</name>
@@ -31787,7 +32040,7 @@
         <format>Ocean</format>
 		<part></part>
 		<banks>8</banks>
-		<parameters></parameters>
+		<parameters>4</parameters>
 	</rom>
 	<rom>
 		<name>Super Kick Off (E) (M5) [!]</name>

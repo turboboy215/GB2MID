@@ -719,6 +719,10 @@ int main(int args, char* argv[])
             {
                 driver = The_Code_Monkeys;
             }
+            else if (!strcmp(formatString, "Codemasters"))
+            {
+                driver = Codemasters;
+            }
             else if (!strcmp(formatString, "Compile"))
             {
                 driver = Compile;
@@ -806,6 +810,10 @@ int main(int args, char* argv[])
             else if (!strcmp(formatString, "Game_Freak"))
             {
                 driver = Game_Freak;
+            }
+            else if (!strcmp(formatString, "Gerard_Gourley"))
+            {
+                driver = Gerard_Gourley;
             }
             else if (!strcmp(formatString, "GHX"))
             {
@@ -902,6 +910,10 @@ int main(int args, char* argv[])
             else if (!strcmp(formatString, "Kyouhei_Sada"))
             {
                 driver = Kyouhei_Sada;
+            }
+            else if (!strcmp(formatString, "Lemon_Player"))
+            {
+                driver = Lemon_Player;
             }
             else if (!strcmp(formatString, "Lucky_Chicken"))
             {

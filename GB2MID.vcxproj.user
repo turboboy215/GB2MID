@@ -3,6 +3,6 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LocalDebuggerCommandArguments>"Aladdin (U) (Beta) [S].gb"</LocalDebuggerCommandArguments>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
-    <LocalDebuggerCommandArgumentsHistory>"Doraemon (J).gb"|"Doraemon 2 (J).gb"|"Doraemon DX 10 (J) [S].gb"|"Ohasuta Yamachan &amp; Raymond (J) [C][!].gbc"|"Aladdin (U) (Beta) [S].gb"|</LocalDebuggerCommandArgumentsHistory>
+    <LocalDebuggerCommandArgumentsHistory>"Perfect Dark (U) (M5) [C][!].gbc"|"Equestriad 2001 (E) (Unreleased) [C][!].gbc"|"Micro Machines (E) [!].gb"|"Babe and Friends (E) (M5) [C][!].gbc"|"Aladdin (U) (Beta) [S].gb"|</LocalDebuggerCommandArgumentsHistory>
   </PropertyGroup>
 </Project>

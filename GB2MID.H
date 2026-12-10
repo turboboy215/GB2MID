@@ -134,3 +134,6 @@
 #define Agenda					0x85
 #define Wizard					0x86
 #define Epoch_2					0x87
+#define Lemon_Player			0x88
+#define Codemasters				0x89
+#define Gerard_Gourley			0x8A
