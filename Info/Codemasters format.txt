@@ -1,0 +1,41 @@
+Song table
+=====================================
+In Micro Machines 1, the song table is a series of 16-bit pointers to each song's order list.
+In Micro Machines 2, the song table is comprised of a series of 8-byte entries as follows:
+1-2. Song order list
+3-4. Pattern offset table
+5-6. Pattern data base
+7-8. Instrument table
+
+Order list
+=====================================
+An order list is used to control the structure of each song, playing various patterns tracker-style. Commands are as follows:
+FE = End of song
+FF = Restart song
+Other byte = play pattern (in Micro Machines 2, bits 0-4, bits 5-7 are other flags)
+
+Transpose table
+=====================================
+The transpose table is a series of 2 bytes used to specify the transpose values for each song. It is structured as follows:
+1. Channel 1 transpose (signed)
+2. Channel 2 transpose (signed - relative to channel 1)
+
+Pattern table
+=====================================
+The pattern table is a series of 16-bit pointers to each pattern that is used by all songs called from the order list. These pointers are relative to the start of the bank, as $4000.
+
+Pattern rows
+=====================================
+Each pattern is 64 rows long. Each row of a pattern is structured as a series of entries for channels 1-3 (4 does not have its own channel). Each channels's entry uses one of the following commands, and then one note byte as less than 80. Commands are as follows:
+80 xx = Set instrument (X = Value)
+81 xx = Set speed (X = Frames + 1)
+82 xx = Set volume (X = Value (& $3F)
+83 xx = Pattern break (X = Row)
+84 xx = Jump (X = Order position)
+85 xx = Slide up (X = Amount (& $3F))
+86 xx = Slide down (X = Amount (& $3F))
+87 -- = (No effect) (- = (Unused))
+
+Notes work as follows:
+Channel 1/2 = 00 - No new note, otherwise note number
+Channel 3 = Any non-zero value restarts the instrument, value not actually used

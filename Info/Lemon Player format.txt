@@ -1,0 +1,12 @@
+Song parameters
+===================
+The parameters of each song, including the number of patterns, speed, and order table are manually specified by the call function. These parameters are used to play a series of patterns.
+
+Song patterns
+===================
+Each pattern is 64 rows total, which are each 4 words (8 bytes) in each. Each word is stored as follows:
+
+Bits 15-9 = Note (0-47, 48 = no note)
+Bits 8-6 = Instrument (0-7)
+Bits 5-4 = Effect (0 = None, 1 = Volume, 2 = Pan, 3 = (Unused))
+Bits 3-0 = Effect parameter

@@ -1,0 +1,12 @@
+Song commands
+=====================================
+Each song is comprised of four channels. However, in Babe and Friends, due to a programming flaw, channel 3 is not heard and the intended channel 4 is not used at all, but exists in the ROM.
+Each channel is structured using one start byte followed by events, and then one byte specifying the length of the event. Events are as follows:
+00 xx = Play note (00-47, or 48 = Rest)
+01 xx = Set duty (X = NRx1 value)
+02 xx = Set envelope (X = NRx2 value)
+03 xx = Set sweep (X = NRx0 value)
+04 = Stop channel
+0A -- = (No effect) (- = (Unused))
+
+Note that the start byte and length byte after each event both start with a count of 1 frame (e.g. 00 = 1 frame).
