@@ -20,10 +20,10 @@ int numSongs;
 long songPtrs[4];
 long firstPtrs[4];
 long curSpeed;
-int curTrack;
+int progBank;
 long bankAmt;
 long nextPtr;
-long masterBank;
+int masterBank;
 int cfgPtr;
 int exitError;
 int fileExit;
@@ -35,10 +35,12 @@ long subBase;
 int curTrack;
 int tempoPos;
 int tempo;
-int format;
+int drvVers;
 int curVol;
 int curInst;
 int ptrFmt;
+int songBank;
+int songTempo;
 
 const unsigned char RAREMagicBytes[7] = { 0x69, 0x26, 0x00, 0x29, 0x29, 0x29, 0x01 };
 const unsigned char RAREMagicBytes2[8] = { 0x00, 0x29, 0x29, 0x44, 0x4D, 0x29, 0x09, 0x01 };
@@ -54,56 +56,80 @@ const unsigned char RAREMagicBytesTempo9[8] = { 0x47, 0xEA, 0x83, 0xCF, 0xEA, 0x
 
 const int DKL1NoteVals1[48][2] = {
 	/*0xD0-0xD5*/
-	{0x04, 0xA2}, {0x04, 0xA0}, {0x04, 0x9D}, {0x04, 0x9E}, {0x04, 0x9B}, {0x04, 0x96},
+	{ 0x04, 0xA2 },{ 0x04, 0xA0 },{ 0x04, 0x9D },{ 0x04, 0x9E },{ 0x04, 0x9B },{ 0x04, 0x96 },
 	/*0xD6-0xDB*/
-	{0x08, 0x9B}, {0x08, 0x99}, {0x04, 0xA5}, {0x04, 0x99}, {0x08, 0x8A}, {0x08, 0x96},
+	{ 0x08, 0x9B },{ 0x08, 0x99 },{ 0x04, 0xA5 },{ 0x04, 0x99 },{ 0x08, 0x8A },{ 0x08, 0x96 },
 	/*0xDC-0xDF*/
-	{0x08, 0xA2}, {0x04, 0xA7}, {0x08, 0xC5}, {0x08, 0x88},
+	{ 0x08, 0xA2 },{ 0x04, 0xA7 },{ 0x08, 0xC5 },{ 0x08, 0x88 },
 	/*0xE0-0xE5*/
-	{0x08, 0x8D}, {0x08, 0xA5}, {0x08, 0x94}, {0x08, 0x9E}, {0x08, 0xCD}, {0x08, 0xA0},
+	{ 0x08, 0x8D },{ 0x08, 0xA5 },{ 0x08, 0x94 },{ 0x08, 0x9E },{ 0x08, 0xCD },{ 0x08, 0xA0 },
 	/*0xE6-0xEB*/
-	{0x04, 0xA3}, {0x04, 0xA9}, {0x08, 0x8F}, {0x08, 0x86}, {0x08, 0xA9}, {0x04, 0x98},
+	{ 0x04, 0xA3 },{ 0x04, 0xA9 },{ 0x08, 0x8F },{ 0x08, 0x86 },{ 0x08, 0xA9 },{ 0x04, 0x98 },
 	/*0xEC-0xEF*/
-	{0x08, 0x91}, {0x08, 0xA4}, {0x08, 0x9D}, {0x08, 0x85},
+	{ 0x08, 0x91 },{ 0x08, 0xA4 },{ 0x08, 0x9D },{ 0x08, 0x85 },
 	/*0xF0-0xF5*/
-	{0x08, 0x92}, {0x04, 0xC5}, {0x04, 0x94}, {0x04, 0x8A}, {0x04, 0x86}, {0x08, 0xA7},
+	{ 0x08, 0x92 },{ 0x04, 0xC5 },{ 0x04, 0x94 },{ 0x04, 0x8A },{ 0x04, 0x86 },{ 0x08, 0xA7 },
 	/*0xF6-0xFB*/
-	{0x08, 0x9A}, {0x04, 0xC0}, {0x04, 0xAE}, {0x04, 0xAA}, {0x04, 0x9A}, {0x03, 0x96},
+	{ 0x08, 0x9A },{ 0x04, 0xC0 },{ 0x04, 0xAE },{ 0x04, 0xAA },{ 0x04, 0x9A },{ 0x03, 0x96 },
 	/*0xFC-0xFF*/
-	{0x04, 0x83}, {0x02, 0x96}, {0x04, 0x91}, {0x04, 0x92}
+	{ 0x04, 0x83 },{ 0x02, 0x96 },{ 0x04, 0x91 },{ 0x04, 0x92 }
 };
 
 const int DKL1NoteVals2[64][2] = {
 	/*0x50-0x55*/
-	{0x08, 0x9F}, {0x08, 0x98}, {0x04, 0xA6}, {0x08, 0xAA}, {0x04, 0xAC}, {0x05, 0xC3},
+	{ 0x08, 0x9F },{ 0x08, 0x98 },{ 0x04, 0xA6 },{ 0x08, 0xAA },{ 0x04, 0xAC },{ 0x05, 0xC3 },
 	/*0x56-0x5B*/
-	{0x08, 0xA6}, {0x08, 0xA3}, {0x05, 0xCD}, {0x0C, 0xA3}, {0x08, 0x89}, {0x04, 0xA4},
+	{ 0x08, 0xA6 },{ 0x08, 0xA3 },{ 0x05, 0xCD },{ 0x0C, 0xA3 },{ 0x08, 0x89 },{ 0x04, 0xA4 },
 	/*0x5C-0x5F*/
-	{0x05, 0x9E}, {0x10, 0x94}, {0x0C, 0xA0}, {0x0C, 0x9E},
+	{ 0x05, 0x9E },{ 0x10, 0x94 },{ 0x0C, 0xA0 },{ 0x0C, 0x9E },
 	/*0x60-0x65*/
-	{0x05, 0x96}, {0x04, 0x8F}, {0x04, 0x8D}, {0x02, 0x9B}, {0x01, 0xC5}, {0x0C, 0xA2},
+	{ 0x05, 0x96 },{ 0x04, 0x8F },{ 0x04, 0x8D },{ 0x02, 0x9B },{ 0x01, 0xC5 },{ 0x0C, 0xA2 },
 	/*0x66-0x6B*/
-	{0x0C, 0x96}, {0x08, 0xA8}, {0x08, 0x9C}, {0x08, 0x97}, {0x08, 0x8C}, {0x04, 0x97},
+	{ 0x0C, 0x96 },{ 0x08, 0xA8 },{ 0x08, 0x9C },{ 0x08, 0x97 },{ 0x08, 0x8C },{ 0x04, 0x97 },
 	/*0x6C-0x6F*/
-	{0x02, 0xA0}, {0x10, 0x8D}, {0x0C, 0xA7}, {0x08, 0x8B},
+	{ 0x02, 0xA0 },{ 0x10, 0x8D },{ 0x0C, 0xA7 },{ 0x08, 0x8B },
 	/*0x70-0x75*/
-	{0x06, 0xA0}, {0x05, 0xA2}, {0x05, 0x9C}, {0x10, 0xC5}, {0x10, 0xA5}, {0x08, 0x95},
+	{ 0x06, 0xA0 },{ 0x05, 0xA2 },{ 0x05, 0x9C },{ 0x10, 0xC5 },{ 0x10, 0xA5 },{ 0x08, 0x95 },
 	/*0x76-0x7B*/
-	{0x05, 0xC2}, {0x03, 0x9B}, {0x04, 0xC1}, {0x10, 0x92}, {0x0C, 0x99}, {0x0C, 0x8D},
+	{ 0x05, 0xC2 },{ 0x03, 0x9B },{ 0x04, 0xC1 },{ 0x10, 0x92 },{ 0x0C, 0x99 },{ 0x0C, 0x8D },
 	/*0x7C-0x7F*/
-	{0x08, 0xC1}, {0x08, 0xA1}, {0x08, 0x81}, {0x04, 0xCD}
+	{ 0x08, 0xC1 },{ 0x08, 0xA1 },{ 0x08, 0x81 },{ 0x04, 0xCD }
 };
 
 char string1[100];
 char string2[100];
-char RAREcheckStrings[6][100] = { "masterBank=", "numSongs=", "bank=", "base=", "auto", "format=" };
+char RAREcheckStrings[6][100] = { "masterBank=", "numSongs=", "bank=", "base=", "auto", "version=" };
 unsigned char* romData;
 unsigned char* exRomData;
+unsigned char* songData;
+/*Each channel can read its own ROM bank (Perfect Dark, Mickey's Racing Adventure/Speedway USA), so each gets its own copy of the song data*/
+unsigned char* songDataCh[4];
+int chanBank[4];
+/*The bank holding the song and tempo tables (Perfect Dark and the Mickey games keep them outside the driver bank)*/
+unsigned char* tableData;
+int tableBank;
+/*Donkey Kong Country: one ROM bank per song, from a table in bank 0*/
+long songBankTableOffset;
 unsigned char* cfgData;
 unsigned char* midData;
 unsigned char* ctrlMidData;
 
 long midLength;
+
+/*Loop detection: time at which each position of a channel's main stream was first played (-1 = not yet)*/
+long* visitTime;
+/*Per channel: 1 if the channel loops, and the time at which it first reaches its loop jump (or its end)*/
+int trackLoops[4];
+long trackEndTime[4];
+long trackLoopJump[4];
+
+/*Global transpose (snd_transpose_all) events, gathered in pass 1 and applied to the other channels in pass 2*/
+#define MAX_GLOBAL_TRANSPOSE 4096
+long gtTime[MAX_GLOBAL_TRANSPOSE];
+int gtChan[MAX_GLOBAL_TRANSPOSE];
+int gtVal[MAX_GLOBAL_TRANSPOSE];
+int gtDone[MAX_GLOBAL_TRANSPOSE];
+int gtCount;
 
 /*Function prototypes*/
 unsigned short ReadLE16(unsigned char* Data);
@@ -112,26 +138,172 @@ void Write8B(unsigned char* buffer, unsigned int value);
 void WriteBE32(unsigned char* buffer, unsigned long value);
 void WriteBE24(unsigned char* buffer, unsigned long value);
 void WriteBE16(unsigned char* buffer, unsigned int value);
-unsigned int WriteNoteEvent(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst);
-int WriteDeltaTime(unsigned char* buffer, unsigned int pos, unsigned int value);
-void RAREsong2mid(int songNum, long ptrList[4]);
+unsigned int RAREWriteNoteEvent(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst);
+int RAREWriteDeltaTime(unsigned char* buffer, unsigned int pos, unsigned int value);
+unsigned int RAREWriteVolEvent(unsigned char* buffer, unsigned int pos, int vol, int delay, int curChan);
+int RAREGetMidiVol(int curTrack, int volNibble);
+unsigned short RAREReadJumpAddr(unsigned char* Data);
+void RAREcopyData(unsigned char* source, unsigned char* dest, long dataStart, long destStart);
+void RAREsong2mid(int songNum, long songPtrs[4]);
+int RAREVarLenSize(unsigned int value);
+void RARELoadChannelData(int chan, int romBank, int override, long overrideSrc, long overrideDest);
+
+unsigned int RAREWriteNoteEvent(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst)
+{
+	int deltaValue;
+	deltaValue = RAREWriteDeltaTime(buffer, pos, delay);
+	pos += deltaValue;
+
+	if (firstNote == 1)
+	{
+		if (curChan != 3)
+		{
+			Write8B(&buffer[pos], 0xC0 | curChan);
+		}
+		else
+		{
+			Write8B(&buffer[pos], 0xC9);
+		}
+
+		Write8B(&buffer[pos + 1], inst);
+		Write8B(&buffer[pos + 2], 0);
+
+		pos += 3;
+	}
+
+	/*Always write the note-on status, since a volume event may come between notes*/
+	if (curChan != 3)
+	{
+		Write8B(&buffer[pos], 0x90 | curChan);
+	}
+	else
+	{
+		Write8B(&buffer[pos], 0x99);
+	}
+	pos++;
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], curVol);
+	pos++;
+
+	deltaValue = RAREWriteDeltaTime(buffer, pos, length);
+	pos += deltaValue;
+
+	Write8B(&buffer[pos], note);
+	pos++;
+	Write8B(&buffer[pos], 0);
+	pos++;
+
+	return pos;
+
+}
+
+int RAREWriteDeltaTime(unsigned char* buffer, unsigned int pos, unsigned int value)
+{
+	unsigned char valSize;
+	unsigned char* valData;
+	unsigned int tempLen;
+	unsigned int curPos;
+
+	valSize = 0;
+	tempLen = value;
+
+	/*A delta time of 0 is a single 0 byte*/
+	if (value == 0)
+	{
+		buffer[pos] = 0;
+		return 1;
+	}
+
+
+	while (tempLen != 0)
+	{
+		tempLen >>= 7;
+		valSize++;
+	}
+
+	valData = &buffer[pos];
+	curPos = valSize;
+	tempLen = value;
+
+	while (tempLen != 0)
+	{
+		curPos--;
+		valData[curPos] = 128 | (tempLen & 127);
+		tempLen >>= 7;
+	}
+
+	valData[valSize - 1] &= 127;
+
+	pos += valSize;
+
+	if (value == 0)
+	{
+		valSize = 1;
+	}
+	return valSize;
+}
+
+/*Write a MIDI channel volume (CC 7) event*/
+unsigned int RAREWriteVolEvent(unsigned char* buffer, unsigned int pos, int vol, int delay, int curChan)
+{
+	pos += RAREWriteDeltaTime(buffer, pos, delay);
+
+	if (curChan != 3)
+	{
+		Write8B(&buffer[pos], 0xB0 | curChan);
+	}
+	else
+	{
+		Write8B(&buffer[pos], 0xB9);
+	}
+	Write8B(&buffer[pos + 1], 0x07);
+	Write8B(&buffer[pos + 2], vol);
+	pos += 3;
+
+	return pos;
+}
+
+/*Convert the driver's volume (the high nibble of NRx2, as in CH_VOL_SET) to a MIDI volume*/
+int RAREGetMidiVol(int curTrack, int volNibble)
+{
+	/*The driver writes NRx2 = (envelope & $0F) | volume for every channel, so on the wave channel
+	  the nibble lands in NR32: bits 5-6 = output level (0 = mute, 1 = 100%, 2 = 50%, 3 = 25%)*/
+	static const int waveLevels[4] = { 0, 127, 64, 32 };
+
+	if (curTrack == 2)
+	{
+		return waveLevels[(volNibble >> 1) & 3];
+	}
+	else
+	{
+		return (volNibble * 127) / 15;
+	}
+}
+
+/*Read a jump address: little-endian up to Battletoads, big-endian from Ragnarok's World on*/
+unsigned short RAREReadJumpAddr(unsigned char* Data)
+{
+	if (drvVers <= RARE_VER_BJ)
+	{
+		return ReadLE16(Data);
+	}
+	else
+	{
+		return ReadBE16(Data);
+	}
+}
 
 void RAREProc(char parameters[4][100])
 {
-	cfgPtr = 0;
-	exitError = 0;
-	fileExit = 0;
-	foundTable = 0;
-	ptrOverride = 0;
-	bankOverride = 0;
-	base = 0;
-	subBase = 0;
-	tempoPos = 0;
-	tempo = 0;
-	format = 1;
-	curVol = 100;
+	long k;
+	drvVers = RARE_VER_SRCPA;
 	curInst = 0;
-	ptrFmt = 1;
+	curVol = 120;
+	foundTable = 0;
+	progBank = 0;
+
 	if ((cfg = fopen(parameters[0], "r")) == NULL)
 	{
 		printf("ERROR: Unable to open configuration file %s!\n", parameters[0]);
@@ -169,8 +341,8 @@ void RAREProc(char parameters[4][100])
 
 		/*Skip new line*/
 		fgets(string1, 2, cfg);
-		/*Get the format number*/
-		fgets(string1, 8, cfg);
+		/*Get the driver/game version number*/
+		fgets(string1, 9, cfg);
 
 		if (memcmp(string1, RAREcheckStrings[5], 1))
 		{
@@ -179,185 +351,223 @@ void RAREProc(char parameters[4][100])
 
 		}
 		fgets(string1, 3, cfg);
-		format = strtod(string1, NULL);
-		printf("Format: %i\n", format);
+		drvVers = strtol(string1, NULL, 16);
+		printf("Version: %i\n", drvVers);
 
-		/*Copy the current bank's ROM data*/
-		if (masterBank != 1)
+		if (masterBank < 0x02)
 		{
-			bankAmt = bankSize;
-			fseek(rom, ((masterBank - 1) * bankSize), SEEK_SET);
-			romData = (unsigned char*)malloc(bankSize);
-			fread(romData, 1, bankSize, rom);
+			masterBank = 0x02;
 		}
 
-		else
-		{
-			bankAmt = 0;
-			fseek(rom, ((masterBank - 1) * bankSize * 2), SEEK_SET);
-			romData = (unsigned char*)malloc(bankSize * 2);
-			fread(romData, 1, bankSize * 2, rom);
-		}
+		bankAmt = bankSize;
+
+		fseek(rom, 0, SEEK_SET);
+		romData = (unsigned char*)malloc(bankSize * 2);
+		fread(romData, 1, bankSize, rom);
+		fseek(rom, ((masterBank - 1) * bankSize), SEEK_SET);
+		fread(romData + bankSize, 1, bankSize, rom);
 
 		/*Try to search the bank for base table*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if ((!memcmp(&romData[i], RAREMagicBytes, 7)) && foundTable != 1)
 			{
-				tablePtrLoc = bankAmt + i + 7;
-				printf("Found pointer to song table at address 0x%04x!\n", tablePtrLoc);
-				tableOffset = ReadLE16(&romData[tablePtrLoc - bankAmt]);
-				printf("Song table starts at 0x%04x...\n", tableOffset);
+				tablePtrLoc = i + 7;
+				printf("Found pointer to song table at address 0x%04X!\n", tablePtrLoc);
+				tableOffset = ReadLE16(&romData[tablePtrLoc]);
+				printf("Song table starts at 0x%04X...\n", tableOffset);
 				break;
 			}
 		}
 
-		/*Another format*/
-		for (i = 0; i < bankSize; i++)
+		/*Another version*/
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if ((!memcmp(&romData[i], RAREMagicBytes2, 8)) && foundTable != 1)
 			{
-				tablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to song table at address 0x%04x!\n", tablePtrLoc);
-				tableOffset = ReadLE16(&romData[tablePtrLoc - bankAmt]);
-				printf("Song table starts at 0x%04x...\n", tableOffset);
+				tablePtrLoc = i + 8;
+				printf("Found pointer to song table at address 0x%04X!\n", tablePtrLoc);
+				tableOffset = ReadLE16(&romData[tablePtrLoc]);
+				printf("Song table starts at 0x%04X...\n", tableOffset);
 				ptrFmt = 2;
 				break;
 			}
 		}
 
 		/*Now search for the tempo table*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo, 8))
 			{
-				tempoTablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 8;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo2, 7))
 			{
-				tempoTablePtrLoc = bankAmt + i + 7;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 7;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo3, 8))
 			{
-				tempoTablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 8;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo4, 6))
 			{
-				tempoTablePtrLoc = bankAmt + i + 6;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 6;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo5, 6))
 			{
-				tempoTablePtrLoc = bankAmt + i + 6;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 6;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo6, 7))
 			{
-				tempoTablePtrLoc = bankAmt + i + 7;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 7;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo7, 8))
 			{
-				tempoTablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 8;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo8, 8))
 			{
-				tempoTablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 8;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
 		/*Another method*/
-		for (i = 0; i < bankSize; i++)
+		for (i = 0; i < (bankSize * 2); i++)
 		{
 			if (!memcmp(&romData[i], RAREMagicBytesTempo9, 8))
 			{
-				tempoTablePtrLoc = bankAmt + i + 8;
-				printf("Found pointer to tempo table at address 0x%04x!\n", tempoTablePtrLoc);
-				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc - bankAmt]);
-				printf("Tempo table starts at 0x%04x...\n", tempoTableOffset);
+				tempoTablePtrLoc = i + 8;
+				printf("Found pointer to tempo table at address 0x%04X!\n", tempoTablePtrLoc);
+				tempoTableOffset = ReadLE16(&romData[tempoTablePtrLoc]);
+				printf("Tempo table starts at 0x%04X...\n", tempoTableOffset);
 				break;
 			}
 		}
 
-		if (ptrFmt == 2)
+		/*The tables are normally in the driver bank. Perfect Dark and the Mickey games run the driver from WRAM and map
+		  the table bank first (ld a,BANK ... ld [$2000],a just before the tempo table pointer), so look for that*/
+		tableBank = masterBank;
+		if (tempoTablePtrLoc > 0)
 		{
-			if (masterBank == 0xD1)
+			for (j = tempoTablePtrLoc - 4; j > tempoTablePtrLoc - 24 && j > 0; j--)
 			{
-				masterBank = 0xD2;
-				bankAmt = bankSize;
-				fseek(rom, ((masterBank - 1) * bankSize), SEEK_SET);
-				romData = (unsigned char*)malloc(bankSize);
-				fread(romData, 1, bankSize, rom);
+				if (romData[j] == 0x3E && (j + 8) < tempoTablePtrLoc)
+				{
+					for (k = j + 2; k < j + 8; k++)
+					{
+						if (romData[k] == 0xEA && romData[k + 1] == 0x00 && romData[k + 2] == 0x20)
+						{
+							tableBank = romData[j + 1] + 1;
+						}
+					}
+				}
+				if (tableBank != masterBank)
+				{
+					break;
+				}
+			}
+		}
+		if (tableBank != masterBank)
+		{
+			printf("Song and tempo tables are in bank %02X\n", tableBank);
+			tableData = (unsigned char*)malloc(bankSize * 2);
+			fseek(rom, 0, SEEK_SET);
+			fread(tableData, 1, bankSize, rom);
+			fseek(rom, ((tableBank - 1) * bankSize), SEEK_SET);
+			fread(tableData + bankSize, 1, bankSize, rom);
+		}
+		else
+		{
+			tableData = romData;
+		}
+
+		/*Donkey Kong Country: the bank of each song is in a table in bank 0 (ld a,[$4000] / push af / ld hl,TABLE)*/
+		songBankTableOffset = 0;
+		if (drvVers == RARE_VER_DKC)
+		{
+			for (j = 0; j < bankSize - 8; j++)
+			{
+				if (romData[j] == 0xFA && romData[j + 1] == 0x00 && romData[j + 2] == 0x40 && romData[j + 3] == 0xF5 && romData[j + 4] == 0x21 && romData[j + 7] == 0x09 && romData[j + 8] == 0x7E && romData[j + 9] == 0xEA && romData[j + 6] < 0x40)
+				{
+					songBankTableOffset = ReadLE16(&romData[j + 5]);
+					printf("Song bank table starts at 0x%04X...\n", songBankTableOffset);
+					break;
+				}
 			}
 		}
 
-		i = tableOffset - bankAmt;
+		visitTime = (long*)malloc(0x10000 * sizeof(long));
+
+		i = tableOffset;
 		songNum = 1;
-		tempoPos = tempoTableOffset - bankAmt;
+		tempoPos = tempoTableOffset;
 
 		while (fileExit == 0 && exitError == 0)
 		{
@@ -405,193 +615,192 @@ void RAREProc(char parameters[4][100])
 					base = strtol(string1, NULL, 16);
 				}
 
-				if (bankOverride == 0)
+				if (bankOverride == 1)
 				{
-					bank = masterBank;
+					songBank = bank;
 				}
-				printf("Song %i bank: %01X\n", songNum, bank);
-
-				fseek(rom, ((bank - 1) * bankSize), SEEK_SET);
-				exRomData = (unsigned char*)malloc(bankSize);
-				fread(exRomData, 1, bankSize, rom);
+				else
+				{
+					songBank = masterBank;
+				}
 
 				if (ptrOverride == 0)
 				{
 					base = 0x4000;
 					subBase = 0x4000;
 				}
-				else if (ptrOverride == 1)
+				else
 				{
-					base = strtol(string1, NULL, 16);
+					/*The song is copied to RAM before it plays: base=DEST-SOURCE*/
 					fgets(string1, 2, cfg);
 					fgets(string1, 5, cfg);
 					subBase = strtol(string1, NULL, 16);
 				}
-				printf("Song %i base: %01X\n", songNum, base);
 
-				/*Now get the pointers*/
-
-				if (ptrFmt == 1)
+				/*Now get the pointers and the bank of each channel*/
+				for (curTrack = 0; curTrack < 4; curTrack++)
 				{
-					for (curTrack = 0; curTrack < 4; curTrack++)
+					if (ptrFmt == 2)
 					{
-						songPtrs[curTrack] = ReadLE16(&romData[i]);
-						if (ptrOverride == 1)
-						{
-							songPtrs[curTrack] = songPtrs[curTrack] - base + subBase;
-						}
-						printf("Song %i channel %i: %04X\n", songNum, (curTrack + 1), songPtrs[curTrack]);
-						i += 2;
-					}
-				}
-				else if (ptrFmt == 2)
-				{
-					if (masterBank == 0xD2)
-					{
-						for (curTrack = 0; curTrack < 4; curTrack++)
-						{
-							i += 1;
-							songPtrs[curTrack] = ReadLE16(&exRomData[i]);
-							if (ptrOverride == 1)
-							{
-								songPtrs[curTrack] = songPtrs[curTrack] - base + subBase;
-							}
-							printf("Song %i channel %i: %04X\n", songNum, (curTrack + 1), songPtrs[curTrack]);
-							i += 2;
-						}
+						/*Perfect Dark/Mickey: bank (0-based), then the address*/
+						chanBank[curTrack] = tableData[i] + 1;
+						songPtrs[curTrack] = ReadLE16(&tableData[i + 1]);
+						i += 3;
 					}
 					else
 					{
-						for (curTrack = 0; curTrack < 4; curTrack++)
-						{
-							i += 1;
-							songPtrs[curTrack] = ReadLE16(&romData[i]);
-							if (ptrOverride == 1)
-							{
-								songPtrs[curTrack] = songPtrs[curTrack] - base + subBase;
-							}
-							printf("Song %i channel %i: %04X\n", songNum, (curTrack + 1), songPtrs[curTrack]);
-							i += 2;
-						}
+						chanBank[curTrack] = songBank;
+						songPtrs[curTrack] = ReadLE16(&tableData[i]);
+						i += 2;
 					}
 
+					if (drvVers == RARE_VER_DKC && songBankTableOffset != 0)
+					{
+						chanBank[curTrack] = romData[songBankTableOffset + songNum - 1] + 1;
+					}
+
+					/*A bank given in the CFG overrides the tables*/
+					if (bankOverride == 1)
+					{
+						chanBank[curTrack] = bank;
+					}
+
+					RARELoadChannelData(curTrack, chanBank[curTrack], ptrOverride, subBase, base);
+					printf("Song %i channel %i: bank %02X, 0x%04X\n", songNum, (curTrack + 1), chanBank[curTrack], songPtrs[curTrack]);
 				}
 
-
-				tempo = romData[tempoPos];
-				printf("Song %i tempo: %01X\n", songNum, tempo);
+				songTempo = tableData[tempoPos];
+				printf("Song %i tempo: %01X\n", songNum, songTempo);
 				tempoPos++;
 
-				if (songPtrs[0] != 0x0000 && songPtrs[0] < 0x8000 && songPtrs[0] >= bankAmt)
-				{
-					RAREsong2mid(songNum, songPtrs);
-				}
-
+				RAREsong2mid(songNum, songPtrs);
 				songNum++;
+				for (curTrack = 0; curTrack < 4; curTrack++)
+				{
+					free(songDataCh[curTrack]);
+				}
 			}
-
 		}
 
-		if (exitError == 1)
+		free(visitTime);
+		if (tableData != romData)
 		{
-			printf("ERROR: Invalid CFG data!\n");
-			exit(1);
+			free(tableData);
 		}
-
-		songNum = 1;
-
 		free(romData);
+		fclose(cfg);
 	}
+
+
 }
 
 /*Convert the song data to MIDI*/
-void RAREsong2mid(int songNum, long ptrList[4])
+void RAREsong2mid(int songNum, long songPtrs[4])
 {
 	static const char* TRK_NAMES[4] = { "Square 1", "Square 2", "Wave", "Noise" };
-	int trackCnt = 4;
-	int ticks = 120;
-	int songTempo = 120;
-	long command[5];
 	long romPos = 0;
-	long seqPos = 0;
-	int endSeq = 0;
-	int curTempo = tempo;
-	int transpose1 = 0;
-	int transpose2 = 0;
-	int curNote = 0;
-	int curNoteLen = 0;
-	int curDelay = 0;
-	int tempVal = 0;
-	int tempPos = 0;
-	int valSize = 0;
-	long trackSize = 0;
-	long jumpPos = 0;
-	long macro1aPos = 0;
-	long macro1aRet = 0;
-	long macro1bPos = 0;
-	long macro1bRet = 0;
-	long macro1cPos = 0;
-	long macro1cRet = 0;
-	long macro1dPos = 0;
-	long macro1dRet = 0;
-	long macro1ePos = 0;
-	long macro1eRet = 0;
-	int macro1aTimes = 0;
-	int macro1bTimes = 0;
-	int macro1cTimes = 0;
-	int macro1dTimes = 0;
-	int macro1eTimes = 0;
-	long macro2aPos = 0;
-	long macro2aRet = 0;
-	long macro2bPos = 0;
-	long macro2bRet = 0;
-	long macro2cPos = 0;
-	long macro2cRet = 0;
-	long macro2dPos = 0;
-	long macro2dRet = 0;
-	long macro2ePos = 0;
-	long macro2eRet = 0;
-	int macro2aTimes = 0;
-	int macro2bTimes = 0;
-	int macro2cTimes = 0;
-	int macro2dTimes = 0;
-	int macro2eTimes = 0;
-	long macro3aPos = 0;
-	long macro3aRet = 0;
-	long macro3bPos = 0;
-	long macro3bRet = 0;
-	long macro3cPos = 0;
-	long macro3cRet = 0;
-	long macro3dPos = 0;
-	long macro3dRet = 0;
-	long macro3ePos = 0;
-	long macro3eRet = 0;
-	int macro3aTimes = 0;
-	int macro3bTimes = 0;
-	int macro3cTimes = 0;
-	int macro3dTimes = 0;
-	int macro3eTimes = 0;
-	int curVol = 0;
-	int automaticCtrl = 0;
-	int automaticSpeed = 0;
-	int octaveFlag = 0;
-	long midPos = 0;
-	long ctrlMidPos = 0;
-	long midTrackBase = 0;
-	long ctrlMidTrackBase = 0;
-	int firstNote = 1;
-	int inMacro1 = 0;
-	int inMacro2 = 0;
-	int inMacro3 = 0;
+	unsigned int midPos = 0;
+	int trackCnt = 4;
 	int curTrack = 0;
-	int repeatTimes = 0;
-	int repeatPt = 0;
-	int backPos = 0;
+	int curSeq = 0;
+	long midTrackBase = 0;
+	unsigned int curDelay = 0;
+	int midChan = 0;
+	int seqEnd = 0;
+	int trackEnd = 0;
+	int ticks = 120;
 	int k = 0;
-	int ctrlDelay = 0;
+	int transpose;
+	int macros[9][3];
+	int inMacro;
+	int pass;
+	long songLen = 0;
+	long ctrlStartPos;
+	long startTempo;
+	int startSongTempo;
+	int noteLen;
+	int volSet;
+	int lastMidiVol;
+	int midiVol;
+	long cmdCount;
+	int repeats[5][2];
+	int repeatNum;
+	int noteVal;
+	int autoLen;
+	int autoLenVal;
+	int gate;
+	int globalTranspose;
 
-	sprintf(outfile, "song%d.mid", songNum);
-	midLength = 0x10000;
+	unsigned int ctrlMidPos = 0;
+	long ctrlMidTrackBase = 0;
+
+	int valSize = 0;
+
+	long trackSize = 0;
+
+	unsigned int curNote = 0;
+	int curVol = 0;
+	int curNoteLen = 0;
+	int lastNote = 0;
+
+	int tempByte = 0;
+	long tempPos = 0;
+
+	long tempo = 0;
+
+	int curInst = 0;
+
+	unsigned long seqPos = 0;
+
+	unsigned char command[4];
+	unsigned char lowNibble = 0;
+	unsigned char highNibble = 0;
+
+	int firstNote = 1;
+
+	int timeVal = 0;
+
+	int holdNote = 0;
+	int octave = 0;
+	int noteLenAdd = 0;
+	int volVal = 0;
+
+	int tie = 0;
+	int defaultLen = 1;
+	int altVol = 0;
+	int altOn = 0;
+	int transpose2 = 0;
+	int repeatNoteTimes = 0;
+	int repeatNote = 0;
+	int repPlaying = 0;
+	int jumpOK = 0;
+	int loopACount = 0;
+	long loopAPtr = 0;
+	int loopBCount = 0;
+	long loopBPtr = 0;
+	long jsubRet = 0;
+	long jsub2Ret = 0;
+	int inJsub = 0;
+	int dictNote = 0;
+	int tieOn = 0;
+	int tieFirst = 0;
+	int tieNote = -1;
+	long tieLen = 0;
+	unsigned int tieOffPos = 0;
+	unsigned int tieEndPos = 0;
+	int dictLen = 0;
+	int gtSwap;
+	long gtTemp;
+	int gtTempChan;
+	int gtTempVal;
+	int pitchBend;
+
+	midPos = 0;
+	ctrlMidPos = 0;
+	unsigned int ctrlDelay = 0;
+	unsigned int masterDelay = 0;
+
+	midLength = 0x100000;
 	midData = (unsigned char*)malloc(midLength);
 
 	ctrlMidData = (unsigned char*)malloc(midLength);
@@ -608,7 +817,6 @@ void RAREsong2mid(int songNum, long ptrList[4])
 		printf("ERROR: Unable to write to file song%d.mid!\n", songNum);
 		exit(2);
 	}
-
 	else
 	{
 		/*Write MIDI header with "MThd"*/
@@ -621,38 +829,40 @@ void RAREsong2mid(int songNum, long ptrList[4])
 		WriteBE16(&ctrlMidData[ctrlMidPos + 4], ticks);
 		ctrlMidPos += 6;
 
+		tempo = 150;
+
 		/*Write initial MIDI information for "control" track*/
 		WriteBE32(&ctrlMidData[ctrlMidPos], 0x4D54726B);
 		ctrlMidPos += 8;
 		ctrlMidTrackBase = ctrlMidPos;
 
 		/*Set channel name (blank)*/
-		WriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
+		RAREWriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
 		ctrlMidPos++;
 		WriteBE16(&ctrlMidData[ctrlMidPos], 0xFF03);
 		Write8B(&ctrlMidData[ctrlMidPos + 2], 0);
 		ctrlMidPos += 2;
 
+		if (songTempo > 1)
+		{
+			tempo = songTempo * 0.9;
+		}
+		else if (songTempo == 0)
+		{
+			tempo = 120;
+		}
+
 		/*Set initial tempo*/
-		WriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
+		RAREWriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
 		ctrlMidPos++;
 		WriteBE32(&ctrlMidData[ctrlMidPos], 0xFF5103);
 		ctrlMidPos += 4;
 
-		if (tempo > 1)
-		{
-			songTempo = tempo * 0.9;
-		}
-		else if (tempo == 0)
-		{
-			songTempo = 120;
-		}
-
-		WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / songTempo);
+		WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / tempo);
 		ctrlMidPos += 3;
 
 		/*Set time signature*/
-		WriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
+		RAREWriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
 		ctrlMidPos++;
 		WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5804);
 		ctrlMidPos += 3;
@@ -660,1638 +870,1232 @@ void RAREsong2mid(int songNum, long ptrList[4])
 		ctrlMidPos += 4;
 
 		/*Set key signature*/
-		WriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
+		RAREWriteDeltaTime(ctrlMidData, ctrlMidPos, 0);
 		ctrlMidPos++;
 		WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5902);
 		ctrlMidPos += 4;
 
-		for (curTrack = 0; curTrack < trackCnt; curTrack++)
+		switch (drvVers)
 		{
-			/*Write MIDI chunk header with "MTrk"*/
-			WriteBE32(&midData[midPos], 0x4D54726B);
-			midPos += 8;
-			midTrackBase = midPos;
-			transpose1 = 0;
-			transpose2 = 0;
-			firstNote = 1;
-			inMacro1 = 0;
-			inMacro2 = 0;
-			inMacro3 = 0;
-			curDelay = 0;
-			curVol = 100;
-			ctrlDelay = 0;
-
-			/*Add track header*/
-			valSize = WriteDeltaTime(midData, midPos, 0);
-			midPos += valSize;
-			WriteBE16(&midData[midPos], 0xFF03);
-			midPos += 2;
-			Write8B(&midData[midPos], strlen(TRK_NAMES[curTrack]));
-			midPos++;
-			sprintf((char*)&midData[midPos], TRK_NAMES[curTrack]);
-			midPos += strlen(TRK_NAMES[curTrack]);
-
-			/*Calculate MIDI channel size*/
-			trackSize = midPos - midTrackBase;
-			WriteBE16(&midData[midTrackBase - 2], trackSize);
-
-			if (bank > 1)
+		case RARE_VER_SRCPA:
+			/*Fall-through*/
+		default:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			break;
+		case RARE_VER_SNAKE:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_DUTY_LEN1;
+			EventMap[0x18] = RARE_EVENT_DUTY_LEN2;
+			EventMap[0x19] = RARE_EVENT_DUTY_LEN3;
+			EventMap[0x1A] = RARE_EVENT_DUTY_LEN4;
+			break;
+		case RARE_VER_WWF:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x18] = RARE_EVENT_VOL4;
+			EventMap[0x19] = RARE_EVENT_VOL8;
+			EventMap[0x1A] = RARE_EVENT_VOL2;
+			EventMap[0x1B] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x1C] = RARE_EVENT_CALL1;
+			EventMap[0x1D] = RARE_EVENT_CALL2;
+			EventMap[0x1E] = RARE_EVENT_VIBRATO_TRILL;
+			EventMap[0x1F] = RARE_EVENT_VOL7;
+			EventMap[0x20] = RARE_EVENT_VOL3;
+			break;
+		case RARE_VER_BT1:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			RARE_STATUS_NEW_VOL_MIN = 0x37;
+			RARE_STATUS_NEW_VOL_MAX = 0x45;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x18] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x19] = RARE_EVENT_CALL1;
+			EventMap[0x1A] = RARE_EVENT_CALL2;
+			EventMap[0x1B] = RARE_EVENT_VIBRATO_TRILL;
+			EventMap[0x1C] = RARE_EVENT_CALL3;
+			EventMap[0x1D] = RARE_EVENT_CALL4;
+			EventMap[0x1E] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x1F] = RARE_EVENT_TRANSPOSE0;
+			EventMap[0x20] = RARE_EVENT_TRANSPOSE7;
+			EventMap[0x21] = RARE_EVENT_TRANSPOSE12;
+			EventMap[0x22] = RARE_EVENT_CALL8;
+			EventMap[0x23] = RARE_EVENT_NOTE_LEN12;
+			EventMap[0x24] = RARE_EVENT_NOTE_LEN1;
+			EventMap[0x25] = RARE_EVENT_NOTE_LEN3;
+			EventMap[0x26] = RARE_EVENT_CALL16;
+			EventMap[0x27] = RARE_EVENT_CALL13;
+			EventMap[0x28] = RARE_EVENT_DUTY12;
+			EventMap[0x29] = RARE_EVENT_CALL7;
+			EventMap[0x2A] = RARE_EVENT_DUTY25;
+			EventMap[0x2B] = RARE_EVENT_DUTY50;
+			EventMap[0x2C] = RARE_EVENT_CALL6;
+			EventMap[0x2D] = RARE_EVENT_DUTY75;
+			EventMap[0x2E] = RARE_EVENT_VIBRATO_PRESET1;
+			EventMap[0x2F] = RARE_EVENT_VIBRATO_PRESET2;
+			EventMap[0x30] = RARE_EVENT_RETURN_AUTO_LEN_OFF;
+			EventMap[0x31] = RARE_EVENT_RETURN_PAN_LR;
+			for (j = RARE_STATUS_NEW_VOL_MIN; j <= RARE_STATUS_NEW_VOL_MAX; j++)
 			{
-				bankAmt = 0x4000;
+				EventMap[j] = RARE_EVENT_NEW_VOL;
 			}
-			else
-			{
-				bank = 0x0000;
-			}
-			seqPos = ptrList[curTrack] - bankAmt;
-			endSeq = 0;
-			automaticCtrl = 0;
+			break;
+		case RARE_VER_BJ:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x18] = RARE_EVENT_VOL4;
+			EventMap[0x19] = RARE_EVENT_VOL8;
+			EventMap[0x1A] = RARE_EVENT_VOL2;
+			EventMap[0x1B] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x1C] = RARE_EVENT_CALL1;
+			EventMap[0x1D] = RARE_EVENT_CALL2;
+			EventMap[0x1E] = RARE_EVENT_VIBRATO_TRILL;
+			EventMap[0x1F] = RARE_EVENT_VOL7;
+			EventMap[0x20] = RARE_EVENT_VOL5;
+			EventMap[0x21] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x22] = RARE_EVENT_VOL3;
+			EventMap[0x23] = RARE_EVENT_VOL9;
+			EventMap[0x24] = RARE_EVENT_NOTE_LEN1;
+			break;
+		case RARE_VER_BT2:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_VOL4;
+			EventMap[0x18] = RARE_EVENT_VOL2;
+			EventMap[0x19] = RARE_EVENT_VOL1;
+			EventMap[0x1A] = RARE_EVENT_VOL3;
+			EventMap[0x1B] = RARE_EVENT_VOL5;
+			EventMap[0x1C] = RARE_EVENT_VOL6;
+			EventMap[0x1D] = RARE_EVENT_VOL7;
+			EventMap[0x1E] = RARE_EVENT_VOL8;
+			EventMap[0x1F] = RARE_EVENT_VOL9;
+			EventMap[0x20] = RARE_EVENT_TRANSPOSE0;
+			EventMap[0x21] = RARE_EVENT_TRANSPOSE12;
+			EventMap[0x22] = RARE_EVENT_DUTY75_LEN32;
+			EventMap[0x23] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x24] = RARE_EVENT_VOL10;
+			EventMap[0x25] = RARE_EVENT_VOL11;
+			EventMap[0x26] = RARE_EVENT_CALL1;
+			EventMap[0x27] = RARE_EVENT_CALL2;
+			EventMap[0x28] = RARE_EVENT_CALL4;
+			EventMap[0x29] = RARE_EVENT_CALL6;
+			EventMap[0x2A] = RARE_EVENT_DUTY75_LEN48;
+			EventMap[0x2B] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x2C] = RARE_EVENT_NOTE_LEN1;
+			EventMap[0x2D] = RARE_EVENT_CALL8;
+			EventMap[0x2E] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x2F] = RARE_EVENT_CALL16;
+			EventMap[0x30] = RARE_EVENT_VOL12;
+			EventMap[0x31] = RARE_EVENT_CALL3;
+			EventMap[0x32] = RARE_EVENT_RETURN_AUTO_LEN_OFF;
+			EventMap[0x33] = RARE_EVENT_DUTY12;
+			EventMap[0x34] = RARE_EVENT_DUTY25;
+			EventMap[0x35] = RARE_EVENT_DUTY50;
+			EventMap[0x36] = RARE_EVENT_VOL_ALT_ON;
+			EventMap[0x37] = RARE_EVENT_VOL_ALT_OFF;
+			EventMap[0x38] = RARE_EVENT_NOTE_LEN6;
+			EventMap[0x39] = RARE_EVENT_RETURN_RESET;
+			EventMap[0x3A] = RARE_EVENT_VIBRATO_PRESET;
+			EventMap[0x3B] = RARE_EVENT_JUMP_BACK;
+			EventMap[0x3C] = RARE_EVENT_VOL_ALT5A;
+			EventMap[0x3D] = RARE_EVENT_VOL_ALT48;
+			break;
+		case RARE_VER_BTDD:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_VOL4;
+			EventMap[0x18] = RARE_EVENT_VOL2;
+			EventMap[0x19] = RARE_EVENT_VOL1;
+			EventMap[0x1A] = RARE_EVENT_VOL3;
+			EventMap[0x1B] = RARE_EVENT_VOL5;
+			EventMap[0x1C] = RARE_EVENT_VOL6;
+			EventMap[0x1D] = RARE_EVENT_VOL7;
+			EventMap[0x1E] = RARE_EVENT_VOL8;
+			EventMap[0x1F] = RARE_EVENT_VOL9;
+			EventMap[0x20] = RARE_EVENT_TRANSPOSE0;
+			EventMap[0x21] = RARE_EVENT_TRANSPOSE12;
+			EventMap[0x22] = RARE_EVENT_DUTY75_LEN32;
+			EventMap[0x23] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x24] = RARE_EVENT_VOL10;
+			EventMap[0x25] = RARE_EVENT_VOL11;
+			EventMap[0x26] = RARE_EVENT_CALL1;
+			EventMap[0x27] = RARE_EVENT_CALL2;
+			EventMap[0x28] = RARE_EVENT_CALL4;
+			EventMap[0x29] = RARE_EVENT_CALL6;
+			EventMap[0x2A] = RARE_EVENT_DUTY75_LEN48;
+			EventMap[0x2B] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x2C] = RARE_EVENT_NOTE_LEN1;
+			EventMap[0x2D] = RARE_EVENT_CALL8;
+			EventMap[0x2E] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x2F] = RARE_EVENT_CALL16;
+			EventMap[0x30] = RARE_EVENT_VOL12;
+			EventMap[0x31] = RARE_EVENT_CALL3;
+			EventMap[0x32] = RARE_EVENT_RETURN_AUTO_LEN_OFF;
+			EventMap[0x33] = RARE_EVENT_DUTY12;
+			EventMap[0x34] = RARE_EVENT_DUTY25;
+			EventMap[0x35] = RARE_EVENT_DUTY50;
+			EventMap[0x36] = RARE_EVENT_VOL_ALT_ON;
+			EventMap[0x37] = RARE_EVENT_VOL_ALT_OFF;
+			EventMap[0x38] = RARE_EVENT_NOTE_LEN6;
+			EventMap[0x39] = RARE_EVENT_RETURN_RESET;
+			EventMap[0x3A] = RARE_EVENT_VIBRATO_PRESET;
+			EventMap[0x3B] = RARE_EVENT_JUMP_BACK;
+			EventMap[0x3C] = RARE_EVENT_VOL_ALT5A;
+			EventMap[0x3D] = RARE_EVENT_VOL_ALT48;
+			EventMap[0x3E] = RARE_EVENT_RETURN_PAN_LR;
+			EventMap[0x3F] = RARE_EVENT_ENV2;
+			EventMap[0x40] = RARE_EVENT_DUTY;
+			EventMap[0x41] = RARE_EVENT_VOL14;
+			EventMap[0x42] = RARE_EVENT_DUTY75_LEN16;
+			EventMap[0x43] = RARE_EVENT_RESET;
+			EventMap[0x44] = RARE_EVENT_REPEAT_NOTE;
+			EventMap[0x45] = RARE_EVENT_TRANSPOSE2;
+			break;
+		case RARE_VER_MAX:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_WAVEFORM;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_VOL;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_VOL4;
+			EventMap[0x18] = RARE_EVENT_VOL6;
+			EventMap[0x19] = RARE_EVENT_VOL3;
+			EventMap[0x1A] = RARE_EVENT_VOL8;
+			EventMap[0x1B] = RARE_EVENT_VOL7;
+			EventMap[0x1C] = RARE_EVENT_VOL2;
+			EventMap[0x1D] = RARE_EVENT_CALL1;
+			EventMap[0x1E] = RARE_EVENT_CALL2;
+			EventMap[0x1F] = RARE_EVENT_CALL3;
+			EventMap[0x20] = RARE_EVENT_CALL4;
+			EventMap[0x21] = RARE_EVENT_CALL8;
+			EventMap[0x22] = RARE_EVENT_CALL6;
+			EventMap[0x23] = RARE_EVENT_CALL7;
+			EventMap[0x24] = RARE_EVENT_CALL5;
+			EventMap[0x25] = RARE_EVENT_DUTY12;
+			EventMap[0x26] = RARE_EVENT_DUTY25;
+			EventMap[0x27] = RARE_EVENT_DUTY_ENV40;
+			EventMap[0x28] = RARE_EVENT_DUTY50;
+			EventMap[0x29] = RARE_EVENT_DUTY12;
+			EventMap[0x2A] = RARE_EVENT_RETURN_AUTO_LEN_OFF;
+			EventMap[0x2B] = RARE_EVENT_VOL_ALT_ON;
+			EventMap[0x2C] = RARE_EVENT_VOL_ALT_OFF;
+			EventMap[0x2D] = RARE_EVENT_RETURN_RESET;
+			EventMap[0x2E] = RARE_EVENT_VOL9;
+			break;
+		case RARE_VER_DKL1:
+			RARE_STATUS_DICT1_NOTE_MIN = 0x50;
+			RARE_STATUS_DICT1_NOTE_MAX = 0x7F;
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xCF;
+			RARE_STATUS_PERIOD0_MIN = 0xBD;
+			RARE_STATUS_PERIOD0_MAX = 0xC0;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			RARE_STATUS_DICT2_NOTE_MIN = 0xD0;
+			RARE_STATUS_DICT2_NOTE_MAX = 0xFF;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_JUMP_BACK;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_CALL1;
+			EventMap[0x06] = RARE_EVENT_CALL2;
+			EventMap[0x07] = RARE_EVENT_CALL3;
+			EventMap[0x08] = RARE_EVENT_CALL4;
+			EventMap[0x09] = RARE_EVENT_CALL6;
+			EventMap[0x0A] = RARE_EVENT_CALL8;
+			EventMap[0x0B] = RARE_EVENT_CALL16;
+			EventMap[0x0C] = RARE_EVENT_RETURN;
+			EventMap[0x0D] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0E] = RARE_EVENT_NOTE_LEN1;
+			EventMap[0x0F] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x10] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x11] = RARE_EVENT_NOTE_LEN6;
+			EventMap[0x12] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x13] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x14] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x15] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x16] = RARE_EVENT_TRANSPOSE0;
+			EventMap[0x17] = RARE_EVENT_TRANSPOSE12;
+			EventMap[0x18] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x19] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x1A] = RARE_EVENT_TRANSPOSE_ADD2;
+			EventMap[0x1B] = RARE_EVENT_TRANSPOSE_SUB2;
+			EventMap[0x1C] = RARE_EVENT_TRANSPOSE_ADD5;
+			EventMap[0x1D] = RARE_EVENT_TRANSPOSE_SUB5;
+			EventMap[0x1E] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x1F] = RARE_EVENT_VOL1;
+			EventMap[0x20] = RARE_EVENT_VOL2;
+			EventMap[0x21] = RARE_EVENT_VOL3;
+			EventMap[0x22] = RARE_EVENT_VOL4;
+			EventMap[0x23] = RARE_EVENT_VOL5;
+			EventMap[0x24] = RARE_EVENT_VOL6;
+			EventMap[0x25] = RARE_EVENT_VOL7;
+			EventMap[0x26] = RARE_EVENT_DUTY12;
+			EventMap[0x27] = RARE_EVENT_DUTY25;
+			EventMap[0x28] = RARE_EVENT_DUTY50;
+			EventMap[0x29] = RARE_EVENT_ENV_DUTY;
+			EventMap[0x2A] = RARE_EVENT_CALL_ALTA;
+			EventMap[0x2B] = RARE_EVENT_RETURN_AUTO_LEN_OFF;
+			EventMap[0x2C] = RARE_EVENT_WAVEFORM;
+			EventMap[0x2D] = RARE_EVENT_ENV2;
+			EventMap[0x2E] = RARE_EVENT_ENV23;
+			EventMap[0x2F] = RARE_EVENT_ENV51;
+			EventMap[0x30] = RARE_EVENT_ENV71;
+			EventMap[0x31] = RARE_EVENT_ENV61;
+			EventMap[0x32] = RARE_EVENT_ENV37;
+			EventMap[0x33] = RARE_EVENT_ENV38;
+			EventMap[0x34] = RARE_EVENT_ENV53;
+			EventMap[0x35] = RARE_EVENT_ENV67;
+			EventMap[0x36] = RARE_EVENT_ENVA1;
+			EventMap[0x37] = RARE_EVENT_ENV58;
+			EventMap[0x38] = RARE_EVENT_ENV68;
+			EventMap[0x39] = RARE_EVENT_ENV32;
+			EventMap[0x3A] = RARE_EVENT_ENV33;
+			EventMap[0x3B] = RARE_EVENT_ENV22;
+			EventMap[0x3C] = RARE_EVENT_DUTY;
+			EventMap[0x3D] = RARE_EVENT_RETURN_ALTA;
+			EventMap[0x3E] = RARE_EVENT_REPEATA_START;
+			EventMap[0x3F] = RARE_EVENT_REPEATA_START2;
+			EventMap[0x40] = RARE_EVENT_REPEATA_START3;
+			EventMap[0x41] = RARE_EVENT_REPEATA_START4;
+			EventMap[0x42] = RARE_EVENT_REPEATA_END;
+			EventMap[0x43] = RARE_EVENT_RETURN_TRANSPOSE0;
+			EventMap[0x44] = RARE_EVENT_CALL_ALTB;
+			EventMap[0x45] = RARE_EVENT_RETURN_ALTB;
+			EventMap[0x46] = RARE_EVENT_RETURN_ALTB_AUTO_LEN_OFF;
+			EventMap[0x47] = RARE_EVENT_RETURN_ALTB_TRANSPOSE0;
+			EventMap[0x48] = RARE_EVENT_DUTY_ENV40;
+			break;
+		case RARE_VER_DKL2:
+		case RARE_VER_PD:
+		case RARE_VER_DKC:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_JUMP_BACK;
+			EventMap[0x03] = RARE_EVENT_ENV;
+			EventMap[0x04] = RARE_EVENT_CALL;
+			EventMap[0x05] = RARE_EVENT_RETURN;
+			EventMap[0x06] = RARE_EVENT_PAN_L;
+			EventMap[0x07] = RARE_EVENT_PAN_R;
+			EventMap[0x08] = RARE_EVENT_PAN_LR;
+			EventMap[0x09] = RARE_EVENT_SWEEP;
+			EventMap[0x0A] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0B] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x0C] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0D] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x0E] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x0F] = RARE_EVENT_SLIDE_DOWN;
+			EventMap[0x10] = RARE_EVENT_SHORT_SLIDE;
+			EventMap[0x11] = RARE_EVENT_TEMPO;
+			EventMap[0x12] = RARE_EVENT_TEMPO_ADD;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_TRANSPOSE_ADD;
+			EventMap[0x15] = RARE_EVENT_GLOBAL_TRANSPOSE;
+			EventMap[0x16] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x17] = RARE_EVENT_VOL1;
+			EventMap[0x18] = RARE_EVENT_VOL2;
+			EventMap[0x19] = RARE_EVENT_VOL3;
+			EventMap[0x1A] = RARE_EVENT_VOL4;
+			EventMap[0x1B] = RARE_EVENT_VOL5;
+			EventMap[0x1C] = RARE_EVENT_VOL6;
+			EventMap[0x1D] = RARE_EVENT_VOL7;
+			EventMap[0x1E] = RARE_EVENT_VOL8;
+			EventMap[0x1F] = RARE_EVENT_VOL9;
+			EventMap[0x20] = RARE_EVENT_VOL10;
+			EventMap[0x21] = RARE_EVENT_VOL11;
+			EventMap[0x22] = RARE_EVENT_VOL12;
+			EventMap[0x23] = RARE_EVENT_VOL13;
+			EventMap[0x24] = RARE_EVENT_VOL14;
+			EventMap[0x25] = RARE_EVENT_VOL15;
+			EventMap[0x26] = RARE_EVENT_CALL1;
+			EventMap[0x27] = RARE_EVENT_CALL2;
+			EventMap[0x28] = RARE_EVENT_CALL4;
+			EventMap[0x29] = RARE_EVENT_CALL6;
+			EventMap[0x2A] = RARE_EVENT_DUTY_ENV;
+			EventMap[0x2B] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x2C] = RARE_EVENT_NOTE_LEN1;
+			EventMap[0x2D] = RARE_EVENT_CALL8;
+			EventMap[0x2E] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x2F] = RARE_EVENT_CALL16;
+			EventMap[0x30] = RARE_EVENT_NOP;
+			EventMap[0x31] = RARE_EVENT_CALL3;
+			EventMap[0x32] = RARE_EVENT_RETURN_AUTO_LEN_OFF;
+			EventMap[0x33] = RARE_EVENT_DUTY12;
+			EventMap[0x34] = RARE_EVENT_DUTY50;
+			EventMap[0x35] = RARE_EVENT_DUTY75;
+			EventMap[0x36] = RARE_EVENT_VOL_ALT_ON;
+			EventMap[0x37] = RARE_EVENT_VOL_ALT_OFF;
+			EventMap[0x38] = RARE_EVENT_NOTE_LEN6;
+			EventMap[0x39] = RARE_EVENT_RETURN_RESET;
+			EventMap[0x3A] = RARE_EVENT_REPEATA_END;
+			EventMap[0x3B] = RARE_EVENT_WAVEFORM;
+			EventMap[0x3C] = RARE_EVENT_VOL_ALT5A;
+			EventMap[0x3D] = RARE_EVENT_VOL_ALT48;
+			EventMap[0x3E] = RARE_EVENT_RETURN_PAN_LR;
+			EventMap[0x3F] = RARE_EVENT_ENV2;
+			EventMap[0x40] = RARE_EVENT_DUTY;
+			EventMap[0x41] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x42] = RARE_EVENT_NOP;
+			EventMap[0x43] = RARE_EVENT_RESET;
+			EventMap[0x44] = RARE_EVENT_REPEAT_NOTE;
+			EventMap[0x45] = RARE_EVENT_TRANSPOSE2;
+			EventMap[0x46] = RARE_EVENT_REPEATB_START;
+			EventMap[0x47] = RARE_EVENT_REPEATB_END;
+			EventMap[0x48] = RARE_EVENT_RETURN_TRANSPOSE0;
+			EventMap[0x49] = RARE_EVENT_CALL_ALTA;
+			EventMap[0x4A] = RARE_EVENT_RETURN_ALTA;
+			EventMap[0x4B] = RARE_EVENT_RETURN_ALTA_AUTO_LEN_OFF;
+			EventMap[0x4C] = RARE_EVENT_RETURN_ALTA_RESET;
+			EventMap[0x4D] = RARE_EVENT_RETURN_ALTA_PAN_LR;
+			EventMap[0x4E] = RARE_EVENT_RETURN_ALTA_TRANSPOSE0;
+			EventMap[0x4F] = RARE_EVENT_TRANSPOSE0;
+			EventMap[0x50] = RARE_EVENT_TRANSPOSE12;
+			EventMap[0x51] = RARE_EVENT_REPEATA_START;
+			break;
+		case RARE_VER_CROC:
+			RARE_STATUS_REST = 0x80;
+			RARE_STATUS_NOTE_MIN = 0x81;
+			RARE_STATUS_NOTE_MAX = 0xFF;
+			RARE_STATUS_DRUM_NOTE_MIN = 0xC1;
+			RARE_STATUS_DRUM_NOTE_MAX = 0xC8;
+			EventMap[0x00] = RARE_EVENT_STOP;
+			EventMap[0x01] = RARE_EVENT_JUMP;
+			EventMap[0x02] = RARE_EVENT_JUMP_BACK;
+			EventMap[0x03] = RARE_EVENT_DUTY_ENV;
+			EventMap[0x04] = RARE_EVENT_DUTY_ENV;
+			EventMap[0x05] = RARE_EVENT_WAVEFORM;
+			EventMap[0x06] = RARE_EVENT_CALL;
+			EventMap[0x07] = RARE_EVENT_RETURN;
+			EventMap[0x08] = RARE_EVENT_TIE_ON;
+			EventMap[0x09] = RARE_EVENT_TIE_OFF;
+			EventMap[0x0A] = RARE_EVENT_ENV2;
+			EventMap[0x0B] = RARE_EVENT_DUTY;
+			EventMap[0x0C] = RARE_EVENT_DUTY;
+			EventMap[0x0D] = RARE_EVENT_AUTO_LEN_ON;
+			EventMap[0x0E] = RARE_EVENT_VIBRATO_ON;
+			EventMap[0x0F] = RARE_EVENT_VIBRATO_OFF;
+			EventMap[0x10] = RARE_EVENT_SLIDE_UP;
+			EventMap[0x11] = RARE_EVENT_SHORT_SLIDE;
+			EventMap[0x12] = RARE_EVENT_TEMPO;
+			EventMap[0x13] = RARE_EVENT_TRANSPOSE;
+			EventMap[0x14] = RARE_EVENT_VIBRATO_DELAY;
+			EventMap[0x15] = RARE_EVENT_DUTY12;
+			EventMap[0x16] = RARE_EVENT_DUTY25;
+			EventMap[0x17] = RARE_EVENT_DUTY50;
+			EventMap[0x18] = RARE_EVENT_VOL0;
+			EventMap[0x19] = RARE_EVENT_VOL1;
+			EventMap[0x1A] = RARE_EVENT_VOL2;
+			EventMap[0x1B] = RARE_EVENT_VOL3;
+			EventMap[0x1C] = RARE_EVENT_VOL4;
+			EventMap[0x1D] = RARE_EVENT_VOL5;
+			EventMap[0x1E] = RARE_EVENT_VOL6;
+			EventMap[0x1F] = RARE_EVENT_VOL7;
+			EventMap[0x20] = RARE_EVENT_VOL8;
+			EventMap[0x21] = RARE_EVENT_VOL9;
+			EventMap[0x22] = RARE_EVENT_VOL10;
+			EventMap[0x23] = RARE_EVENT_VOL11;
+			EventMap[0x24] = RARE_EVENT_VOL12;
+			EventMap[0x25] = RARE_EVENT_VOL13;
+			EventMap[0x26] = RARE_EVENT_VOL14;
+			EventMap[0x27] = RARE_EVENT_VOL15;
+			EventMap[0x28] = RARE_EVENT_AUTO_LEN_OFF;
+			EventMap[0x29] = RARE_EVENT_NOTE_LEN1;
+			EventMap[0x2A] = RARE_EVENT_NOTE_LEN2;
+			EventMap[0x2B] = RARE_EVENT_NOTE_LEN3;
+			EventMap[0x2C] = RARE_EVENT_NOTE_LEN4;
+			EventMap[0x2D] = RARE_EVENT_NOTE_LEN5;
+			EventMap[0x2E] = RARE_EVENT_NOTE_LEN6;
+			EventMap[0x2F] = RARE_EVENT_NOTE_LEN7;
+			EventMap[0x30] = RARE_EVENT_NOTE_LEN8;
+			EventMap[0x31] = RARE_EVENT_CALL1;
+			EventMap[0x32] = RARE_EVENT_CALL2;
+			EventMap[0x33] = RARE_EVENT_CALL3;
+			EventMap[0x34] = RARE_EVENT_CALL4;
+			EventMap[0x35] = RARE_EVENT_CALL5;
+			EventMap[0x36] = RARE_EVENT_CALL6;
+			EventMap[0x37] = RARE_EVENT_CALL8;
+			EventMap[0x38] = RARE_EVENT_CALL16;
+			break;
+		}
 
-			/*DKL1*/
-			if (format == 1)
+		/*Pass 0 plays each channel up to its loop to find the song length.
+		  Pass 1 plays the whole song length to gather the global transpose commands, which change the other channels too.
+		  Pass 2 writes the MIDI, with looping channels repeated until the longest channel reaches its loop.*/
+		ctrlStartPos = ctrlMidPos;
+		startTempo = tempo;
+		startSongTempo = songTempo;
+
+		gtCount = 0;
+		for (pass = 0; pass < 3; pass++)
+		{
+			if (pass == 2)
 			{
-				while (endSeq == 0 && seqPos < bankAmt)
+				/*Sort the global transpose commands by time, then by channel (the driver runs channel 1 first)*/
+				for (j = 1; j < gtCount; j++)
 				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*-base + subBase - bankAmt*/
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadBE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						seqPos = jumpPos;
-					}
-
-					/*Go to loop point*/
-					else if (command[0] == 0x02)
-					{
-						endSeq = 1;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (v1) (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Go to macro (v1) 1 time*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro (v1) 2 times*/
-					else if (command[0] == 0x06)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro (v1) 3 times*/
-					else if (command[0] == 0x07)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 3;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 3;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 3;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 3;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 3;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro (v1) 4 times*/
-					else if (command[0] == 0x08)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 4;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 4;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 4;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 4;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 4;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro (v1) 6 times*/
-					else if (command[0] == 0x09)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 6;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 6;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 6;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 6;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 6;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro (v1) 8 times*/
-					else if (command[0] == 0x0A)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 8;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 8;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 8;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 8;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 8;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro (v1) 16 times*/
-					else if (command[0] == 0x0B)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 16;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 16;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 16;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 16;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 16;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x0C)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0D)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn on automatic note length: 1*/
-					else if (command[0] == 0x0E)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 2*/
-					else if (command[0] == 0x0F)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 2;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 4*/
-					else if (command[0] == 0x10)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 6*/
-					else if (command[0] == 0x11)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 6;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 8*/
-					else if (command[0] == 0x12)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x13)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x14)
-					{
-						seqPos += 4;
-					}
-
-					/*Turn off vibrato*/
-					else if (command[0] == 0x15)
-					{
-						seqPos++;
-					}
-
-					/*Turn off transpose*/
-					else if (command[0] == 0x16)
-					{
-						transpose1 = 0;
-						seqPos++;
-					}
-
-					/*Set transpose: +1 octave*/
-					else if (command[0] == 0x17)
-					{
-						transpose1 = 12;
-						seqPos++;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x18)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x19)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose: +2*/
-					else if (command[0] == 0x1A)
-					{
-						transpose1 += 2;
-						seqPos++;
-					}
-
-					/*Set transpose: -2*/
-					else if (command[0] == 0x1B)
-					{
-						transpose1 -= 2;
-						seqPos++;
-					}
-
-					/*Set transpose: +5*/
-					else if (command[0] == 0x1C)
-					{
-						transpose1 += 5;
-						seqPos++;
-					}
-
-					/*Set transpose: -5*/
-					else if (command[0] == 0x1D)
-					{
-						transpose1 -= 5;
-						seqPos++;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x1E)
-					{
-						seqPos += 5;
-					}
-
-					/*Set volume: 10*/
-					else if (command[0] == 0x1F)
-					{
-						curVol = 25;
-						seqPos++;
-					}
-
-					/*Set volume: 20*/
-					else if (command[0] == 0x20)
-					{
-						curVol = 35;
-						seqPos++;
-					}
-
-					/*Set volume: 30*/
-					else if (command[0] == 0x21)
-					{
-						curVol = 40;
-						seqPos++;
-					}
-
-					/*Set volume: 40*/
-					else if (command[0] == 0x22)
-					{
-						curVol = 50;
-						seqPos++;
-					}
-
-					/*Set volume: 50*/
-					else if (command[0] == 0x23)
-					{
-						curVol = 70;
-						seqPos++;
-					}
-
-					/*Set volume: 60*/
-					else if (command[0] == 0x24)
-					{
-						curVol = 80;
-						seqPos++;
-					}
-
-					/*Set volume: 70*/
-					else if (command[0] == 0x25)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Switch to duty 1/envelope*/
-					else if (command[0] == 0x26)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 2/envelope*/
-					else if (command[0] == 0x27)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 3/envelope*/
-					else if (command[0] == 0x28)
-					{
-						seqPos += 2;
-					}
-
-					/*Set channel 3 envelope (v2)*/
-					else if (command[0] == 0x29)
-					{
-						seqPos += 3;
-					}
-
-					/*Go to macro (v2) 1 time*/
-					else if (command[0] == 0x2A)
-					{
-						if (inMacro2 == 0)
-						{
-							macro2aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro2aRet = seqPos + 3;
-							macro2aTimes = 1;
-							seqPos = macro2aPos;
-							inMacro2 = 1;
-						}
-						else if (inMacro2 == 1)
-						{
-							macro2bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro2bRet = seqPos + 3;
-							macro2bTimes = 1;
-							seqPos = macro2bPos;
-							inMacro2 = 2;
-						}
-						else if (inMacro2 == 2)
-						{
-							macro2cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro2cRet = seqPos + 3;
-							macro2cTimes = 1;
-							seqPos = macro2cPos;
-							inMacro2 = 3;
-						}
-						else if (inMacro2 == 3)
-						{
-							macro2dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro2dRet = seqPos + 3;
-							macro2dTimes = 1;
-							seqPos = macro2dPos;
-							inMacro2 = 4;
-						}
-						else if (inMacro2 == 4)
-						{
-							macro2ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro2eRet = seqPos + 3;
-							macro2eTimes = 1;
-							seqPos = macro2ePos;
-							inMacro2 = 5;
-						}
-					}
-
-					/*Return from macro (v1) and turn off automatic control*/
-					else if (command[0] == 0x2B)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x2C)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 4/envelope*/
-					else if (command[0] == 0x2D)
-					{
-						seqPos += 2;
-					}
-
-					/*Set note size*/
-					else if (command[0] >= 0x2E && command[0] < 0x3C)
-					{
-						seqPos++;
-					}
-
-					/*Set note size (manual)*/
-					else if (command[0] == 0x3C)
-					{
-						seqPos += 2;
-					}
-
-					/*Return from macro (v2)*/
-					else if (command[0] == 0x3D)
-					{
-						if (inMacro2 == 1)
-						{
-							if (macro2aTimes > 1)
-							{
-								seqPos = macro2aPos;
-								macro2aTimes--;
-							}
-							else
-							{
-								seqPos = macro2aRet;
-								inMacro2 = 0;
-							}
-
-						}
-						else if (inMacro2 == 2)
-						{
-							if (macro2bTimes > 1)
-							{
-								seqPos = macro2bPos;
-								macro2bTimes--;
-							}
-							else
-							{
-								seqPos = macro2bRet;
-								inMacro2 = 1;
-							}
-						}
-						else if (inMacro2 == 3)
-						{
-							if (macro2cTimes > 1)
-							{
-								seqPos = macro2cPos;
-								macro2cTimes--;
-							}
-							else
-							{
-								seqPos = macro2cRet;
-								inMacro2 = 2;
-							}
-						}
-						else if (inMacro2 == 4)
-						{
-							if (macro2dTimes > 1)
-							{
-								seqPos = macro2dPos;
-								macro2dTimes--;
-							}
-							else
-							{
-								seqPos = macro2dRet;
-								inMacro2 = 3;
-							}
-						}
-						else if (inMacro2 == 5)
-						{
-							if (macro2eTimes > 1)
-							{
-								seqPos = macro2ePos;
-								macro2eTimes--;
-							}
-							else
-							{
-								seqPos = macro2eRet;
-								inMacro2 = 4;
-							}
-						}
-					}
-
-					/*Set repeat amount (manual)*/
-					else if (command[0] == 0x3E)
-					{
-						repeatTimes = command[1];
-						repeatPt = seqPos + 2;
-						seqPos += 2;
-					}
-
-					/*Set repeat times: 2*/
-					else if (command[0] == 0x3F)
-					{
-						repeatTimes = 2;
-						repeatPt = seqPos + 1;
-						seqPos++;
-					}
-
-					/*Set repeat times: 3*/
-					else if (command[0] == 0x40)
-					{
-						repeatTimes = 3;
-						repeatPt = seqPos + 1;
-						seqPos++;
-					}
-
-					/*Set repeat times: 4*/
-					else if (command[0] == 0x41)
-					{
-						repeatTimes = 4;
-						repeatPt = seqPos + 1;
-						seqPos++;
-					}
-
-					/*End of repeat point*/
-					else if (command[0] == 0x42)
-					{
-						if (repeatTimes > 1)
-						{
-							repeatTimes--;
-							seqPos = repeatPt;
-						}
-						else
-						{
-							seqPos++;
-						}
-					}
-
-					/*Return from macro (v3) and turn off transpose*/
-					else if (command[0] == 0x43)
-					{
-						transpose1 = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-
-					/*Go to macro (v3) 1 time*/
-					else if (command[0] == 0x44)
-					{
-						if (songNum == 14)
-						{
-							octaveFlag = ReadLE16(&exRomData[seqPos + 1]);
-						}
-						if (inMacro3 == 0)
-						{
-							macro3aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro3aRet = seqPos + 3;
-							macro3aTimes = 1;
-							seqPos = macro3aPos;
-							inMacro3 = 1;
-						}
-						else if (inMacro3 == 1)
-						{
-							macro3bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro3bRet = seqPos + 3;
-							macro3bTimes = 1;
-							seqPos = macro3bPos;
-							inMacro3 = 2;
-						}
-						else if (inMacro3 == 2)
-						{
-							macro3cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro3cRet = seqPos + 3;
-							macro3cTimes = 1;
-							seqPos = macro3cPos;
-							inMacro3 = 3;
-						}
-						else if (inMacro3 == 3)
-						{
-							macro3dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro3dRet = seqPos + 3;
-							macro3dTimes = 1;
-							seqPos = macro3dPos;
-							inMacro3 = 4;
-						}
-						else if (inMacro3 == 4)
-						{
-							macro3ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro3eRet = seqPos + 3;
-							macro3eTimes = 1;
-							seqPos = macro3ePos;
-							inMacro3 = 5;
-						}
-					}
-
-					/*Return from macro (v3)*/
-					else if (command[0] == 0x45)
-					{
-						if (inMacro3 == 1)
-						{
-							if (macro3aTimes > 1)
-							{
-								seqPos = macro3aPos;
-								macro3aTimes--;
-							}
-							else
-							{
-								seqPos = macro3aRet;
-								inMacro3 = 0;
-							}
-
-						}
-						else if (inMacro3 == 2)
-						{
-							if (macro3bTimes > 1)
-							{
-								seqPos = macro3bPos;
-								macro3bTimes--;
-							}
-							else
-							{
-								seqPos = macro3bRet;
-								inMacro3 = 1;
-							}
-						}
-						else if (inMacro3 == 3)
-						{
-							if (macro3cTimes > 1)
-							{
-								seqPos = macro3cPos;
-								macro3cTimes--;
-							}
-							else
-							{
-								seqPos = macro3cRet;
-								inMacro3 = 2;
-							}
-						}
-						else if (inMacro3 == 4)
-						{
-							if (macro3dTimes > 1)
-							{
-								seqPos = macro3dPos;
-								macro3dTimes--;
-							}
-							else
-							{
-								seqPos = macro3dRet;
-								inMacro3 = 3;
-							}
-						}
-						else if (inMacro3 == 5)
-						{
-							if (macro3eTimes > 1)
-							{
-								seqPos = macro3ePos;
-								macro3eTimes--;
-							}
-							else
-							{
-								seqPos = macro3eRet;
-								inMacro3 = 4;
-							}
-						}
-					}
-
-					/*Return from macro (v3) and turn off automatic control*/
-					else if (command[0] == 0x46)
-					{
-						automaticCtrl = 0;
-						if (inMacro3 == 1)
-						{
-							if (macro3aTimes > 1)
-							{
-								seqPos = macro3aPos;
-								macro3aTimes--;
-							}
-							else
-							{
-								seqPos = macro3aRet;
-								inMacro3 = 0;
-							}
-
-						}
-						else if (inMacro3 == 2)
-						{
-							if (macro3bTimes > 1)
-							{
-								seqPos = macro3bPos;
-								macro3bTimes--;
-							}
-							else
-							{
-								seqPos = macro3bRet;
-								inMacro3 = 1;
-							}
-						}
-						else if (inMacro3 == 3)
-						{
-							if (macro3cTimes > 1)
-							{
-								seqPos = macro3cPos;
-								macro3cTimes--;
-							}
-							else
-							{
-								seqPos = macro3cRet;
-								inMacro3 = 2;
-							}
-						}
-						else if (inMacro3 == 4)
-						{
-							if (macro3dTimes > 1)
-							{
-								seqPos = macro3dPos;
-								macro3dTimes--;
-							}
-							else
-							{
-								seqPos = macro3dRet;
-								inMacro3 = 3;
-							}
+					k = j;
+					gtSwap = 1;
+					while (k > 0 && gtSwap == 1)
+					{
+						gtSwap = 0;
+						if (gtTime[k - 1] > gtTime[k] || (gtTime[k - 1] == gtTime[k] && gtChan[k - 1] > gtChan[k]))
+						{
+							gtTemp = gtTime[k]; gtTime[k] = gtTime[k - 1]; gtTime[k - 1] = gtTemp;
+							gtTempChan = gtChan[k]; gtChan[k] = gtChan[k - 1]; gtChan[k - 1] = gtTempChan;
+							gtTempVal = gtVal[k]; gtVal[k] = gtVal[k - 1]; gtVal[k - 1] = gtTempVal;
+							gtSwap = 1;
+							k--;
 						}
-						else if (inMacro3 == 5)
-						{
-							if (macro3eTimes > 1)
-							{
-								seqPos = macro3ePos;
-								macro3eTimes--;
-							}
-							else
-							{
-								seqPos = macro3eRet;
-								inMacro3 = 4;
-							}
-						}
-					}
-
-					/*Return from macro (v3) and turn on automatic control*/
-					else if (command[0] == 0x47)
-					{
-						automaticCtrl = 0;
-						if (inMacro3 == 1)
-						{
-							if (macro3aTimes > 1)
-							{
-								seqPos = macro3aPos;
-								macro3aTimes--;
-							}
-							else
-							{
-								seqPos = macro3aRet;
-								inMacro3 = 0;
-							}
-
-						}
-						else if (inMacro3 == 2)
-						{
-							if (macro3bTimes > 1)
-							{
-								seqPos = macro3bPos;
-								macro3bTimes--;
-							}
-							else
-							{
-								seqPos = macro3bRet;
-								inMacro3 = 1;
-							}
-						}
-						else if (inMacro3 == 3)
-						{
-							if (macro3cTimes > 1)
-							{
-								seqPos = macro3cPos;
-								macro3cTimes--;
-							}
-							else
-							{
-								seqPos = macro3cRet;
-								inMacro3 = 2;
-							}
-						}
-						else if (inMacro3 == 4)
-						{
-							if (macro3dTimes > 1)
-							{
-								seqPos = macro3dPos;
-								macro3dTimes--;
-							}
-							else
-							{
-								seqPos = macro3dRet;
-								inMacro3 = 3;
-							}
-						}
-						else if (inMacro3 == 5)
-						{
-							if (macro3eTimes > 1)
-							{
-								seqPos = macro3ePos;
-								macro3eTimes--;
-							}
-							else
-							{
-								seqPos = macro3eRet;
-								inMacro3 = 4;
-							}
-						}
-					}
-
-					/*Change note size (v2)?*/
-					else if (command[0] == 0x48)
-					{
-						seqPos += 2;
-					}
-
-					/*Play note from table (1)*/
-					else if (command[0] >= 0x50 && command[0] < 0x80)
-					{
-						curNote = DKL1NoteVals2[command[0] - 0x50][1] - 0x80 + 23 + transpose1;
-						curNoteLen = DKL1NoteVals2[command[0] - 0x50][0] * 8;
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
-					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0 && command[0] < 0xD0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play note from table (2)*/
-					else if (command[0] >= 0xD0)
-					{
-						curNote = DKL1NoteVals1[command[0] - 0xD0][1] - 0x80 + 23 + transpose1;
-						curNoteLen = DKL1NoteVals1[command[0] - 0xD0][0] * 8;
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
 					}
 				}
 			}
 
-			/*DKL2/3*/
-			else if (format == 2)
+			if (pass >= 1)
 			{
-				while (endSeq == 0 && seqPos <= bankAmt)
+				/*The song length is the longest channel up to its loop point (or end)*/
+				songLen = 0;
+				for (j = 0; j < trackCnt; j++)
 				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
+					if (trackEndTime[j] > songLen)
 					{
-						endSeq = 1;
+						songLen = trackEndTime[j];
+					}
+				}
+
+				/*Discard everything written in the previous pass*/
+				for (j = 0; j < midLength; j++)
+				{
+					midData[j] = 0;
+				}
+				for (j = ctrlStartPos + 1; j < midLength; j++)
+				{
+					ctrlMidData[j] = 0;
+				}
+				midPos = 0;
+				ctrlMidPos = ctrlStartPos;
+				tempo = startTempo;
+				songTempo = startSongTempo;
+			}
+
+			for (curTrack = 0; curTrack < trackCnt; curTrack++)
+			{
+				firstNote = 1;
+				/*Write MIDI chunk header with "MTrk"*/
+				WriteBE32(&midData[midPos], 0x4D54726B);
+				midPos += 8;
+				midTrackBase = midPos;
+
+				curDelay = 0;
+				ctrlDelay = 0;
+				masterDelay = 0;
+				trackEnd = 0;
+
+				curNote = 0;
+				lastNote = 0;
+				curNoteLen = 0;
+				ctrlDelay = 0;
+				masterDelay = 0;
+				holdNote = 0;
+				curVol = 120;
+				noteLenAdd = 0;
+				repeatNum = 0;
+				inMacro = 0;
+				volVal = 0xF0;
+				inMacro = 0;
+				defaultLen = 1;
+				autoLen = 0;
+				autoLenVal = 5;
+				gate = 0;
+				transpose = 0;
+				/*The data always sets a volume before the first note; until then use full volume*/
+				if (curTrack == 2)
+				{
+					volSet = 2;
+				}
+				else
+				{
+					volSet = 15;
+				}
+				lastMidiVol = -1;
+				altVol = 0;
+				altOn = 0;
+				transpose2 = 0;
+				repeatNoteTimes = 0;
+				repPlaying = 0;
+				pitchBend = 0;
+				loopACount = 0;
+				loopAPtr = 0;
+				loopBCount = 0;
+				loopBPtr = 0;
+				jsubRet = 0;
+				jsub2Ret = 0;
+				inJsub = 0;
+				tieOn = 0;
+				tieFirst = 0;
+				tieNote = -1;
+				for (j = 0; j < gtCount; j++)
+				{
+					gtDone[j] = 0;
+				}
+				if (pass == 0)
+				{
+					trackLoops[curTrack] = 0;
+					trackEndTime[curTrack] = 0;
+					trackLoopJump[curTrack] = -1;
+					for (j = 0; j < 0x10000; j++)
+					{
+						visitTime[j] = -1;
+					}
+				}
+				for (j = 0; j < 5; j++)
+				{
+					repeats[j][0] = 0;
+					repeats[j][1] = 1;
+				}
+
+				for (j = 0; j < 9; j++)
+				{
+					macros[j][0] = 0;
+					macros[j][1] = 0;
+					macros[j][2] = 0;
+				}
+
+				/*Add track header*/
+				valSize = RAREWriteDeltaTime(midData, midPos, 0);
+				midPos += valSize;
+				WriteBE16(&midData[midPos], 0xFF03);
+				midPos += 2;
+				Write8B(&midData[midPos], strlen(TRK_NAMES[curTrack]));
+				midPos++;
+				sprintf((char*)&midData[midPos], TRK_NAMES[curTrack]);
+				midPos += strlen(TRK_NAMES[curTrack]);
+
+				/*This channel's memory (its own ROM bank in Perfect Dark and the Mickey games)*/
+				songData = songDataCh[curTrack];
+
+				seqPos = songPtrs[curTrack];
+				seqEnd = 0;
+				cmdCount = 0;
+
+				if (songPtrs[curTrack] == 0x0000)
+				{
+					seqEnd = 1;
+				}
+
+				else if (base == 0x4000 && songPtrs[curTrack] >= (bankSize * 2))
+				{
+					seqEnd = 1;
+				}
+
+				while (seqEnd == 0 && midPos < (midLength - 0x100) && masterDelay < 400000 && cmdCount < 1000000)
+				{
+					cmdCount++;
+					/*A looping channel stops once it has filled the length of the song*/
+					if (pass >= 1 && trackLoops[curTrack] == 1 && masterDelay >= songLen)
+					{
+						seqEnd = 1;
+						break;
 					}
 
-					/*Jump to position*/
-					else if (command[0] == 0x01)
+					/*Remember when each position of the main stream (outside calls) was first played*/
+					if (pass == 0 && inMacro == 0 && inJsub == 0 && seqPos < 0x10000 && visitTime[seqPos] == -1)
 					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
+						visitTime[seqPos] = masterDelay;
+					}
+
+					/*Apply the global transposes made by the other channels up to this point*/
+					if (pass == 2)
+					{
+						for (j = 0; j < gtCount; j++)
 						{
-							endSeq = 1;
+							if (gtDone[j] == 0 && gtChan[j] != curTrack && (gtTime[j] < (long)masterDelay || (gtTime[j] == (long)masterDelay && gtChan[j] < curTrack)))
+							{
+								transpose = gtVal[j];
+								gtDone[j] = 1;
+							}
+						}
+					}
+
+					command[0] = songData[seqPos];
+					command[1] = songData[seqPos + 1];
+					command[2] = songData[seqPos + 2];
+					command[3] = songData[seqPos + 3];
+
+					/*Donkey Kong Land's dictionary notes: one byte selects a (length, note) pair*/
+					dictNote = 0;
+					if (drvVers == RARE_VER_DKL1)
+					{
+						if (command[0] >= RARE_STATUS_DICT2_NOTE_MIN && command[0] <= RARE_STATUS_DICT2_NOTE_MAX)
+						{
+							dictNote = 1;
+							dictLen = DKL1NoteVals1[command[0] - RARE_STATUS_DICT2_NOTE_MIN][0];
+							command[0] = DKL1NoteVals1[command[0] - RARE_STATUS_DICT2_NOTE_MIN][1];
+						}
+						else if (command[0] >= RARE_STATUS_DICT1_NOTE_MIN && command[0] <= RARE_STATUS_DICT1_NOTE_MAX)
+						{
+							dictNote = 1;
+							dictLen = DKL1NoteVals2[command[0] - RARE_STATUS_DICT1_NOTE_MIN][0];
+							command[0] = DKL1NoteVals2[command[0] - RARE_STATUS_DICT1_NOTE_MIN][1];
+						}
+					}
+
+					/*While a note is being repeated, the driver plays it in place of reading a byte
+					  (a length byte is still read if there is no fixed length)*/
+					repPlaying = 0;
+					if (repeatNoteTimes > 0)
+					{
+						repeatNoteTimes--;
+						repPlaying = 1;
+						command[0] = repeatNote;
+						command[1] = songData[seqPos];
+					}
+
+					if (command[0] == RARE_STATUS_REST)
+					{
+						if (autoLen != 1 && dictNote == 0)
+						{
+							curNoteLen = command[1] * 8;
+							seqPos++;
+						}
+						if (altOn == 1 && (drvVers == RARE_VER_BTDD || drvVers == RARE_VER_DKL2 || drvVers == RARE_VER_PD || drvVers == RARE_VER_DKC))
+						{
+							altVol = ((altVol << 4) | (altVol >> 4)) & 0xFF;
+							volSet = altVol >> 4;
+						}
+
+						noteLen = curNoteLen;
+						if (dictNote == 1)
+						{
+							noteLen = dictLen * 8;
+						}
+						/*Cut the last rest of a looping channel at the end of the song*/
+						if (pass >= 1 && trackLoops[curTrack] == 1 && (masterDelay + noteLen) > songLen)
+						{
+							noteLen = songLen - masterDelay;
+						}
+						curDelay += noteLen;
+						ctrlDelay += noteLen;
+						masterDelay += noteLen;
+						seqPos++;
+					}
+
+					else if (command[0] >= RARE_STATUS_NOTE_MIN && command[0] <= RARE_STATUS_NOTE_MAX)
+					{
+						if (pitchBend == 1)
+						{
+							tempPos = RAREWriteDeltaTime(midData, midPos, 0);
+							midPos += tempPos;
+							if (curTrack != 3)
+							{
+								Write8B(&midData[midPos], (0xE0 | curTrack));
+							}
+							else
+							{
+								Write8B(&midData[midPos], 0xE9);
+							}
+							Write8B(&midData[midPos + 1], 0);
+							Write8B(&midData[midPos + 2], 0x40);
+							midPos += 3;
+							pitchBend = 0;
+							firstNote = 1;
+						}
+						if (autoLen != 1 && dictNote == 0)
+						{
+							curNoteLen = command[1] * 8;
+							seqPos++;
+						}
+						curNote = command[0] - RARE_STATUS_NOTE_MIN;
+
+						if (curTrack < 3)
+						{
+							curNote += transpose;
+							curNote += transpose2;
+							curNote += 24;
+
+							if (curTrack != 2)
+							{
+								curNote += 12;
+							}
+
+							if (command[0] >= RARE_STATUS_DRUM_NOTE_MAX)
+							{
+								curNote = 0;
+							}
 						}
 						else
 						{
-							seqPos = jumpPos;
+							if (command[0] >= RARE_STATUS_DRUM_NOTE_MIN)
+							{
+								curNote = command[0] - RARE_STATUS_DRUM_NOTE_MIN + 36;
+							}
 						}
+
+						/*Keep the note in the MIDI range (a negative transposition would wrap around)*/
+						if ((int)curNote < 0)
+						{
+							curNote = 0;
+						}
+						else if (curNote > 127)
+						{
+							curNote = 127;
+						}
+
+						/*Volume alternation: the nibbles are swapped at each note and the new high nibble is the volume*/
+						if (altOn == 1)
+						{
+							altVol = ((altVol << 4) | (altVol >> 4)) & 0xFF;
+							volSet = altVol >> 4;
+						}
+
+						noteLen = curNoteLen;
+						if (dictNote == 1)
+						{
+							noteLen = dictLen * 8;
+						}
+						/*Cut the last note of a looping channel at the end of the song*/
+						if (pass >= 1 && trackLoops[curTrack] == 1 && (masterDelay + noteLen) > songLen)
+						{
+							noteLen = songLen - masterDelay;
+						}
+
+						/*Change the MIDI volume if the driver's volume has changed since the last note*/
+						midiVol = RAREGetMidiVol(curTrack, volSet);
+						if (midiVol != lastMidiVol)
+						{
+							midPos = RAREWriteVolEvent(midData, midPos, midiVol, curDelay, curTrack);
+							curDelay = 0;
+							lastMidiVol = midiVol;
+						}
+
+						/*Croc's legato: notes after the first one are not retriggered. A legato note of the same pitch
+						  right after the previous one is tied to it (its note-off is moved later)*/
+						if (tieOn == 1 && tieFirst == 0 && (int)curNote == tieNote && curDelay == 0 && midPos == tieEndPos)
+						{
+							tieLen += noteLen;
+							midPos = tieOffPos;
+							midPos += RAREWriteDeltaTime(midData, midPos, tieLen);
+							Write8B(&midData[midPos], curNote);
+							Write8B(&midData[midPos + 1], 0);
+							midPos += 2;
+							tieEndPos = midPos;
+						}
+						else
+						{
+							tempPos = RAREWriteNoteEvent(midData, midPos, curNote, noteLen, curDelay, firstNote, curTrack, curInst);
+							firstNote = 0;
+							midPos = tempPos;
+							/*Remember where this note's note-off is, in case the next note is tied to it*/
+							tieNote = curNote;
+							tieLen = noteLen;
+							tieEndPos = midPos;
+							tieOffPos = midPos - 2 - RAREVarLenSize(noteLen);
+						}
+						tieFirst = 0;
+						curDelay = 0;
+						ctrlDelay += noteLen;
+						masterDelay += noteLen;
+						seqPos++;
 					}
 
-					/*Go to loop point*/
-					else if (command[0] == 0x02)
-					{
-						endSeq = 1;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
+					else if (EventMap[command[0]] == RARE_EVENT_UNKNOWN0 || EventMap[command[0]] == RARE_EVENT_NOP)
 					{
 						seqPos++;
 					}
 
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
+					else if (EventMap[command[0]] == RARE_EVENT_STOP)
 					{
-						seqPos++;
+						seqEnd = 1;
 					}
 
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
+					else if (EventMap[command[0]] == RARE_EVENT_JUMP || EventMap[command[0]] == RARE_EVENT_JUMP_BACK)
 					{
-						seqPos++;
+						if (EventMap[command[0]] == RARE_EVENT_JUMP)
+						{
+							tempPos = RAREReadJumpAddr(&songData[seqPos + 1]);
+						}
+						else
+						{
+							/*Relative jump: target = (address of the offset byte) + offset - 256*/
+							tempPos = (long)seqPos + 1 + command[1] - 256;
+						}
+
+						/*Decide whether to follow the jump or end the channel here*/
+						jumpOK = 1;
+
+						/*In pass 0, a jump to a position of the main stream that was already played is the loop
+						  (this also catches a jump out of a subroutine, since only main-stream positions are marked)*/
+						if (pass == 0 && tempPos >= 0 && tempPos < 0x10000 && visitTime[tempPos] != -1)
+						{
+							/*A loop with no notes or rests in it would never end: treat it as the end*/
+							if (masterDelay > visitTime[tempPos])
+							{
+								trackLoops[curTrack] = 1;
+							}
+							trackLoopJump[curTrack] = seqPos;
+							jumpOK = 0;
+						}
+
+						/*In passes 1 and 2, a channel whose loop is empty ends at that loop instead*/
+						else if (pass >= 1 && trackLoops[curTrack] == 0 && seqPos == trackLoopJump[curTrack])
+						{
+							jumpOK = 0;
+						}
+
+						/*A jump outside the song data can't be followed*/
+						else if (tempPos < 0 || tempPos >= 0x10000)
+						{
+							jumpOK = 0;
+						}
+
+						if (jumpOK == 1)
+						{
+							/*The loop jump goes back into the main stream, so leave any subroutine it was made from*/
+							if (pass >= 1 && seqPos == trackLoopJump[curTrack])
+							{
+								inMacro = 0;
+								inJsub = 0;
+							}
+							seqPos = tempPos;
+						}
+						else
+						{
+							seqEnd = 1;
+						}
 					}
 
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
+					else if (EventMap[command[0]] == RARE_EVENT_WAVEFORM)
 					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
 						seqPos += 2;
 					}
 
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
+					else if (EventMap[command[0]] == RARE_EVENT_ENV)
 					{
-						automaticCtrl = 0;
+						/*The envelope's starting volume (NRx2 high nibble) is the note volume*/
+						volSet = command[2] >> 4;
+						seqPos += 4;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL)
+					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 2]);
+							macros[inMacro][1] = command[1];
+							macros[inMacro][2] = seqPos + 4;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN)
+					{
+						if (inMacro == 0)
+						{
+							seqEnd = 1;
+						}
+						else if (macros[inMacro][1] > 1)
+						{
+							seqPos = macros[inMacro][0];
+							macros[inMacro][1]--;
+						}
+						else
+						{
+							seqPos = macros[inMacro][2];
+							if (inMacro > 0)
+							{
+								inMacro--;
+							}
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_PAN_L)
+					{
 						seqPos++;
 					}
 
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
+					else if (EventMap[command[0]] == RARE_EVENT_PAN_R)
+					{
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_PAN_LR)
+					{
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_SWEEP)
+					{
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_AUTO_LEN_ON)
+					{
+						autoLen = 1;
+						curNoteLen = command[1] * 8;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_AUTO_LEN_OFF)
+					{
+						autoLen = 0;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_ON)
 					{
 						seqPos += 4;
 					}
 
-					/*Turn off vibrato*/
-					else if (command[0] == 0x0D)
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_OFF)
 					{
 						seqPos++;
 					}
 
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
+					else if (EventMap[command[0]] == RARE_EVENT_SLIDE_UP)
 					{
+						pitchBend = 1;
 						seqPos += 6;
 					}
 
-					/*Pitch bend effect*/
-					else if (command[0] == 0x10)
+					else if (EventMap[command[0]] == RARE_EVENT_SLIDE_DOWN)
 					{
-						seqPos += 4;
+						pitchBend = 1;
+						seqPos += 6;
 					}
 
-					/*Set tempo (absolute?)*/
-					else if (command[0] == 0x11)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = command[1] & 0x0F;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_TEMPO)
 					{
 						songTempo = command[1] * 0.9;
 						tempo = songTempo;
 						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
+						valSize = RAREWriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
 						ctrlDelay = 0;
 						ctrlMidPos += valSize;
 						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
@@ -2301,13 +2105,12 @@ void RAREsong2mid(int songNum, long ptrList[4])
 						seqPos += 2;
 					}
 
-					/*Set tempo (add to value)*/
-					else if (command[0] == 0x12)
+					else if (EventMap[command[0]] == RARE_EVENT_TEMPO_ADD)
 					{
 						songTempo = (signed char)command[1] * 0.9;
 						tempo += songTempo;
 						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
+						valSize = RAREWriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
 						ctrlDelay = 0;
 						ctrlMidPos += valSize;
 						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
@@ -2317,5884 +2120,892 @@ void RAREsong2mid(int songNum, long ptrList[4])
 						seqPos += 2;
 					}
 
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE)
 					{
-						transpose1 = (signed char)command[1];
+						transpose = (signed char)command[1];
 						seqPos += 2;
 					}
 
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE_ADD)
 					{
-						transpose1 += (signed char)command[1];
+						transpose += (signed char)command[1];
 						seqPos += 2;
 					}
 
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
+					else if (EventMap[command[0]] == RARE_EVENT_GLOBAL_TRANSPOSE)
+					{
+						/*Sets the transposition of all four channels: this channel now, the others from this time on*/
+						transpose = (signed char)command[1];
+						if (pass == 1 && gtCount < MAX_GLOBAL_TRANSPOSE)
+						{
+							gtTime[gtCount] = masterDelay;
+							gtChan[gtCount] = curTrack;
+							gtVal[gtCount] = (signed char)command[1];
+							gtCount++;
+						}
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_DELAY)
 					{
 						seqPos += 5;
 					}
 
-					/*Set volume: 10*/
-					else if (command[0] == 0x17)
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY_LEN1)
 					{
-						curVol = 25;
+						volSet = 2;
 						seqPos++;
 					}
 
-					/*Set volume: 20*/
-					else if (command[0] == 0x18)
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY_LEN2)
 					{
-						curVol = 35;
+						volSet = 8;
 						seqPos++;
 					}
 
-					/*Set volume: 30*/
-					else if (command[0] == 0x19)
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY_LEN3)
 					{
-						curVol = 40;
+						volSet = 9;
 						seqPos++;
 					}
 
-					/*Set volume: 40*/
-					else if (command[0] == 0x1A)
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY_LEN4)
 					{
-						curVol = 45;
+						volSet = 7;
 						seqPos++;
 					}
 
-					/*Set volume: 50*/
-					else if (command[0] == 0x1B)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN1)
 					{
-						curVol = 50;
+						autoLen = 1;
+						curNoteLen = 1 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: 60*/
-					else if (command[0] == 0x1C)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN2)
 					{
-						curVol = 55;
+						autoLen = 1;
+						curNoteLen = 2 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: 70*/
-					else if (command[0] == 0x1D)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN3)
 					{
-						curVol = 60;
+						autoLen = 1;
+						curNoteLen = 3 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: 80*/
-					else if (command[0] == 0x1E)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN4)
 					{
-						curVol = 65;
+						autoLen = 1;
+						curNoteLen = 4 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: 90*/
-					else if (command[0] == 0x1F)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN8)
 					{
-						curVol = 70;
+						autoLen = 1;
+						curNoteLen = 8 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: A0*/
-					else if (command[0] == 0x20)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN12)
 					{
-						curVol = 75;
+						autoLen = 1;
+						curNoteLen = 12 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: B0*/
-					else if (command[0] == 0x21)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL1)
 					{
-						curVol = 80;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 1;
 						seqPos++;
 					}
 
-					/*Set volume: C0*/
-					else if (command[0] == 0x22)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL2)
 					{
-						curVol = 85;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 2;
 						seqPos++;
 					}
 
-					/*Set volume: D0*/
-					else if (command[0] == 0x23)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL3)
 					{
-						curVol = 90;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 3;
 						seqPos++;
 					}
 
-					/*Set volume: E0*/
-					else if (command[0] == 0x24)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL4)
 					{
-						curVol = 95;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 4;
 						seqPos++;
 					}
 
-					/*Set volume: F0*/
-					else if (command[0] == 0x25)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL5)
 					{
-						curVol = 100;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 5;
 						seqPos++;
 					}
 
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x26)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL6)
 					{
-						if (inMacro1 == 0)
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 6;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL7)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 7;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL8)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 8;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL9)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 9;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL10)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 10;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL11)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 11;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL12)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 12;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL14)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 14;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL1)
+					{
+						if (inMacro < 8)
 						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 1;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
 						}
-						else if (inMacro1 == 1)
+						else
 						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
+							seqEnd = 1;
 						}
 					}
 
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x27)
+					else if (EventMap[command[0]] == RARE_EVENT_CALL2)
 					{
-						if (inMacro1 == 0)
+						if (inMacro < 8)
 						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 2;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
 						}
-						else if (inMacro1 == 1)
+						else
 						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
+							seqEnd = 1;
 						}
 					}
 
-					/*Go to macro 4 times*/
-					else if (command[0] == 0x28)
+					else if (EventMap[command[0]] == RARE_EVENT_CALL3)
 					{
-						if (inMacro1 == 0)
+						if (inMacro < 8)
 						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 4;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 3;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
 						}
-						else if (inMacro1 == 1)
+						else
 						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 4;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 4;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 4;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 4;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
+							seqEnd = 1;
 						}
 					}
 
-					/*Go to macro 6 times*/
-					else if (command[0] == 0x29)
+					else if (EventMap[command[0]] == RARE_EVENT_CALL4)
 					{
-						if (inMacro1 == 0)
+						if (inMacro < 8)
 						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 6;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 4;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
 						}
-						else if (inMacro1 == 1)
+						else
 						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 6;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 6;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 6;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 6;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
+							seqEnd = 1;
 						}
 					}
 
-					/*Set channel envelope (v2)*/
-					else if (command[0] == 0x2A)
+					else if (EventMap[command[0]] == RARE_EVENT_CALL5)
 					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 5;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL6)
+					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 6;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL7)
+					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 7;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL8)
+					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 8;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL13)
+					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 13;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_CALL16)
+					{
+						if (inMacro < 8)
+						{
+							inMacro++;
+							macros[inMacro][0] = ReadLE16(&songData[seqPos + 1]);
+							macros[inMacro][1] = 16;
+							macros[inMacro][2] = seqPos + 3;
+							seqPos = macros[inMacro][0];
+						}
+						else
+						{
+							seqEnd = 1;
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_TRILL)
+					{
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE0)
+					{
+						transpose = 0;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE7)
+					{
+						transpose = 7;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE12)
+					{
+						transpose = 12;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY12)
+					{
+						volSet = command[1] >> 4;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY25)
+					{
+						volSet = command[1] >> 4;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY50)
+					{
+						volSet = command[1] >> 4;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY75)
+					{
+						volSet = command[1] >> 4;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY75_LEN16)
+					{
+						/*NRx2 = volume = $40*/
+						volSet = 4;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY75_LEN32)
+					{
+						/*NRx2 = volume = $40*/
+						volSet = 4;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY75_LEN48)
+					{
+						/*NRx2 = volume = $40*/
+						volSet = 4;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_PRESET1)
+					{
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_PRESET2)
+					{
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN_AUTO_LEN_OFF)
+					{
+						if (inMacro == 0)
+						{
+							seqEnd = 1;
+						}
+						else if (macros[inMacro][1] > 1)
+						{
+							seqPos = macros[inMacro][0];
+							macros[inMacro][1]--;
+						}
+						else
+						{
+							seqPos = macros[inMacro][2];
+							if (inMacro > 0)
+							{
+								inMacro--;
+							}
+						}
+						autoLen = 0;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN_PAN_LR)
+					{
+						if (inMacro == 0)
+						{
+							seqEnd = 1;
+						}
+						else if (macros[inMacro][1] > 1)
+						{
+							seqPos = macros[inMacro][0];
+							macros[inMacro][1]--;
+						}
+						else
+						{
+							seqPos = macros[inMacro][2];
+							if (inMacro > 0)
+							{
+								inMacro--;
+							}
+						}
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_NEW_VOL)
+					{
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						/*Battletoads $37-$45 = volumes 1-15*/
+						volSet = command[0] - 0x36;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN_RESET)
+					{
+						altOn = 0;
+						autoLen = 0;
+						if (inMacro == 0)
+						{
+							seqEnd = 1;
+						}
+						else if (macros[inMacro][1] > 1)
+						{
+							seqPos = macros[inMacro][0];
+							macros[inMacro][1]--;
+						}
+						else
+						{
+							seqPos = macros[inMacro][2];
+							if (inMacro > 0)
+							{
+								inMacro--;
+							}
+						}
+						autoLen = 0;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL_ALT_ON)
+					{
+						altOn = 1;
+						if (drvVers == RARE_VER_MAX)
+						{
+							/*Monster Max plays x, y, x...: store the nibbles the other way round*/
+							altVol = ((command[1] << 4) | (command[1] >> 4)) & 0xFF;
+						}
+						else
+						{
+							/*Ragnarok's World and BT&DD play y, x, y...*/
+							altVol = command[1];
+						}
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL_ALT_OFF)
+					{
+						altOn = 0;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL_ALT5A)
+					{
+						altOn = 1;
+						altVol = 0x5A;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VOL_ALT48)
+					{
+						altOn = 1;
+						altVol = 0x48;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_ENV2)
+					{
+						/*snd_env: NRx2, also the volume*/
+						volSet = command[1] >> 4;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY)
+					{
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_DUTY_ENV40)
+					{
+						/*NRx1 argument; NRx2 = volume = $40*/
+						volSet = 4;
+						seqPos += 2;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN6)
+					{
+						autoLen = 1;
+						curNoteLen = 6 * 8;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_VIBRATO_PRESET)
+					{
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_RESET)
+					{
+						/*Volume alternation off, fixed length off*/
+						altOn = 0;
+						autoLen = 0;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_REPEAT_NOTE)
+					{
+						/*The next n notes are this note; they are played at the top of the loop*/
+						repeatNote = command[1];
+						repeatNoteTimes = command[2];
 						seqPos += 3;
 					}
 
-					/*Turn on automatic note length: 2*/
-					else if (command[0] == 0x2B)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE2)
 					{
-						automaticCtrl = 1;
-						automaticSpeed = 2;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 1*/
-					else if (command[0] == 0x2C)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
-						seqPos++;
-					}
-
-					/*Go to macro 8 times*/
-					else if (command[0] == 0x2D)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 8;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 8;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 8;
-							seqPos = macro1cPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 8;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 8;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn on automatic note length: 8*/
-					else if (command[0] == 0x2E)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Go to macro 16 times*/
-					else if (command[0] == 0x2F)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 16;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 16;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 16;
-							seqPos = macro1cPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 16;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 16;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Invalid command 30*/
-					else if (command[0] == 0x30)
-					{
-						seqPos++;
-					}
-
-					/*Go to macro 3 times*/
-					else if (command[0] == 0x31)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 3;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 3;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 3;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 3;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 3;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn off automatic length and end of macro*/
-					else if (command[0] == 0x32)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Switch to duty 1/envelope*/
-					else if (command[0] == 0x33)
-					{
+						transpose2 = (signed char)command[1];
 						seqPos += 2;
 					}
 
-					/*Switch to duty 2/envelope*/
-					else if (command[0] == 0x34)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE_ADD2)
 					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 3/envelope*/
-					else if (command[0] == 0x35)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 1/envelope*/
-					else if (command[0] == 0x36)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn off echo/envelope effect*/
-					else if (command[0] == 0x37)
-					{
+						transpose += 2;
 						seqPos++;
 					}
 
-					/*Turn on automatic note length: 2*/
-					else if (command[0] == 0x38)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE_SUB2)
 					{
-						automaticCtrl = 1;
-						automaticSpeed = 6;
+						transpose -= 2;
 						seqPos++;
 					}
 
-					/*Switch waveform*/
-					else if (command[0] == 0x3B)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE_ADD5)
 					{
-						seqPos += 2;
-					}
-
-					/*Change note size*/
-					else if (command[0] == 0x3F)
-					{
-						seqPos += 2;
-					}
-
-					/*Change note size (v2)?*/
-					else if (command[0] == 0x40)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on automatic note length: 4*/
-					else if (command[0] == 0x41)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
+						transpose += 5;
 						seqPos++;
 					}
 
-					/*Turn off transpose*/
-					else if (command[0] == 0x4F)
+					else if (EventMap[command[0]] == RARE_EVENT_TRANSPOSE_SUB5)
 					{
-						transpose1 = 0;
+						transpose -= 5;
 						seqPos++;
 					}
 
-					/*Transpose +12 (1 octave)*/
-					else if (command[0] == 0x50)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL13)
 					{
-						transpose1 = 12;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 13;
 						seqPos++;
 					}
 
-					/*Rest*/
-					else if (command[0] == 0x80)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL15)
 					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						ctrlDelay += curNoteLen;
+						/*A volume also switches volume alternation off*/
+						altOn = 0;
+						volSet = 15;
 						seqPos++;
 					}
 
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
+					else if (EventMap[command[0]] == RARE_EVENT_ENV_DUTY || EventMap[command[0]] == RARE_EVENT_DUTY_ENV)
 					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
-					}
-				}
-			}
-
-			/*Monster Max*/
-			else if (format == 3)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
-						{
-							endSeq = 1;
-						}
-						else
-						{
-							seqPos = jumpPos;
-						}
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x02)
-					{
-						seqPos += 2;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
-					{
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 4;
-					}
-
-					/*Reset noise?*/
-					else if (command[0] == 0x0D)
-					{
-						seqPos++;
-					}
-
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
-					{
-						seqPos += 6;
-					}
-
-					/*Manually set envelope*/
-					else if (command[0] == 0x10)
-					{
-						seqPos += 2;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set distortion pitch effect?*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 5;
-					}
-
-					/*Turn off vibrato?*/
-					else if (command[0] == 0x17)
-					{
-						seqPos++;
-					}
-
-					/*Set volume: 50*/
-					else if (command[0] == 0x18)
-					{
-						curVol = 55;
-						seqPos++;
-					}
-
-					/*Set volume: 30*/
-					else if (command[0] == 0x19)
-					{
-						curVol = 40;
-						seqPos++;
-					}
-
-					/*Set volume: 80*/
-					else if (command[0] == 0x1A)
-					{
-						curVol = 65;
-						seqPos++;
-					}
-
-					/*Set volume: 70*/
-					else if (command[0] == 0x1B)
-					{
-						curVol = 60;
-						seqPos++;
-					}
-
-					/*Set volume: 20*/
-					else if (command[0] == 0x1C)
-					{
-						curVol = 35;
-						seqPos++;
-					}
-
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x1D)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-
-							if (macro1aPos == 2428)
-							{
-								octaveFlag = 0;
-							}
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x1E)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 3 times*/
-					else if (command[0] == 0x1F)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 3;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 3;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 3;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 3;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 3;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 4 times*/
-					else if (command[0] == 0x20)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 4;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 4;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 4;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 4;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 4;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 8 times*/
-					else if (command[0] == 0x21)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 8;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 8;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 8;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 8;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 8;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 6 times*/
-					else if (command[0] == 0x22)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 6;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 6;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 6;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 6;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 6;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 7 times*/
-					else if (command[0] == 0x23)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 7;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 7;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 7;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 7;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 7;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 5 times*/
-					else if (command[0] == 0x24)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 5;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 5;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 5;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 5;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 5;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Set channel envelope/duty*/
-					else if (command[0] >= 0x25 && command[0] < 0x29)
-					{
-						seqPos += 2;
-					}
-
-					/*Set duty to 0?*/
-					else if (command[0] == 0x29)
-					{
-						seqPos += 2;
-					}
-
-					/*Return from macro and turn off automatic note length mode*/
-					else if (command[0] == 0x2A)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set duty effect?*/
-					else if (command[0] == 0x2B)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn off vibrato (v2?)*/
-					else if (command[0] == 0x2C)
-					{
-						seqPos += 2;
-					}
-
-					/*Set volume: 90*/
-					else if (command[0] == 0x2E)
-					{
-						curVol = 95;
-						seqPos++;
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
-					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
-					}
-				}
-
-			}
-
-			/*Battletoads 2/3*/
-			else if (format == 4)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
-						{
-							endSeq = 1;
-						}
-						else
-						{
-							seqPos = jumpPos;
-						}
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x02)
-					{
-						seqPos += 2;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
-					{
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 4;
-					}
-
-					/*Reset noise?*/
-					else if (command[0] == 0x0D)
-					{
-						seqPos++;
-					}
-
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
-					{
-						seqPos += 6;
-					}
-
-					/*Manually set envelope*/
-					else if (command[0] == 0x10)
-					{
-						seqPos += 2;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set distortion pitch effect?*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 5;
-					}
-
-					/*Set volume: 40*/
-					else if (command[0] == 0x17)
-					{
-						curVol = 42;
-						seqPos++;
-					}
-
-					/*Set volume: 20*/
-					else if (command[0] == 0x18)
-					{
-						curVol = 15;
-						seqPos++;
-					}
-
-					/*Set volume: 10*/
-					else if (command[0] == 0x19)
-					{
-						curVol = 25;
-						seqPos++;
-					}
-
-					/*Set volume: 30*/
-					else if (command[0] == 0x1A)
-					{
-						curVol = 35;
-						seqPos++;
-					}
-
-					/*Set volume: 50*/
-					else if (command[0] == 0x1B)
-					{
-						curVol = 50;
-						seqPos++;
-					}
-
-					/*Set volume: 60*/
-					else if (command[0] == 0x1C)
-					{
-						curVol = 60;
-						seqPos++;
-					}
-
-					/*Set volume: 70*/
-					else if (command[0] == 0x1D)
-					{
-						curVol = 70;
-						seqPos++;
-					}
-
-					/*Set volume: 80*/
-					else if (command[0] == 0x1E)
-					{
-						curVol = 75;
-						seqPos++;
-					}
-
-					/*Set volume: 90*/
-					else if (command[0] == 0x1F)
-					{
-						curVol = 80;
-						seqPos++;
-					}
-
-					/*Turn off transpose*/
-					else if (command[0] == 0x20)
-					{
-						transpose1 = 0;
-						seqPos++;
-					}
-
-					/*Set transpose to +1 octave*/
-					else if (command[0] == 0x21)
-					{
-						transpose1 = 12;
-						seqPos++;
-					}
-
-					/*Set note size to 40*/
-					else if (command[0] == 0x22)
-					{
-						seqPos++;
-					}
-
-					/*Set automatic note speed to 4*/
-					else if (command[0] == 0x23)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
-						seqPos++;
-					}
-
-					/*Set volume: A0*/
-					else if (command[0] == 0x24)
-					{
-						curVol = 90;
-						seqPos++;
-					}
-
-					/*Set volume: B0*/
-					else if (command[0] == 0x25)
-					{
-						curVol = 95;
-						seqPos++;
-					}
-
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x26)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-
-							if (macro1aPos == 2428)
-							{
-								octaveFlag = 0;
-							}
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x27)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 4 times*/
-					else if (command[0] == 0x28)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 4;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 4;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 4;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 4;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 4;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 6 times*/
-					else if (command[0] == 0x29)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 6;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 6;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 6;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 6;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 6;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Set note size to F0*/
-					else if (command[0] == 0x2A)
-					{
-						seqPos++;
-					}
-
-					/*Set automatic note speed to 2*/
-					else if (command[0] == 0x2B)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 2;
-						seqPos++;
-					}
-
-					/*Set automatic note speed to 1*/
-					else if (command[0] == 0x2C)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
-						seqPos++;
-					}
-
-					/*Go to macro 8 times*/
-					else if (command[0] == 0x2D)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 8;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 8;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 8;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 8;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 8;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Set automatic note speed to 8*/
-					else if (command[0] == 0x2E)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Go to macro 16 times*/
-					else if (command[0] == 0x2F)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 16;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 16;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 16;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 16;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 16;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Set volume: C0*/
-					else if (command[0] == 0x30)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Go to macro 3 times*/
-					else if (command[0] == 0x31)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 3;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 3;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 3;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 3;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 3;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Return from macro and turn on automatic note length mode*/
-					else if (command[0] == 0x32)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set channel envelope/volume*/
-					else if (command[0] == 0x33)
-					{
-						seqPos += 2;
-					}
-
-					/*Change note size*/
-					else if (command[0] == 0x34)
-					{
-						seqPos += 2;
-					}
-
-					/*Set duty to 80 and change note size*/
-					else if (command[0] == 0x35)
-					{
-						seqPos += 2;
-					}
-
-					/*Change note size with echo effect?*/
-					else if (command[0] == 0x36)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn off volume effect*/
-					else if (command[0] == 0x37)
-					{
-						seqPos++;
-					}
-
-					/*Set automatic note speed to 6*/
-					else if (command[0] == 0x38)
-					{
-						automaticCtrl = 6;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Return from macro and turn off automatic note length mode (v2?)*/
-					else if (command[0] == 0x39)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Unknown (set stereo flag?)*/
-					else if (command[0] == 0x3A)
-					{
-						seqPos++;
-					}
-
-					/*Go back amount of bytes (signed)*/
-					else if (command[0] == 0x3B)
-					{
-						/*Workarounds for specific songs*/
-						if (songNum == 3 && seqPos == 0x15D4)
-						{
-							backPos = (signed char)command[1] + 1;
-							seqPos += backPos;
-						}
-						else if (songNum == 7 && seqPos == 0x1C9D)
-						{
-							backPos = (signed char)command[1] + 1;
-							seqPos = 0x1BEA;
-						}
-						else if (songNum == 13 && seqPos == 0x10AC)
-						{
-							backPos = (signed char)command[1] + 1;
-							seqPos = 0x105D;
-						}
-						else if (songNum == 16 && seqPos == 0xA4D)
-						{
-							backPos = (signed char)command[1] + 1;
-							seqPos = 0xA38;
-						}
-						else if (songNum == 16 && seqPos == 0xA54)
-						{
-							backPos = (signed char)command[1] + 1;
-							seqPos = 0xA38;
-						}
-
-						else if (songNum == 5 && seqPos == 0x2C88)
-						{
-							seqPos = 0x2C2A;
-						}
-						else if (songNum == 5 && seqPos == 0x2DA2)
-						{
-							seqPos = 0x2D30;
-						}
-						else if (songNum == 12 && seqPos == 0x1C49)
-						{
-							seqPos = 0x1C08;
-						}
-						else
-						{
-							endSeq = 1;
-						}
-
-					}
-
-					/*Set channel envelope (v2)?*/
-					else if (command[0] == 0x3F)
-					{
-						seqPos += 2;
-					}
-
-					/*Set duty?*/
-					else if (command[0] == 0x40)
-					{
-						seqPos += 2;
-					}
-
-					/*Set volume: E0*/
-					else if (command[0] == 0x41)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Set volume: F0*/
-					else if (command[0] == 0x42)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Turn off effects*/
-					else if (command[0] == 0x43)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Repeat notes*/
-					else if (command[0] == 0x44)
-					{
-						curNote = command[1] - 0x80 + 32;
-						repeatTimes = command[2];
-						for (k = 0; k < repeatTimes; k++)
-						{
-							curNoteLen = automaticSpeed * 8;
-							tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-							firstNote = 0;
-							midPos = tempPos;
-							curDelay = 0;
-						}
+						/*NRx1, NRx2 (also the volume)*/
+						volSet = command[2] >> 4;
 						seqPos += 3;
 					}
 
-					/*Turn on automatic note length mode with speed (v2?)*/
-					else if (command[0] == 0x45)
+					else if (EventMap[command[0]] == RARE_EVENT_SHORT_SLIDE)
 					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
+						/*count, delay, step*/
+						seqPos += 4;
+					}
+
+					/*Donkey Kong Land's ready-made envelopes: the volume is the high nibble*/
+					else if (EventMap[command[0]] == RARE_EVENT_ENV22 || EventMap[command[0]] == RARE_EVENT_ENV23)
+					{
+						volSet = 2;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_ENV32 || EventMap[command[0]] == RARE_EVENT_ENV33 || EventMap[command[0]] == RARE_EVENT_ENV37 || EventMap[command[0]] == RARE_EVENT_ENV38)
+					{
+						volSet = 3;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_ENV51 || EventMap[command[0]] == RARE_EVENT_ENV53 || EventMap[command[0]] == RARE_EVENT_ENV58)
+					{
+						volSet = 5;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_ENV61 || EventMap[command[0]] == RARE_EVENT_ENV67 || EventMap[command[0]] == RARE_EVENT_ENV68)
+					{
+						volSet = 6;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_ENV71)
+					{
+						volSet = 7;
+						seqPos++;
+					}
+
+					else if (EventMap[command[0]] == RARE_EVENT_ENVA1)
+					{
+						volSet = 10;
+						seqPos++;
+					}
+
+					/*Loop A: the body runs n times (snd_loop n ... snd_loop_end)*/
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATA_START)
+					{
+						loopACount = command[1];
 						seqPos += 2;
+						loopAPtr = seqPos;
 					}
 
-					/*Rest*/
-					else if (command[0] == 0x80)
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATA_START2)
 					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
+						loopACount = 2;
 						seqPos++;
+						loopAPtr = seqPos;
 					}
 
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATA_START3)
 					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
+						loopACount = 3;
 						seqPos++;
+						loopAPtr = seqPos;
 					}
 
-					/*Play drum note*/
-					else if (command[0] >= 0xC0)
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATA_START4)
 					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
+						loopACount = 4;
 						seqPos++;
+						loopAPtr = seqPos;
 					}
 
-					/*Unknown command*/
-					else
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATA_END)
 					{
-						seqPos++;
-					}
-
-				}
-			}
-
-			/*Battletoads 1*/
-			else if (format == 5)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
+						loopACount--;
+						if (loopACount > 0)
 						{
-							/*Workarounds for specific channels in songs*/
-							if (inMacro1 != 0)
-							{
-								seqPos = jumpPos;
-							}
-							else
-							{
-								endSeq = 1;
-							}
+							seqPos = loopAPtr;
 						}
 						else
 						{
-							seqPos = jumpPos;
-						}
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x02)
-					{
-						seqPos += 2;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
-					{
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 4;
-					}
-
-					/*Reset noise?*/
-					else if (command[0] == 0x0D)
-					{
-						seqPos++;
-					}
-
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
-					{
-						seqPos += 6;
-					}
-
-					/*Manually set envelope*/
-					else if (command[0] == 0x10)
-					{
-						seqPos += 2;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set distortion pitch effect?*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 5;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x17)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x18)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x19)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x1A)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn off effects*/
-					else if (command[0] == 0x1B)
-					{
-						seqPos++;
-					}
-
-					/*Go to macro 3 times*/
-					else if (command[0] == 0x1C)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 3;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 3;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 3;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 3;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 3;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 4 times*/
-					else if (command[0] == 0x1D)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 4;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 4;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 4;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 4;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 4;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x1E)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 2;
-						seqPos++;
-					}
-
-					/*Turn off transpose*/
-					else if (command[0] == 0x1F)
-					{
-						transpose1 = 0;
-						seqPos++;
-					}
-
-					/*Set transpose to +7*/
-					else if (command[0] == 0x20)
-					{
-						transpose1 = 7;
-						seqPos++;
-					}
-
-					/*Set transpose to +1 octave*/
-					else if (command[0] == 0x20)
-					{
-						transpose1 = 12;
-						seqPos++;
-					}
-
-					/*Go to macro 8 times*/
-					else if (command[0] == 0x22)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 8;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 8;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 8;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 8;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 8;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x23)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 12;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x24)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x25)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 3;
-						seqPos++;
-					}
-
-					/*Go to macro 16 times*/
-					else if (command[0] == 0x26)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 16;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 16;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 16;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 16;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 16;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 13 times*/
-					else if (command[0] == 0x27)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 13;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 13;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 13;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 13;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 13;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Set decay?*/
-					else if (command[0] == 0x28)
-					{
-						seqPos += 2;
-					}
-
-					/*Go to macro 7 times*/
-					else if (command[0] == 0x29)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 7;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 7;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 7;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 7;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 7;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Load duty with value 80*/
-					else if (command[0] == 0x2A)
-					{
-						seqPos += 2;
-					}
-
-					/*Load duty with value 40*/
-					else if (command[0] == 0x2B)
-					{
-						seqPos += 2;
-					}
-
-					/*Go to macro 3 times*/
-					else if (command[0] == 0x2C)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 6;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 6;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 6;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 6;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 6;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Load duty with value D0*/
-					else if (command[0] == 0x2D)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch wave instrument?*/
-					else if (command[0] == 0x2E || command[0] == 0x2F)
-					{
-						seqPos += 2;
-					}
-
-					/*Return from macro and turn off automatic note length mode*/
-					else if (command[0] == 0x30)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Return from macro and turn on automatic note length mode?*/
-					else if (command[0] == 0x31)
-					{
-						automaticCtrl = 0;
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Change envelope volume*/
-					else if (command[0] > 0x31 && command[0] < 0x80)
-					{
-						seqPos++;
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
 							seqPos++;
 						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
 					}
 
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
+					/*Loop B: a second, independent loop (Donkey Kong Land 2)*/
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATB_START)
 					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
+						loopBCount = command[1];
+						seqPos += 2;
+						loopBPtr = seqPos;
 					}
 
-					/*Play drum note*/
-					else if (command[0] >= 0xC0 && command[0] < 0xE0)
+					else if (EventMap[command[0]] == RARE_EVENT_REPEATB_END)
 					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
+						loopBCount--;
+						if (loopBCount > 0)
 						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Rest?*/
-					else if (command[0] == 0xE0)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
-					}
-				}
-			}
-
-			/*WWF Superstars*/
-			else if (format == 6)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
-						{
-							/*Workarounds for specific channels in songs*/
-							if (inMacro1 != 0)
-							{
-								seqPos = jumpPos;
-							}
-							else
-							{
-								endSeq = 1;
-							}
+							seqPos = loopBPtr;
 						}
 						else
 						{
-							seqPos = jumpPos;
-						}
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x02)
-					{
-						seqPos += 2;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
-					{
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 4;
-					}
-
-					/*Reset noise?*/
-					else if (command[0] == 0x0D)
-					{
-						seqPos++;
-					}
-
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
-					{
-						seqPos += 6;
-					}
-
-					/*Manually set envelope*/
-					else if (command[0] == 0x10)
-					{
-						seqPos += 2;
-					}
-
-					/*Set tempo (add to value)*/
-					else if (command[0] == 0x12)
-					{
-						songTempo = (signed char)command[1] * 0.9;
-						tempo += songTempo;
-						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
-						ctrlDelay = 0;
-						ctrlMidPos += valSize;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
-						ctrlMidPos += 3;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / tempo);
-						ctrlMidPos += 2;
-						seqPos += 2;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set distortion pitch effect?*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 5;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x17)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
-						seqPos++;
-					}
-
-					/*Set volume to 40*/
-					else if (command[0] == 0x18)
-					{
-						curVol = 50;
-						seqPos++;
-					}
-
-					/*Set volume to 80*/
-					else if (command[0] == 0x19)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Set volume to 20*/
-					else if (command[0] == 0x1A)
-					{
-						curVol = 30;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x1B)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x1C)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x1D)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn off vibrato?*/
-					else if (command[0] == 0x1E)
-					{
-						seqPos++;
-					}
-
-					/*Set volume to 70*/
-					else if (command[0] == 0x1F)
-					{
-						curVol = 90;
-						seqPos++;
-					}
-
-					/*Set volume to 30*/
-					else if (command[0] == 0x20)
-					{
-						curVol = 40;
-						seqPos++;
-					}
-
-					/*Change envelope volume*/
-					else if (command[0] > 0x20 && command[0] < 0x80)
-					{
-						seqPos++;
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
 							seqPos++;
 						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						ctrlDelay += curNoteLen;
-						seqPos++;
 					}
 
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
+					/*snd_ret_transpose_0: a return from snd_call that also sets the transposition to 0*/
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN_TRANSPOSE0)
 					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
+						transpose = 0;
+						if (inMacro == 0)
 						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
+							seqEnd = 1;
 						}
-						else if (automaticCtrl == 1)
+						else if (macros[inMacro][1] > 1)
 						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0 && command[0] < 0xE0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Rest?*/
-					else if (command[0] == 0xFF)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
-					}
-				}
-			}
-
-			/*Beetlejuice*/
-			else if (format == 7)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
-						{
-							/*Workarounds for specific channels in songs*/
-							if (inMacro1 != 0)
-							{
-								seqPos = jumpPos;
-							}
-							else
-							{
-								endSeq = 1;
-							}
+							seqPos = macros[inMacro][0];
+							macros[inMacro][1]--;
 						}
 						else
 						{
-							seqPos = jumpPos;
+							seqPos = macros[inMacro][2];
+							inMacro--;
 						}
 					}
 
-					/*Switch waveform*/
-					else if (command[0] == 0x02)
+					/*Jump-and-return slot A (snd_jsub): one level, no count*/
+					else if (EventMap[command[0]] == RARE_EVENT_CALL_ALTA)
 					{
-						seqPos += 2;
+						jsubRet = seqPos + 3;
+						inJsub++;
+						seqPos = ReadLE16(&songData[seqPos + 1]);
 					}
 
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTA || EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_AUTO_LEN_OFF || EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_RESET || EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_PAN_LR || EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_TRANSPOSE0)
 					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
+						if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_AUTO_LEN_OFF)
 						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
+							autoLen = 0;
 						}
-						else if (inMacro1 == 1)
+						else if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_RESET)
 						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
+							autoLen = 0;
+							altOn = 0;
 						}
-						else if (inMacro1 == 2)
+						else if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTA_TRANSPOSE0)
 						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
+							transpose = 0;
 						}
 
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
+						if (jsubRet == 0)
 						{
-							if (macro1aTimes > 1)
-							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
-							}
-						}
-					}
-
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
-					{
-						seqPos++;
-					}
-
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
-					{
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 4;
-					}
-
-					/*Reset noise?*/
-					else if (command[0] == 0x0D)
-					{
-						seqPos++;
-					}
-
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
-					{
-						seqPos += 6;
-					}
-
-					/*Manually set envelope*/
-					else if (command[0] == 0x10)
-					{
-						seqPos += 2;
-					}
-
-					/*Set tempo (absolute?)*/
-					else if (command[0] == 0x11)
-					{
-						songTempo = (signed char)command[1] * 0.9;
-						tempo = songTempo;
-						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
-						ctrlDelay = 0;
-						ctrlMidPos += valSize;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
-						ctrlMidPos += 3;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / tempo);
-						ctrlMidPos += 2;
-						seqPos += 2;
-					}
-
-					/*Set tempo (add to value)*/
-					else if (command[0] == 0x12)
-					{
-						songTempo = (signed char)command[1] * 0.9;
-						tempo += songTempo;
-						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
-						ctrlDelay = 0;
-						ctrlMidPos += valSize;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
-						ctrlMidPos += 3;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / tempo);
-						ctrlMidPos += 2;
-						seqPos += 2;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set distortion pitch effect?*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 5;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x17)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
-						seqPos++;
-					}
-
-					/*Set volume to 40*/
-					else if (command[0] == 0x18)
-					{
-						curVol = 50;
-						seqPos++;
-					}
-
-					/*Set volume to 80*/
-					else if (command[0] == 0x19)
-					{
-						curVol = 90;
-						seqPos++;
-					}
-
-					/*Set volume to 20*/
-					else if (command[0] == 0x1A)
-					{
-						curVol = 30;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x1B)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x1C)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x1D)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Turn off effects*/
-					else if (command[0] == 0x1E)
-					{
-						seqPos++;
-					}
-
-					/*Set volume to 70*/
-					else if (command[0] == 0x1F)
-					{
-						curVol = 80;
-						seqPos++;
-					}
-
-					/*Set volume to 30*/
-					else if (command[0] == 0x20)
-					{
-						curVol = 40;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x21)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 2;
-						seqPos++;
-					}
-
-					/*Set volume to 50*/
-					else if (command[0] == 0x22)
-					{
-						curVol = 60;
-						seqPos++;
-					}
-
-					/*Set volume to 90*/
-					else if (command[0] == 0x23)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x24)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
-						seqPos++;
-					}
-
-					/*Change envelope volume?*/
-					else if (command[0] > 0x24 && command[0] < 0x80)
-					{
-						seqPos++;
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
-					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0 && command[0] < 0xE0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Rest?*/
-					else if (command[0] == 0xE0)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
-					}
-				}
-			}
-
-			/*Sneaky Snakes*/
-			else if (format == 8)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
-						{
-							/*Workarounds for specific channels in songs*/
-							if (inMacro1 != 0)
-							{
-								seqPos = jumpPos;
-							}
-							else
-							{
-								endSeq = 1;
-							}
+							seqEnd = 1;
 						}
 						else
 						{
-							seqPos = jumpPos;
-						}
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x02)
-					{
-						seqPos += 2;
-					}
-
-					/*Set channel 3 envelope*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x04)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x05)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
+							seqPos = jsubRet;
+							jsubRet = 0;
+							if (inJsub > 0)
 							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
+								inJsub--;
 							}
 						}
 					}
 
-					/*Set panning 1*/
-					else if (command[0] == 0x06)
+					/*Jump-and-return slot B (Donkey Kong Land's snd_jsub2)*/
+					else if (EventMap[command[0]] == RARE_EVENT_CALL_ALTB)
 					{
-						seqPos++;
+						jsub2Ret = seqPos + 3;
+						inJsub++;
+						seqPos = ReadLE16(&songData[seqPos + 1]);
 					}
 
-					/*Set panning 2*/
-					else if (command[0] == 0x07)
+					else if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTB || EventMap[command[0]] == RARE_EVENT_RETURN_ALTB_AUTO_LEN_OFF || EventMap[command[0]] == RARE_EVENT_RETURN_ALTB_TRANSPOSE0)
 					{
-						seqPos++;
-					}
-
-					/*Set panning 3*/
-					else if (command[0] == 0x08)
-					{
-						seqPos++;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x0B)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on vibrato (v2)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 4;
-					}
-
-					/*Reset noise?*/
-					else if (command[0] == 0x0D)
-					{
-						seqPos++;
-					}
-
-					/*Portamento*/
-					else if (command[0] == 0x0E || command[0] == 0x0F)
-					{
-						seqPos += 6;
-					}
-
-					/*Manually set envelope*/
-					else if (command[0] == 0x10)
-					{
-						seqPos += 2;
-					}
-
-					/*Set tempo (absolute?)*/
-					else if (command[0] == 0x11)
-					{
-						songTempo = (signed char)command[1] * 0.9;
-						tempo = songTempo;
-						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
-						ctrlDelay = 0;
-						ctrlMidPos += valSize;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
-						ctrlMidPos += 3;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / tempo);
-						ctrlMidPos += 2;
-						seqPos += 2;
-					}
-
-					/*Set tempo (add to value)*/
-					else if (command[0] == 0x12)
-					{
-						songTempo = (signed char)command[1] * 0.9;
-						tempo += songTempo;
-						ctrlMidPos++;
-						valSize = WriteDeltaTime(ctrlMidData, ctrlMidPos, ctrlDelay);
-						ctrlDelay = 0;
-						ctrlMidPos += valSize;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 0xFF5103);
-						ctrlMidPos += 3;
-						WriteBE24(&ctrlMidData[ctrlMidPos], 60000000 / tempo);
-						ctrlMidPos += 2;
-						seqPos += 2;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x14)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set distortion pitch effect?*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 5;
-					}
-
-					/*Set duty values*/
-					else if (command[0] >= 0x17 && command[0] <= 0x1A)
-					{
-						seqPos++;
-					}
-
-					/*Change envelope volume?*/
-					else if (command[0] > 0x1A && command[0] < 0x80)
-					{
-						seqPos++;
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
+						if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTB_AUTO_LEN_OFF)
 						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
+							autoLen = 0;
 						}
-						else if (automaticCtrl == 1)
+						else if (EventMap[command[0]] == RARE_EVENT_RETURN_ALTB_TRANSPOSE0)
 						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
+							transpose = 0;
 						}
-						curDelay += curNoteLen;
-						ctrlDelay += curNoteLen;
-						seqPos++;
-					}
 
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xC0)
-					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
+						if (jsub2Ret == 0)
 						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0 && command[0] < 0xE0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Rest?*/
-					else if (command[0] == 0xE0)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							ctrlDelay += command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-							ctrlDelay += automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						ctrlDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Unknown command*/
-					else
-					{
-						seqPos++;
-					}
-				}
-			}
-
-			/*Croc*/
-			else if (format == 9)
-			{
-				while (endSeq == 0 && seqPos < bankAmt)
-				{
-					command[0] = exRomData[seqPos];
-					command[1] = exRomData[seqPos + 1];
-					command[2] = exRomData[seqPos + 2];
-					command[3] = exRomData[seqPos + 3];
-					command[4] = exRomData[seqPos + 4];
-
-					/*End of sequence*/
-					if (command[0] == 0x00)
-					{
-						endSeq = 1;
-					}
-
-					/*Jump to position*/
-					else if (command[0] == 0x01)
-					{
-						jumpPos = ReadBE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-						if ((jumpPos - bankAmt) < seqPos)
-						{
-							endSeq = 1;
+							seqEnd = 1;
 						}
 						else
 						{
-							seqPos = jumpPos;
-						}
-					}
-
-					/*Go to loop point*/
-					else if (command[0] == 0x02)
-					{
-						endSeq = 1;
-					}
-
-					/*Set channel 3 envelope (v1)*/
-					else if (command[0] == 0x03)
-					{
-						seqPos += 4;
-					}
-
-					/*Set channel 3 envelope (v2)*/
-					else if (command[0] == 0x04)
-					{
-						seqPos += 3;
-					}
-
-					/*Switch waveform*/
-					else if (command[0] == 0x05)
-					{
-						seqPos += 2;
-					}
-
-
-					/*Go to macro (manual times)*/
-					else if (command[0] == 0x06)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 4;
-							macro1aTimes = exRomData[seqPos + 1];
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 4;
-							macro1bTimes = exRomData[seqPos + 1];
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 4;
-							macro1cTimes = exRomData[seqPos + 1];
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 4;
-							macro1dTimes = exRomData[seqPos + 1];
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 2]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 4;
-							macro1eTimes = exRomData[seqPos + 1];
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-
-					}
-
-					/*Return from macro*/
-					else if (command[0] == 0x07)
-					{
-						if (inMacro1 == 1)
-						{
-							if (macro1aTimes > 1)
+							seqPos = jsub2Ret;
+							jsub2Ret = 0;
+							if (inJsub > 0)
 							{
-								seqPos = macro1aPos;
-								macro1aTimes--;
-							}
-							else
-							{
-								seqPos = macro1aRet;
-								inMacro1 = 0;
-							}
-
-						}
-						else if (inMacro1 == 2)
-						{
-							if (macro1bTimes > 1)
-							{
-								seqPos = macro1bPos;
-								macro1bTimes--;
-							}
-							else
-							{
-								seqPos = macro1bRet;
-								inMacro1 = 1;
-							}
-						}
-						else if (inMacro1 == 3)
-						{
-							if (macro1cTimes > 1)
-							{
-								seqPos = macro1cPos;
-								macro1cTimes--;
-							}
-							else
-							{
-								seqPos = macro1cRet;
-								inMacro1 = 2;
-							}
-						}
-						else if (inMacro1 == 4)
-						{
-							if (macro1dTimes > 1)
-							{
-								seqPos = macro1dPos;
-								macro1dTimes--;
-							}
-							else
-							{
-								seqPos = macro1dRet;
-								inMacro1 = 3;
-							}
-						}
-						else if (inMacro1 == 5)
-						{
-							if (macro1eTimes > 1)
-							{
-								seqPos = macro1ePos;
-								macro1eTimes--;
-							}
-							else
-							{
-								seqPos = macro1eRet;
-								inMacro1 = 4;
+								inJsub--;
 							}
 						}
 					}
 
-					/*Turn on automatic note length mode*/
-					else if (command[0] == 0x08)
+					/*Croc: snd_legato - only the first note is triggered, and the fixed length is 1 tick*/
+					else if (EventMap[command[0]] == RARE_EVENT_TIE_ON)
 					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
+						tieOn = 1;
+						tieFirst = 1;
+						autoLen = 1;
+						curNoteLen = 1 * 8;
 						seqPos++;
 					}
 
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x09)
+					/*Croc: snd_legato_off - notes are triggered again, and length bytes are back*/
+					else if (EventMap[command[0]] == RARE_EVENT_TIE_OFF)
 					{
-						automaticCtrl = 0;
+						tieOn = 0;
+						autoLen = 0;
 						seqPos++;
 					}
 
-					/*Change note size (v1)*/
-					else if (command[0] == 0x0A)
+					else if (EventMap[command[0]] == RARE_EVENT_VOL0)
 					{
-						seqPos += 2;
-					}
-
-					/*Change note size (v2)*/
-					else if (command[0] == 0x0B)
-					{
-						seqPos += 2;
-					}
-
-					/*Change note size (v3)*/
-					else if (command[0] == 0x0C)
-					{
-						seqPos += 2;
-					}
-
-					/*Turn on automatic note length mode with speed*/
-					else if (command[0] == 0x0D)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = command[1];
-						seqPos += 2;
-					}
-
-					/*Effect, parameters?*/
-					else if (command[0] == 0x0E)
-					{
-						seqPos += 4;
-					}
-
-					/*Turn off effect*/
-					else if (command[0] == 0x0F)
-					{
+						altOn = 0;
+						volSet = 0;
 						seqPos++;
 					}
 
-					/*Portamento*/
-					else if (command[0] == 0x10)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN5)
 					{
-						seqPos += 6;
-					}
-
-					/*Pitch bend effect*/
-					else if (command[0] == 0x11)
-					{
-						seqPos += 4;
-					}
-
-					/*Set transpose (v2)*/
-					else if (command[0] == 0x12)
-					{
-						transpose1 = (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Set transpose (v1)*/
-					else if (command[0] == 0x13)
-					{
-						transpose1 += (signed char)command[1];
-						seqPos += 2;
-					}
-
-					/*Turn on vibrato*/
-					else if (command[0] == 0x14)
-					{
-						seqPos += 5;
-					}
-
-					/*Switch to duty 1/envelope*/
-					else if (command[0] == 0x15)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 2/envelope*/
-					else if (command[0] == 0x16)
-					{
-						seqPos += 2;
-					}
-
-					/*Switch to duty 3/envelope*/
-					else if (command[0] == 0x17)
-					{
-						seqPos += 2;
-					}
-
-					/*Set volume: 00*/
-					else if (command[0] == 0x18)
-					{
-						curVol = 00;
+						autoLen = 1;
+						curNoteLen = 5 * 8;
 						seqPos++;
 					}
 
-					/*Set volume: 10*/
-					else if (command[0] == 0x19)
+					else if (EventMap[command[0]] == RARE_EVENT_NOTE_LEN7)
 					{
-						curVol = 25;
-						seqPos++;
-					}
-
-					/*Set volume: 20*/
-					else if (command[0] == 0x1A)
-					{
-						curVol = 35;
-						seqPos++;
-					}
-
-					/*Set volume: 30*/
-					else if (command[0] == 0x1B)
-					{
-						curVol = 40;
-						seqPos++;
-					}
-
-					/*Set volume: 40*/
-					else if (command[0] == 0x1C)
-					{
-						curVol = 45;
-						seqPos++;
-					}
-
-					/*Set volume: 50*/
-					else if (command[0] == 0x1D)
-					{
-						curVol = 50;
-						seqPos++;
-					}
-
-					/*Set volume: 60*/
-					else if (command[0] == 0x1E)
-					{
-						curVol = 55;
-						seqPos++;
-					}
-
-					/*Set volume: 70*/
-					else if (command[0] == 0x1F)
-					{
-						curVol = 60;
-						seqPos++;
-					}
-
-					/*Set volume: 80*/
-					else if (command[0] == 0x20)
-					{
-						curVol = 65;
-						seqPos++;
-					}
-
-					/*Set volume: 90*/
-					else if (command[0] == 0x21)
-					{
-						curVol = 70;
-						seqPos++;
-					}
-
-					/*Set volume: A0*/
-					else if (command[0] == 0x22)
-					{
-						curVol = 75;
-						seqPos++;
-					}
-
-					/*Set volume: B0*/
-					else if (command[0] == 0x23)
-					{
-						curVol = 80;
-						seqPos++;
-					}
-
-					/*Set volume: C0*/
-					else if (command[0] == 0x24)
-					{
-						curVol = 85;
-						seqPos++;
-					}
-
-					/*Set volume: D0*/
-					else if (command[0] == 0x25)
-					{
-						curVol = 90;
-						seqPos++;
-					}
-
-					/*Set volume: E0*/
-					else if (command[0] == 0x26)
-					{
-						curVol = 95;
-						seqPos++;
-					}
-
-					/*Set volume: F0*/
-					else if (command[0] == 0x27)
-					{
-						curVol = 100;
-						seqPos++;
-					}
-
-					/*Turn off automatic note length mode*/
-					else if (command[0] == 0x28)
-					{
-						automaticCtrl = 0;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 1*/
-					else if (command[0] == 0x29)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 1;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 2*/
-					else if (command[0] == 0x2A)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 2;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 3*/
-					else if (command[0] == 0x2B)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 3;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 4*/
-					else if (command[0] == 0x2C)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 4;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 5*/
-					else if (command[0] == 0x2D)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 5;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 6*/
-					else if (command[0] == 0x2E)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 6;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 7*/
-					else if (command[0] == 0x2F)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 7;
-						seqPos++;
-					}
-
-					/*Turn on automatic note length: 8*/
-					else if (command[0] == 0x30)
-					{
-						automaticCtrl = 1;
-						automaticSpeed = 8;
-						seqPos++;
-					}
-
-					/*Go to macro 1 time*/
-					else if (command[0] == 0x31)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 1;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 1;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 1;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 1;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 1;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 2 times*/
-					else if (command[0] == 0x32)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 2;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 2;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 2;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 2;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 2;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 3 times*/
-					else if (command[0] == 0x33)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 3;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 3;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 3;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 3;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 3;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 4 times*/
-					else if (command[0] == 0x34)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 4;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 4;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 4;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 4;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 4;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 5 times*/
-					else if (command[0] == 0x35)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 5;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 5;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 5;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 5;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 5;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 6 times*/
-					else if (command[0] == 0x36)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 6;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 6;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 6;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 6;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 6;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 8 times*/
-					else if (command[0] == 0x37)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 8;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 8;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 8;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 8;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 8;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Go to macro 16 times*/
-					else if (command[0] == 0x38)
-					{
-						if (inMacro1 == 0)
-						{
-							macro1aPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1aRet = seqPos + 3;
-							macro1aTimes = 16;
-							seqPos = macro1aPos;
-							inMacro1 = 1;
-						}
-						else if (inMacro1 == 1)
-						{
-							macro1bPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1bRet = seqPos + 3;
-							macro1bTimes = 16;
-							seqPos = macro1bPos;
-							inMacro1 = 2;
-						}
-						else if (inMacro1 == 2)
-						{
-							macro1cPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1cRet = seqPos + 3;
-							macro1cTimes = 16;
-							seqPos = macro1cPos;
-							inMacro1 = 3;
-						}
-						else if (inMacro1 == 3)
-						{
-							macro1dPos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1dRet = seqPos + 3;
-							macro1dTimes = 16;
-							seqPos = macro1dPos;
-							inMacro1 = 4;
-						}
-						else if (inMacro1 == 4)
-						{
-							macro1ePos = ReadLE16(&exRomData[seqPos + 1]) - base + subBase - bankAmt;
-							macro1eRet = seqPos + 3;
-							macro1eTimes = 16;
-							seqPos = macro1ePos;
-							inMacro1 = 5;
-						}
-					}
-
-					/*Rest*/
-					else if (command[0] == 0x80)
-					{
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						curDelay += curNoteLen;
-						seqPos++;
-					}
-
-					/*Play note*/
-					else if (command[0] > 0x80 && command[0] < 0xBE)
-					{
-						curNote = command[0] - 0x80 + 23 + transpose1;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
-						seqPos++;
-					}
-
-					/*Play drum note*/
-					else if (command[0] >= 0xC0)
-					{
-						curNote = command[0] - 0xC0 + 32;
-						if (automaticCtrl == 0)
-						{
-							curNoteLen = command[1] * 8;
-							seqPos++;
-						}
-						else if (automaticCtrl == 1)
-						{
-							curNoteLen = automaticSpeed * 8;
-						}
-						tempPos = WriteNoteEvent(midData, midPos, curNote, curNoteLen, curDelay, firstNote, curTrack, curInst);
-						firstNote = 0;
-						midPos = tempPos;
-						curDelay = 0;
+						autoLen = 1;
+						curNoteLen = 7 * 8;
 						seqPos++;
 					}
 
@@ -8204,18 +3015,32 @@ void RAREsong2mid(int songNum, long ptrList[4])
 						seqPos++;
 					}
 
+					/*A repeated note took no note byte from the data (only its length byte, if any)*/
+					if (repPlaying == 1)
+					{
+						seqPos--;
+					}
 				}
+
+				if (pass == 0)
+				{
+					/*A looping channel's length is the time it first reaches its loop jump*/
+					trackEndTime[curTrack] = masterDelay;
+				}
+
+				/*End of track, after any rests at the end*/
+				midPos += RAREWriteDeltaTime(midData, midPos, curDelay);
+				WriteBE24(&midData[midPos], 0xFF2F00);
+				midPos += 3;
+
+				/*Calculate MIDI channel size*/
+				trackSize = midPos - midTrackBase;
+				WriteBE32(&midData[midTrackBase - 4], trackSize);
+
 			}
-
-			/*End of track*/
-			WriteBE32(&midData[midPos], 0xFF2F00);
-			midPos += 4;
-
-			/*Calculate MIDI channel size*/
-			trackSize = midPos - midTrackBase;
-			WriteBE16(&midData[midTrackBase - 2], trackSize);
-
 		}
+
+
 		/*End of control track*/
 		ctrlMidPos++;
 		WriteBE32(&ctrlMidData[ctrlMidPos], 0xFF2F00);
@@ -8230,7 +3055,60 @@ void RAREsong2mid(int songNum, long ptrList[4])
 		fwrite(midData, midPos, 1, mid);
 		free(midData);
 		free(ctrlMidData);
-		free(exRomData);
 		fclose(mid);
 	}
+}
+
+/*Copy the module data from ROM*/
+/*Number of bytes a MIDI variable-length value takes*/
+int RAREVarLenSize(unsigned int value)
+{
+	int size = 1;
+
+	while (value > 0x7F)
+	{
+		value >>= 7;
+		size++;
+	}
+	return size;
+}
+
+/*Build a channel's view of memory: bank 0 at $0000, the channel's bank at $4000, and the RAM copy of the song if there is one*/
+void RARELoadChannelData(int chan, int romBank, int override, long overrideSrc, long overrideDest)
+{
+	long j;
+
+	exRomData = (unsigned char*)malloc(bankSize * 2);
+	fseek(rom, 0, SEEK_SET);
+	fread(exRomData, 1, bankSize, rom);
+	fseek(rom, ((romBank - 1) * bankSize), SEEK_SET);
+	fread(exRomData + bankSize, 1, bankSize, rom);
+
+	songDataCh[chan] = (unsigned char*)malloc(bankSize * 4);
+	for (j = 0; j < (bankSize * 4); j++)
+	{
+		songDataCh[chan][j] = 0xFF;
+	}
+
+	songData = songDataCh[chan];
+	RAREcopyData(exRomData, songData, 0x0000, 0x0000);
+	if (override == 1)
+	{
+		RAREcopyData(exRomData, songData, overrideSrc, overrideDest);
+	}
+	free(exRomData);
+}
+
+void RAREcopyData(unsigned char* source, unsigned char* dest, long dataStart, long destStart)
+{
+	int k = dataStart;
+	int l = destStart;
+
+	while (k <= 0x7FFF)
+	{
+		songData[l] = exRomData[k];
+		k++;
+		l++;
+	}
+
 }

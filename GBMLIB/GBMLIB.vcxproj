@@ -142,6 +142,7 @@
     <ClInclude Include="3DPOOL.H" />
     <ClInclude Include="AAPCM.H" />
     <ClInclude Include="ACT.H" />
+    <ClInclude Include="AGENDA.H" />
     <ClInclude Include="AICOM.H" />
     <ClInclude Include="AJG.H" />
     <ClInclude Include="ALIDEC.H" />
@@ -185,6 +186,8 @@
     <ClInclude Include="EASTRPCM.H" />
     <ClInclude Include="EDMAGNIN.H" />
     <ClInclude Include="EHY.H" />
+    <ClInclude Include="EPOCH1.H" />
+    <ClInclude Include="EPOCH2.H" />
     <ClInclude Include="EQUIL.H" />
     <ClInclude Include="FACTOR5.H" />
     <ClInclude Include="framework.h" />
@@ -192,6 +195,7 @@
     <ClInclude Include="GEX.H" />
     <ClInclude Include="GHX.H" />
     <ClInclude Include="GHXPCM.H" />
+    <ClInclude Include="GOURLEY.H" />
     <ClInclude Include="GRC1.H" />
     <ClInclude Include="GRC2.H" />
     <ClInclude Include="GREMLIN.H" />
@@ -212,6 +216,7 @@
     <ClInclude Include="KLAXPCM.H" />
     <ClInclude Include="KONAMI.H" />
     <ClInclude Include="KSADA.H" />
+    <ClInclude Include="LEMON.H" />
     <ClInclude Include="LUFIA.H" />
     <ClInclude Include="MAKE.H" />
     <ClInclude Include="MARBLE.H" />
@@ -220,6 +225,7 @@
     <ClInclude Include="MEGAMAN1.H" />
     <ClInclude Include="MEGAMAN3.H" />
     <ClInclude Include="METROID2.H" />
+    <ClInclude Include="MICRO.H" />
     <ClInclude Include="MIDI.H" />
     <ClInclude Include="MK4PCM.H" />
     <ClInclude Include="MMSS.H" />
@@ -283,6 +289,7 @@
     <ClInclude Include="WAV.H" />
     <ClInclude Include="WICKED.H" />
     <ClInclude Include="WINKYSFT.H" />
+    <ClInclude Include="WIZARD.H" />
     <ClInclude Include="XANTERA.H" />
     <ClInclude Include="ZEBCO.H" />
   </ItemGroup>
@@ -290,6 +297,7 @@
     <ClCompile Include="3DPOOL.C" />
     <ClCompile Include="AAPCM.C" />
     <ClCompile Include="ACT.C" />
+    <ClCompile Include="AGENDA.C" />
     <ClCompile Include="AICOM.C" />
     <ClCompile Include="AJG.C" />
     <ClCompile Include="ALIDEC.C" />
@@ -333,12 +341,15 @@
     <ClCompile Include="EASTRPCM.C" />
     <ClCompile Include="EDMAGNIN.C" />
     <ClCompile Include="EHY.C" />
+    <ClCompile Include="EPOCH1.C" />
+    <ClCompile Include="EPOCH2.C" />
     <ClCompile Include="EQUIL.C" />
     <ClCompile Include="FACTOR5.C" />
     <ClCompile Include="GAMEFRK.C" />
     <ClCompile Include="GEX.C" />
     <ClCompile Include="GHX.C" />
     <ClCompile Include="GHXPCM.C" />
+    <ClCompile Include="GOURLEY.C" />
     <ClCompile Include="GRC1.C" />
     <ClCompile Include="GRC2.C" />
     <ClCompile Include="GREMLIN.C" />
@@ -359,6 +370,7 @@
     <ClCompile Include="KLAXPCM.C" />
     <ClCompile Include="KONAMI.C" />
     <ClCompile Include="KSADA.C" />
+    <ClCompile Include="LEMON.C" />
     <ClCompile Include="LUFIA.C" />
     <ClCompile Include="MAKE.C" />
     <ClCompile Include="MARBLE.C" />
@@ -367,6 +379,7 @@
     <ClCompile Include="MEGAMAN2.C" />
     <ClCompile Include="MEGAMAN3.C" />
     <ClCompile Include="METROID2.C" />
+    <ClCompile Include="MICRO.C" />
     <ClCompile Include="MK4PCM.C" />
     <ClCompile Include="MMSS.C" />
     <ClCompile Include="MOLE.C" />
@@ -434,6 +447,7 @@
     <ClCompile Include="WARIOL2.C" />
     <ClCompile Include="WICKED.C" />
     <ClCompile Include="WINKYSFT.C" />
+    <ClCompile Include="WIZARD.C" />
     <ClCompile Include="XANTERA.C" />
     <ClCompile Include="ZEBCO.C" />
   </ItemGroup>

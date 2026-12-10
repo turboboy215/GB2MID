@@ -453,6 +453,27 @@
     <ClInclude Include="SOURCE2.H">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="EPOCH1.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AGENDA.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WIZARD.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EPOCH2.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LEMON.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MICRO.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GOURLEY.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SHARED.C">
@@ -885,6 +906,27 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SOURCE2.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EPOCH1.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AGENDA.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="WIZARD.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EPOCH2.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="LEMON.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MICRO.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GOURLEY.C">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

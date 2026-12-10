@@ -79,6 +79,7 @@ void WriteBE16(unsigned char* buffer, unsigned int value);
 unsigned int WriteNoteEvent(unsigned char* buffer, unsigned int pos, unsigned int note, int length, int delay, int firstNote, int curChan, int inst);
 int WriteDeltaTime(unsigned char* buffer, unsigned int pos, unsigned int value);
 void Nintsong2mid(int songNum, long ptr);
+int NintM2GetSeq(int track, unsigned int* patPos, unsigned int* seqPos);
 
 void NintProc(int bank, char parameters[4][100])
 {
@@ -280,6 +281,67 @@ void NintProc(int bank, char parameters[4][100])
 	}
 
 
+}
+
+/*Metroid 2/Wario Land: get the next sequence from a channel's order list, following "jump" ($00F0 xxxx) entries.
+A jump is followed if its target hasn't been played yet by this channel (e.g. an "echo" channel that jumps into
+another channel's order list); if the target was already played, this is the song's loop point and the channel ends.
+Returns 0 if a sequence was found (stored in seqPos), or 1 if the channel has ended.*/
+int NintM2GetSeq(int track, unsigned int* patPos, unsigned int* seqPos)
+{
+	unsigned int entry;
+	unsigned int target;
+	int k;
+
+	while (1)
+	{
+		if (*patPos == 0x0000 || *patPos >= 0x7FFE)
+		{
+			return 1;
+		}
+
+		/*Remember this position (also for jump entries, to avoid endless jump chains)*/
+		if (NintM2VisitedCnt[track] < NINT_M2_MAX_VISITED)
+		{
+			NintM2Visited[track][NintM2VisitedCnt[track]] = *patPos;
+			NintM2VisitedCnt[track]++;
+		}
+		else
+		{
+			return 1;
+		}
+
+		entry = ReadLE16(&romData[*patPos]);
+
+		/*End of channel*/
+		if (entry == 0x0000)
+		{
+			return 1;
+		}
+
+		/*Jump*/
+		else if (entry == 0x00F0)
+		{
+			target = ReadLE16(&romData[*patPos + 2]);
+
+			for (k = 0; k < NintM2VisitedCnt[track]; k++)
+			{
+				if (NintM2Visited[track][k] == target)
+				{
+					/*Jump back to an already played position = loop point*/
+					return 1;
+				}
+			}
+			*patPos = target;
+		}
+
+		/*Sequence pointer*/
+		else
+		{
+			*seqPos = entry;
+			return 0;
+		}
+	}
 }
 
 /*Convert the song data to MIDI*/
@@ -768,33 +830,15 @@ void Nintsong2mid(int songNum, long ptr)
 			}
 			else if (drvVers == NINT_VER_MET2)
 			{
+				NintM2VisitedCnt[curTrack] = 0;
+
 				if (songPtrs[curTrack] != 0x0000)
 				{
 					patPosM[curTrack] = songPtrs[curTrack];
 
-					if (ReadLE16(&romData[patPosM[curTrack]]) == 0x0000)
-					{
-						if (drvVers != NINT_VER_MET2)
-						{
-							for (j = 0; j < 4; j++)
-							{
-								songEnd = 1;
-								tracksEnd[j] = 1;
-							}
-						}
-						else
-						{
-							tracksEnd[curTrack] = 1;
-						}
-
-					}
-					else if (ReadLE16(&romData[patPosM[curTrack]]) == 0x00F0)
+					if (NintM2GetSeq(curTrack, &patPosM[curTrack], &seqPosM[curTrack]) != 0)
 					{
 						tracksEnd[curTrack] = 1;
-					}
-					else
-					{
-						seqPosM[curTrack] = ReadLE16(&romData[patPosM[curTrack]]);
 					}
 				}
 				else
@@ -863,7 +907,14 @@ void Nintsong2mid(int songNum, long ptr)
 							{
 								patPosM[curTrack] += 2;
 
-								if (drvVers != NINT_VER_KIRBY)
+								if (drvVers == NINT_VER_MET2)
+								{
+									if (NintM2GetSeq(curTrack, &patPosM[curTrack], &seqPosM[curTrack]) != 0)
+									{
+										tracksEnd[curTrack] = 1;
+									}
+								}
+								else if (drvVers != NINT_VER_KIRBY)
 								{
 									if (ReadLE16(&romData[patPosM[curTrack]]) == 0x0000)
 									{

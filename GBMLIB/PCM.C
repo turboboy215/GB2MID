@@ -105,8 +105,8 @@ void PCMProc(int bank, char parameters[4][100])
 
 		while (sampNum <= numSam)
 		{
-			/*Skip the first line*/
-			fgets(string1, 9, cfg);
+			/*Skip the first line (the whole line, so [sam100] and up work too)*/
+			fgets(string1, 100, cfg);
 
 			/*Get the sample bank*/
 			fgets(string1, 6, cfg);
@@ -833,6 +833,118 @@ void PCMsam2wav(int sampNum, long ptr, int bank, int len, int freq, int fmt)
 				totalLen++;
 			}
 		}
+
+		else if (fmt == PCM_FMT_RARESTR)
+		{
+			/*Rare NR50 stream (Perfect Dark "high quality" speech, TblPcmStream at $0C:5920).
+			  start = the 4-byte header: [unused] [count lo] [count hi] [TMA].
+			  Data: MSB-first bit stream of 3-bit codes:
+				1-7  one sample, NR50 = code * $11
+				0    the next 3 bits n: the previous sample n + 3 more times
+			  The game decodes 256 samples per page; the page count comes from
+			  the header exactly as PcmStart ($1970) / PcmRefill ($19E8) count it.
+			  The stream runs on from $7FFF to $4000 of the next bank, which is
+			  linear in the file.  len is not used.*/
+			  int cntLo;
+			  int cntHi;
+			  int borrow;
+			  long pages;
+			  long total;
+			  long done;
+			  int bitsLeft;
+			  int curByte;
+			  int code;
+			  int last;
+			  int v;
+
+			  cntLo = gb_read_byte(b, cpu + 1);
+			  cntHi = gb_read_byte(b, cpu + 2);
+			  cpu += 4;
+
+			  /*PcmStart: [$C009] = lo - 6 (0 becomes $FF), [$C00A] = hi + 1 - borrow*/
+			  borrow = (cntLo < 6) ? 1 : 0;
+			  cntLo = (cntLo - 6) & 0xFF;
+			  if (cntLo == 0)
+			  {
+				  cntLo = 0xFF;
+				  borrow = 1;
+			  }
+			  cntHi = (cntHi + 1 - borrow) & 0xFF;
+
+			  /*PcmRefill: one page per call until both counters run out*/
+			  pages = 0;
+			  while (1)
+			  {
+				  cntLo = (cntLo - 1) & 0xFF;
+				  if (cntLo == 0)
+				  {
+					  cntHi = (cntHi - 1) & 0xFF;
+					  if (cntHi == 0)
+					  {
+						  break;
+					  }
+				  }
+				  pages++;
+			  }
+			  total = pages * 256;
+
+			  done = 0;
+			  bitsLeft = 0;
+			  curByte = 0;
+			  last = 0;
+			  while (done < total)
+			  {
+				  /*Read one 3-bit code*/
+				  code = 0;
+				  for (k = 0; k < 3; k++)
+				  {
+					  if (bitsLeft == 0)
+					  {
+						  curByte = gb_read_byte(b, cpu);
+						  cpu++;
+						  bitsLeft = 8;
+					  }
+					  code = (code << 1) | ((curByte >> 7) & 1);
+					  curByte = (curByte << 1) & 0xFF;
+					  bitsLeft--;
+				  }
+
+				  if (code != 0)
+				  {
+					  last = code;
+					  s = (last << 5) | (last << 2) | (last >> 1);
+					  fputc(s, wav);
+					  fileSize++;
+					  done++;
+				  }
+				  else
+				  {
+					  /*Repeat count: the next 3 bits + 3*/
+					  v = 0;
+					  for (k = 0; k < 3; k++)
+					  {
+						  if (bitsLeft == 0)
+						  {
+							  curByte = gb_read_byte(b, cpu);
+							  cpu++;
+							  bitsLeft = 8;
+						  }
+						  v = (v << 1) | ((curByte >> 7) & 1);
+						  curByte = (curByte << 1) & 0xFF;
+						  bitsLeft--;
+					  }
+					  v += 3;
+					  s = (last << 5) | (last << 2) | (last >> 1);
+					  while (v > 0 && done < total)
+					  {
+						  fputc(s, wav);
+						  fileSize++;
+						  done++;
+						  v--;
+					  }
+				  }
+			  }
+			  }
 
 
 		/*Fill in the header data*/

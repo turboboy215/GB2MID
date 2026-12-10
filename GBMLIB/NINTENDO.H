@@ -62,5 +62,10 @@ unsigned int NINT_PAT_STATUS_TRANSPOSE;
 
 unsigned int EventMap[256];
 
+/*Metroid 2/Wario Land: order list positions already played by each channel (for loop/jump detection)*/
+#define NINT_M2_MAX_VISITED		512
+unsigned int NintM2Visited[4][NINT_M2_MAX_VISITED];
+int NintM2VisitedCnt[4];
+
 /*Function prototypes*/
 void NintProc(int bank, char parameters[4][100]);

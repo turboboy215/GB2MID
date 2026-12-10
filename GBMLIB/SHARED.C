@@ -56,6 +56,7 @@
 #include "GEX.H"
 #include "GHX.H"
 #include "GHXPCM.H"
+#include "GOURLEY.H"
 #include "GREMLIN.H"
 #include "GRC1.H"
 #include "GRC2.H"
@@ -75,6 +76,7 @@
 #include "KLAXPCM.H"
 #include "KONAMI.H"
 #include "KSADA.H"
+#include "LEMON.H"
 #include "LUFIA.H"
 #include "MAKE.H"
 #include "MARBLE.H"
@@ -82,6 +84,7 @@
 #include "MEGAMAN1.H"
 #include "MEGAMAN2.H"
 #include "MEGAMAN3.H"
+#include "MICRO.H"
 #include "MIDI.H"
 #include "MK4PCM.H"
 #include "MMSS.H"
@@ -953,6 +956,9 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 		case The_Code_Monkeys:
 			CodeMonkProc(parameters);
 			break;
+		case Codemasters:
+			MicroProc(banks[curBank]);
+			break;
 		case Compile:
 			CompileProc(banks[curBank]);
 			break;
@@ -1019,8 +1025,8 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 		case Game_Freak:
 			GFProc(banks[curBank]);
 			break;
-		case Gremlin:
-			GremlinProc(banks[curBank]);
+		case Gerard_Gourley:
+			GourleyProc(parameters);
 			break;
 		case GHX:
 			GHXProc(banks[curBank]);
@@ -1030,6 +1036,9 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 			break;
 		case Graphic_Research_2:
 			GRC2Proc(banks[curBank]);
+			break;
+		case Gremlin:
+			GremlinProc(banks[curBank]);
 			break;
 		case HAL_Laboratory:
 			HALProc(banks[curBank], parameters);
@@ -1091,6 +1100,9 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 		case Kyouhei_Sada:
 			SadaProc(banks[curBank], parameters);
 			break;
+		case Lemon_Player:
+			LemonProc(parameters);
+			break;
 		case Lucky_Chicken:
 			ChickenProc(banks[curBank], parameters);
 			break;
@@ -1149,7 +1161,7 @@ void gb2MID(FILE* rom, long banks[50], int numBanks, long format, char parameter
 			NowProc(banks[curBank], parameters);
 			break;
 		case Ocean:
-			OcnProc(banks[curBank]);
+			OcnProc(banks[curBank], parameters);
 			break;
 		case Pandora_Box:
 			PBProc(banks[curBank], parameters);
